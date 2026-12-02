@@ -175,7 +175,6 @@
       </div>
     </div>
     <div class="controls">
-      <a class="ctrl-link" id="btn-slim" href="../index.html">瘦版页</a>
       <button type="button" id="btn-lang">中文 / EN</button>
       <button type="button" id="btn-theme">浅色 / 深色</button>
     </div>
@@ -211,7 +210,7 @@
     V2 规则：沪深300 20日动量 &gt; 0 且 20日年化波动率 &lt; 30% 才满仓，否则空仓；关键数据缺失为 DATA_NOT_READY。<br>
     成本口径（已冻结）：往返 25bp，买入 10bp、卖出 15bp，最低佣金 5 元/边。<br>
     工作台说明：本页为 P6 工作台首期六页（首页、数据健康、V2、Top10、模拟账户、自有账本）；策略目录、DSA、回测实验页延期到 P6 之后。数据每日 17:30 生成，来自 site/*.json 静态文件，无后端、无登录。<br>
-    界面框架基于 <a href="https://github.com/ZhuLinsen/alphasift" target="_blank" rel="noopener noreferrer">AlphaSift</a>（Apache-2.0）修改，许可证原文见 <a href="../vendor/alphasift-698fe09/LICENSE">LICENSE</a>；数据与选股逻辑为自有系统，基线 BASELINE_V1 已冻结。<br>
+    界面框架基于 <a href="https://github.com/ZhuLinsen/alphasift" target="_blank" rel="noopener noreferrer">AlphaSift</a>（Apache-2.0）修改，许可证原文见 <a href="https://github.com/ZhuLinsen/alphasift/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>；数据与选股逻辑为自有系统，基线 BASELINE_V1 已冻结。<br>
     来源：site/summary.json 与 site/days/&lt;日期&gt;.json（由 render_data.py 只读生产账本生成）。
   </div>
 </div>
@@ -363,7 +362,13 @@
       });
   }
 
-  function dayPath(date) { return "../site/days/" + date + ".json"; }
+  /* 取数根路径：壳在 workbench/ 下时取 ../site/，在站点根目录时取 site/。
+     根因（2026-12-02）：壳从 workbench/ 搬到根 index.html 后，"../site/"
+     会解析到域名根目录（/site/…，不存在），数据读不到；灰度 v2/ 因壳仍
+     在 workbench/ 下一直正常。 */
+  var SITE_BASE = /\/workbench\//.test(window.location.pathname) ? "../site/" : "site/";
+
+  function dayPath(date) { return SITE_BASE + "days/" + date + ".json"; }
 
   /* ---------------- 各页渲染（纯函数：数据对象 -> HTML 字符串） ---------------- */
 
@@ -727,7 +732,7 @@
       renderAll();
     });
 
-    fetchJson("../site/status.json").then(function (st) { state.statusDoc = st; return fetchJson("../site/summary.json"); })
+    fetchJson(SITE_BASE + "status.json").then(function (st) { state.statusDoc = st; return fetchJson(SITE_BASE + "summary.json"); })
       .then(function (summary) {
         state.summary = summary;
         state.latestDate = summary.trade_date;
