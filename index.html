@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股瘦版 · 2026-12-01</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f5f7;color:#222;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:12px 12px 28px}
+h1{font-size:20px;margin:4px 0 2px}
+.sub{color:#666;font-size:13px}
+.warn{background:#fff3cd;border:1px solid #e6c87a;color:#7a5b00;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700;margin:12px 0}
+.card{background:#fff;border-radius:12px;padding:14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h2{font-size:16px;margin-bottom:8px}
+.v2{background:#1a7f37;color:#fff;border-radius:12px;padding:16px;margin:12px 0}
+.v2 .big{font-size:30px;font-weight:800}
+.v2 .row{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th,td{padding:6px 4px;border-bottom:1px solid #eee;text-align:left;white-space:nowrap}
+th{color:#666;font-size:12px}
+.num{font-variant-numeric:tabular-nums}
+.stock{border:1px solid #e8e8e8;border-radius:10px;padding:12px;margin:10px 0}
+.stock .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stock .name{font-size:16px;font-weight:700}
+.stock .score{font-size:13px;color:#666;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;background:#eef2ff;color:#334; border-radius:6px;padding:1px 6px;margin-left:6px}
+.tag.new{background:#ffe8e8;color:#a00}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:8px;font-size:14px}
+.grid .k{color:#666;font-size:12px}
+.grid .v{font-weight:700}
+.note{font-size:12px;color:#888;margin-top:8px}
+.foot{font-size:12px;color:#888;margin-top:16px;line-height:1.7}
+.kv{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-bottom:1px solid #f0f0f0}
+.kv:last-child{border-bottom:none}
+.kv b{font-variant-numeric:tabular-nums}
+.neg{color:#c00}.pos{color:#1a7f37}
+@media (max-width:380px){.grid{grid-template-columns:1fr 1fr}h1{font-size:18px}.v2 .big{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>A股瘦版 · 2026-12-01</h1>
+<p class="sub">数据截至 2026-12-01 收盘 / 页面生成 2026-12-02 · 基线 BASELINE_V1（已冻结）</p>
+<div class="warn">⚠ 观察名单，非买入建议。Top10 为实验/观察，未经回测验证；模拟账户非真钱。</div>
+
+<div class="v2">
+<div>风控开关 V2 · 沪深300</div>
+<div class="big">100% 满仓</div>
+<div class="row"><span>收盘 <b>4082.27</b></span><span>20日动量 <b>+1.83%</b></span><span>20日年化波动率 <b>20.70%</b></span></div>
+<div class="row" style="opacity:.9"><span>规则：动量 &gt; 0 且波动率 &lt; 30% 才满仓，否则空仓</span></div>
+</div>
+
+<div class="card">
+<h2>最近三日 V2 对照</h2>
+<table>
+<tr><th>日期</th><th>沪深300</th><th>动量20日</th><th>波动率20日</th><th>仓位</th></tr>
+<tr><td>2026-11-27</td><td class="num">4063.06</td><td class="num">+1.95%</td><td class="num">20.19%</td><td>100%</td></tr>
+<tr><td>2026-11-30</td><td class="num">4114.32</td><td class="num">+2.42%</td><td class="num">20.47%</td><td>100%</td></tr>
+<tr><td>2026-12-01</td><td class="num">4082.27</td><td class="num">+1.83%</td><td class="num">20.70%</td><td>100%</td></tr>
+</table>
+<p class="note">来源：BASELINE_V1 回归测试，三日重算与生产账本一致。</p>
+</div>
+
+<div class="card">
+<h2>每日 Top10 · 2026-12-01（10 只）</h2>
+<p class="sub">可入选 2185 只 · 变化：新加入 2 只、回归 0 只、延续 8 只 · 纪律价为参考价 ±3%，止损 -10%，止盈 +15% / +30%</p>
+
+<div class="stock"><div class="head"><span class="name">1 · 长江通信 600345</span><span class="score">得分 1.525 · 通信</span></div><span class="tag">延续 —</span><span class="tag">主因：盈利收益率EP</span>
+<div class="grid"><div><div class="k">参考价</div><div class="v">36.58 元</div></div><div><div class="k">买入区 ±3%</div><div class="v">35.48 – 37.68 元</div></div><div><div class="k">止损 -10%</div><div class="v">32.92 元</div></div><div><div class="k">止盈 +15% / +30%</div><div class="v">42.07 / 47.55 元</div></div></div></div>
+
+<div class="stock"><div class="head"><span class="name">2 · 天融信 002212</span><span class="score">得分 1.359 · 计算机</span></div><span class="tag">延续 —</span><span class="tag">主因：市净率倒数BP</span>
+<div class="grid"><div><div class="k">参考价</div><div class="v">5.78 元</div></div><div><div class="k">买入区 ±3%</div><div class="v">5.61 – 5.95 元</div></div><div><div class="k">止损 -10%</div><div class="v">5.20 元</div></div><div><div class="k">止盈 +15% / +30%</div><div class="v">6.65 / 7.51 元</div></div></div></div>
+
+<div class="stock"><div class="head"><span class="name">3 · 艾比森 300389</span><span class="score">得分 1.339 · 电子</span></div><span class="tag">延续 —</span><span class="tag">主因：盈利收益率EP</span>
+<div class="grid"><div><div class="k">参考价</div><div class="v">10.84 元</div></div><div><div class="k">买入区 ±3%</div><div class="v">10.51 – 11.17 元</div></div><div><div class="k">止损 -10%</div><div class="v">9.76 元</div></div><div><div class="k">止盈 +15% / +30%</div><div class="v">12.47 / 14.09 元</div></div></div></div>
+
+<div class="stock"><div class="head"><span class="name">4 · 赛微电子 300456</span><span class="score">得分 1.293 · 电子</span></div><span class="tag">延续 ↑1</span><span class="tag">主因：盈利收益率EP</span>
+<div class="grid"><div><div class="k">参考价</div><div class="v">25.28 元</div></div><div><div class="k">买入区 ±3%</div><div class="v">24.52 – 26.04 元</div></div><div><div class="k">止损 -10%</div><div class="v">22.75 元</div></div><div><div class="k">止盈 +15% / +30%</div><div class="v">29.07 / 32.86 元</div></div></div></div>
+
+<div class="stock"><div class="head"><span class="name">5 · 中通客车 000957</span><span class="score">得分 1.235 · 汽车</span></div><span class="tag">延续 ↑1</span><span class="tag">主因：盈利收益率EP</span>
+<div class="grid"><div><div class="k">参考价</div><div class="v">9.23 元</div></div><div><div class="k">买入区 ±3%</div><div class="v">8.95 – 9.51 元</div></div><div><div class="k">止损 -10%</div><div class="v">8.31 元</div></div><div><div class="k">止盈 +15% / +30%</div><div class="v">10.61 / 12.00 元</div></div></div></div>
+
+<div class="stock"><div class="head"><span class="name">6 · 沃尔核材 002130</span><span class="score">得分 1.210 · 电子</span></div><span class="tag">延续 ↑1</span><span class="tag">主因：盈利收益率EP</span>
+<div class="grid"><div><div class="k">参考价</div><div class="v">13.75 元</div></div><div><div class="k">买入区 ±3%</div><div class="v">13.34 – 14.16 元</div></div><div><div class="k">止损 -10%</div><div class="v">12.38 元</div></div><div><div class="k">止盈 +15% / +30%</div><div class="v">15.81 / 17.88 元</div></div></div></div>
+
+<div class="stock"><div class="head"><span class="name">7 · 山东出版 601019</span><span class="score">得分 1.201 · 传媒</span></div><span class="tag new">新加入</span><span class="tag">主因：市净率倒数BP</span>
+<div class="grid"><div><div class="k">参考价</div><div class="v">6.93 元</div></div><div><div class="k">买入区 ±3%</div><div class="v">6.72 – 7.14 元</div></div><div><div class="k">止损 -10%</div><div class="v">6.24 元</div></div><div><div class="k">止盈 +15% / +30%</div><div class="v">7.97 / 9.01 元</div></div></div></div>
+
+<div class="stock"><div class="head"><span class="name">8 · 香农芯创 300475</span><span class="score">得分 1.199 · 电子</span></div><span class="tag">延续 —</span><span class="tag">主因：盈利收益率EP</span>
+<div class="grid"><div><div class="k">参考价</div><div class="v">95.83 元</div></div><div><div class="k">买入区 ±3%</div><div class="v">92.96 – 98.70 元</div></div><div><div class="k">止损 -10%</div><div class="v">86.25 元</div></div><div><div class="k">止盈 +15% / +30%</div><div class="v">110.20 / 124.58 元</div></div></div></div>
+
+<div class="stock"><div class="head"><span class="name">9 · 北方股份 600262</span><span class="score">得分 1.182 · 机械设备</span></div><span class="tag">延续 ↑1</span><span class="tag">主因：盈利收益率EP</span>
+<div class="grid"><div><div class="k">参考价</div><div class="v">13.09 元</div></div><div><div class="k">买入区 ±3%</div><div class="v">12.70 – 13.48 元</div></div><div><div class="k">止损 -10%</div><div class="v">11.78 元</div></div><div><div class="k">止盈 +15% / +30%</div><div class="v">15.05 / 17.02 元</div></div></div></div>
+
+<div class="stock"><div class="head"><span class="name">10 · 光环新网 300383</span><span class="score">得分 1.181 · 通信</span></div><span class="tag new">新加入</span><span class="tag">主因：市净率倒数BP</span>
+<div class="grid"><div><div class="k">参考价</div><div class="v">9.32 元</div></div><div><div class="k">买入区 ±3%</div><div class="v">9.04 – 9.60 元</div></div><div><div class="k">止损 -10%</div><div class="v">8.39 元</div></div><div><div class="k">止盈 +15% / +30%</div><div class="v">10.72 / 12.12 元</div></div></div></div>
+
+<p class="note">跌出前 10：思维列控 603508（上期第 4，硬过滤出局）、安徽合力 600761（上期第 9）。单只模拟账户收益 ≠ Top10 整体结果，Top10 整体以等权结算为准。</p>
+</div>
+
+<div class="card">
+<h2>模拟账户 · 10000 元（非真钱）</h2>
+<p class="sub">REAL_RULES_V3.1 · 截至 2026-12-01 估值</p>
+<div class="kv"><span>账户总值</span><b>9,977.64 元</b></div>
+<div class="kv"><span>当日盈亏</span><b class="neg">-22.36 元</b></div>
+<div class="kv"><span>累计收益</span><b class="neg">-0.22%</b></div>
+<div class="kv"><span>现金</span><b>5,162.64 元</b></div>
+<div class="kv"><span>选股层市值</span><b>3,658.00 元</b></div>
+<div class="kv"><span>配置层市值</span><b>1,157.00 元</b></div>
+<h2 style="margin-top:12px">持仓</h2>
+<div class="kv"><span>长江通信 600345 × 100 股</span><b>成本 36.59 元 · 12-01 开盘买入</b></div>
+<div class="kv"><span>沪深300ETF 510300 × 100 股</span><b>成本 4.19 元 · 11-30 建仓</b></div>
+<div class="kv"><span>黄金ETF 518880 × 100 股</span><b>成本 7.45 元 · 11-30 建仓</b></div>
+<div class="kv"><span>国债ETF 511010</span><b>一手 14,130.10 元买不起，现金替代</b></div>
+<p class="note">12-01 选股层：长江通信开盘 36.55 元落在冻结买入区 35.89–38.11 元内，按开盘价 ×1.001 执行买入 1 手（执行价 36.5865 元，含佣金 5 元、过户 0.04 元，合计 3,663.69 元）。纪律价：止损 33.30 元，止盈二档 48.10 元；V2 翻回 0% 则次日清仓。来源：paper_account 账本（account_ledger.jsonl / trades.jsonl / holdings.csv）。</p>
+</div>
+
+<div class="card">
+<h2>数据健康</h2>
+<div class="kv"><span>基线 BASELINE_V1</span><b class="pos">已冻结 · 回归通过</b></div>
+<div class="kv"><span>V2 / Top10 / 成本</span><b>已冻结，未改动</b></div>
+<div class="kv"><span>数据层 P1 首版</span><b>进行中，三源对账未出</b></div>
+<div class="kv"><span>10 日采集测试</span><b>后台进行中</b></div>
+<p class="note">P1 首版对账文件（DATA_V1-首版.md）截至页面生成时尚未生成；TDX 主源、astock-data-toolkit 第二源、BaoStock 备用正在拉取核对。对账阈值：价格差异 ≤0.2% 正常、0.2–0.5% 告警、&gt;0.5% 阻断；成交量 ≤2% 正常、2–5% 复核、&gt;5% 阻断。</p>
+</div>
+
+<div class="foot">
+V2 规则：沪深300 20日动量 &gt; 0 且 20日年化波动率 &lt; 30% 才满仓，否则空仓；关键数据缺失为 DATA_NOT_READY。<br>
+成本口径（已冻结）：往返 25bp，买入 10bp、卖出 15bp，最低佣金 5 元/边。<br>
+瘦版说明：本页只含 V2、Top10、模拟账户、数据健康四项；AlphaSift 海选、DSA 深研、回测、账本、登录与部署仍按 12 月计划走，不在瘦版内。<br>
+来源：stock-web/baseline/BASELINE_V1/（daily_picks_2026-12-01.json、monitor_ledger.jsonl、cost_policy_v1.json）与 goals/a 模拟账户账本。
+</div>
+</div>
+</body>
+</html>
