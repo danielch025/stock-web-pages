@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<!--
+  A股工作台 · P6 第 2 步（四页落地，首期六页）
+  ============================================================================
+  界面框架基于 AlphaSift workbench_ui.py（Apache-2.0）修改：
+    来源仓库  https://github.com/ZhuLinsen/alphasift
+    冻结基线  HEAD 698fe094016c61672a2ba579e588ef559f7150fe（v0.3.2）
+    基线副本  ../vendor/alphasift-698fe09/workbench_ui.py（只读，SHA256 见该目录 SHA256SUMS）
+    许可证    ../vendor/alphasift-698fe09/LICENSE（Apache-2.0 原文）
+  复用范围仅限 UI 框架与通用组件（CSS 变量、标签页壳、KPI 卡片、表格、
+  徽章、details 原始 JSON 折叠、明暗主题与语言切换模式）；AlphaSift 的
+  选股逻辑、评分规则、数据结论一律未复用。本页数据全部来自我方
+  site/*.json（第 1 步 render_data.py 生成，只读生产账本），不接任何
+  后端、不读生产文件、不调用任何 /api/* 端点。
+  修改记录：2026-12-02 由 workbench_ui.py 改写为我方六页静态工作台
+    （删除 POST /api/screen 与 MCP 页；端点全部改为相对路径静态 JSON；
+    语言默认中文、主题默认浅色；警示条与页脚沿用瘦版页）。
+  ============================================================================
+  数据口径：只读 site/summary.json、site/days/<日期>.json、site/status.json
+  （PUBLIC_DATA_ALLOWLIST 已在生成端把关）。缺数时页面显示 DATA_NOT_READY，
+  不用旧日期数据冒充当日数据。
+-->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股工作台 · 2026-12-02</title>
+<style>
+  /* CSS 变量与组件模式改编自 AlphaSift workbench_ui.py（Apache-2.0，见文件头注释） */
+  :root {
+    --bg: #09090b;
+    --surface: #111115;
+    --surface-2: #17171d;
+    --ink: #f4f4f5;
+    --muted: #8e8e9a;
+    --border: rgba(255, 255, 255, 0.085);
+    --accent: #3b82f6;
+    --accent-hi: #60a5fa;
+    --emerald: #10b981;
+    --amber: #fbbf24;
+    --rose: #f43f5e;
+    --status-ok: #38bdf8;
+    --up: #f87171;
+    --down: #34d399;
+    --warn-bg: #3a2f10;
+    --warn-border: #8a6d1a;
+    --warn-ink: #fcd34d;
+    --mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  html[data-theme="light"] {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface-2: #f4f4f5;
+    --ink: #222222;
+    --muted: #666666;
+    --border: rgba(9, 9, 11, 0.1);
+    --accent: #1d4ed8;
+    --accent-hi: #2563eb;
+    --emerald: #1a7f37;
+    --amber: #b45309;
+    --rose: #c00;
+    --status-ok: #0284c7;
+    --up: #dc2626;
+    --down: #1a7f37;
+    --warn-bg: #fff3cd;
+    --warn-border: #e6c87a;
+    --warn-ink: #7a5b00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height: 1.55; -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 20px 18px 48px; }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--accent-hi);
+    display: grid; place-items: center; font-weight: 800; font-family: var(--mono); font-size: 15px;
+  }
+  .brand h1 { font-size: 18px; margin: 0; letter-spacing: -0.02em; }
+  .brand p { font-size: 12px; margin: 2px 0 0; color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, select {
+    font-family: inherit; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 8px; padding: 6px 11px; font-size: 13px;
+  }
+  a.ctrl-link {
+    text-decoration: none; font-family: inherit; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 8px; padding: 6px 11px; font-size: 13px;
+    font-weight: 600;
+  }
+  a.ctrl-link:hover, button:hover { border-color: var(--accent-hi); }
+  button { cursor: pointer; font-weight: 600; }
+  button.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  .warn {
+    background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-ink);
+    border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 700; margin: 12px 0;
+  }
+  .banner {
+    border: 1px solid var(--rose); color: var(--rose); background: var(--surface);
+    border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 12px 0;
+  }
+  .banner.hidden, .hidden { display: none; }
+  .date-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; font-size: 13px; color: var(--muted); }
+  .date-row .hist-note { color: var(--amber); font-weight: 700; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+  .kpi-label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 24px; font-weight: 700; font-family: var(--mono); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .section-title { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 11px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  th { font-size: 11px; color: var(--muted); text-transform: uppercase; background: var(--surface-2); letter-spacing: 0.03em; }
+  td.mono, th.mono { font-family: var(--mono); }
+  .badge {
+    display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    background: var(--surface-2); border: 1px solid var(--border); margin-right: 4px;
+  }
+  .badge.ok { color: var(--status-ok); border-color: rgba(56,189,248,0.4); }
+  .badge.warn { color: var(--amber); border-color: rgba(251,191,36,0.45); }
+  .badge.bad { color: var(--rose); border-color: rgba(244,63,94,0.45); }
+  .badge.accent { color: var(--accent-hi); border-color: rgba(96,165,250,0.45); }
+  .badge.new { color: var(--rose); border-color: rgba(244,63,94,0.45); }
+  .empty { color: var(--muted); font-size: 13px; padding: 14px 0; }
+  pre {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px; font-family: var(--mono); font-size: 12px; overflow-x: auto; margin: 8px 0 0;
+    white-space: pre-wrap; word-break: break-all;
+  }
+  details.raw-toggle { margin-top: 10px; font-size: 12px; color: var(--muted); }
+  details.raw-toggle summary { cursor: pointer; font-weight: 600; }
+  .chg-up { color: var(--up); } .chg-down { color: var(--down); }
+  .neg { color: var(--rose); } .pos { color: var(--down); }
+  .v2banner { background: #1a7f37; color: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .v2banner.empty-pos { background: #8a6d1a; }
+  .v2banner .big { font-size: 30px; font-weight: 800; }
+  .v2banner .rowline { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 14px; }
+  .stock { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 10px 0; background: var(--surface); }
+  .stock .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .stock .name { font-size: 16px; font-weight: 700; }
+  .stock .score { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .tag { display: inline-block; font-size: 12px; background: var(--surface-2); color: var(--ink); border-radius: 6px; padding: 1px 6px; margin-left: 6px; border: 1px solid var(--border); }
+  .tag.new { background: #ffe8e8; color: #a00; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 8px; font-size: 14px; }
+  .grid .k { color: var(--muted); font-size: 12px; }
+  .grid .v { font-weight: 700; }
+  .kv { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+  .kv:last-child { border-bottom: none; }
+  .kv b { font-variant-numeric: tabular-nums; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .foot { font-size: 12px; color: var(--muted); margin-top: 16px; line-height: 1.7; }
+  .foot a { color: var(--accent-hi); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="brand-mark">A股</div>
+      <div>
+        <h1 id="wb-title">A股工作台</h1>
+        <p id="wb-sub">V2 风控 · 每日 Top10 · 模拟账户 · 自有账本（只读静态站）</p>
+      </div>
+    </div>
+    <div class="controls">
+      <a class="ctrl-link" id="btn-slim" href="../index.html">瘦版页</a>
+      <button type="button" id="btn-lang">中文 / EN</button>
+      <button type="button" id="btn-theme">浅色 / 深色</button>
+    </div>
+  </header>
+
+  <div class="warn" id="warn-bar">⚠ 观察名单，非买入建议。Top10 为实验/观察，未经回测验证；模拟账户非真钱。</div>
+  <div class="banner hidden" id="status-banner"></div>
+
+  <div class="date-row">
+    <label for="date-select" id="date-label">交易日</label>
+    <select id="date-select"></select>
+    <span id="date-meta" class="sub">正在加载数据…</span>
+    <span id="hist-note" class="hist-note hidden"></span>
+  </div>
+
+  <nav class="tabs" id="tab-bar">
+    <button type="button" data-tab="home" class="active">首页</button>
+    <button type="button" data-tab="health">数据健康</button>
+    <button type="button" data-tab="v2">V2 总闸</button>
+    <button type="button" data-tab="top10">每日 Top10</button>
+    <button type="button" data-tab="account">模拟账户</button>
+    <button type="button" data-tab="ledger">自有账本</button>
+  </nav>
+
+  <section id="panel-home"><p class="empty">正在加载数据…（如长时间停留于此，请用 python3 -m http.server 在 stock-web 目录下打开本页；file:// 打开仅展示布局，不加载数据。）</p></section>
+  <section id="panel-health" class="hidden"><p class="empty">正在加载数据…</p></section>
+  <section id="panel-v2" class="hidden"><p class="empty">正在加载数据…</p></section>
+  <section id="panel-top10" class="hidden"><p class="empty">正在加载数据…</p></section>
+  <section id="panel-account" class="hidden"><p class="empty">正在加载数据…</p></section>
+  <section id="panel-ledger" class="hidden"><p class="empty">正在加载数据…</p></section>
+
+  <div class="foot" id="page-foot">
+    V2 规则：沪深300 20日动量 &gt; 0 且 20日年化波动率 &lt; 30% 才满仓，否则空仓；关键数据缺失为 DATA_NOT_READY。<br>
+    成本口径（已冻结）：往返 25bp，买入 10bp、卖出 15bp，最低佣金 5 元/边。<br>
+    工作台说明：本页为 P6 工作台首期六页（首页、数据健康、V2、Top10、模拟账户、自有账本）；策略目录、DSA、回测实验页延期到 P6 之后。数据每日 17:30 生成，来自 site/*.json 静态文件，无后端、无登录。<br>
+    界面框架基于 <a href="https://github.com/ZhuLinsen/alphasift" target="_blank" rel="noopener noreferrer">AlphaSift</a>（Apache-2.0）修改，许可证原文见 <a href="../vendor/alphasift-698fe09/LICENSE">LICENSE</a>；数据与选股逻辑为自有系统，基线 BASELINE_V1 已冻结。<br>
+    来源：site/summary.json 与 site/days/&lt;日期&gt;.json（由 render_data.py 只读生产账本生成）。
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* 文案词典：仅界面 chrome 用中/EN 切换；业务数据本身只出中文。 */
+  var TEXT = {
+    zh: {
+      title: "A股工作台",
+      sub: "V2 风控 · 每日 Top10 · 模拟账户 · 自有账本（只读静态站）",
+      warn: "⚠ 观察名单，非买入建议。Top10 为实验/观察，未经回测验证；模拟账户非真钱。",
+      date_label: "交易日",
+      tabs: { home: "首页", health: "数据健康", v2: "V2 总闸", top10: "每日 Top10", account: "模拟账户", ledger: "自有账本" },
+      lang_btn: "中文 / EN", theme_btn: "浅色 / 深色",
+      loading: "正在加载数据…",
+      load_fail: "数据未加载：site/summary.json 读取失败。请用 python3 -m http.server 在 stock-web 目录下打开本页（file:// 打开仅展示布局，不加载数据）。",
+      day_fail: "当日数据未生成（DATA_NOT_READY）。",
+      hist_note: "正在查看历史日期",
+      latest_note: "最新",
+      raw_json: "查看原始 JSON"
+    },
+    en: {
+      title: "A-Share Workbench",
+      sub: "V2 gate · Daily Top10 · Paper account · Own ledger (read-only static site)",
+      warn: "⚠ Watchlist only, not investment advice. Top10 is experimental / observational, not backtest-validated; the paper account is not real money.",
+      date_label: "Trade date",
+      tabs: { home: "Home", health: "Data Health", v2: "V2 Gate", top10: "Daily Top10", account: "Paper Account", ledger: "Own Ledger" },
+      lang_btn: "中文 / EN", theme_btn: "Light / Dark",
+      loading: "Loading data…",
+      load_fail: "Data not loaded: failed to read site/summary.json. Open this page via python3 -m http.server from the stock-web directory (file:// shows layout only, no data).",
+      day_fail: "Data for this date was not generated (DATA_NOT_READY).",
+      hist_note: "Viewing a historical date",
+      latest_note: "latest",
+      raw_json: "View raw JSON"
+    }
+  };
+
+  var state = {
+    lang: initialLang(),
+    theme: initialTheme(),
+    tab: "home",
+    latestDate: "",
+    currentDate: "",
+    summary: null,
+    statusDoc: null,
+    days: {}   /* date -> days/<date>.json */
+  };
+
+  function initialLang() {
+    var qp = null;
+    try { qp = new URLSearchParams(window.location.search).get("lang"); } catch (_) {}
+    if (qp === "en" || qp === "zh") return qp;
+    try {
+      var saved = window.localStorage.getItem("ashare_wb_lang");
+      if (saved === "en" || saved === "zh") return saved;
+    } catch (_) {}
+    return "zh";
+  }
+
+  function initialTheme() {
+    var qp = null;
+    try { qp = new URLSearchParams(window.location.search).get("theme"); } catch (_) {}
+    if (qp === "dark" || qp === "light") return qp;
+    try {
+      var saved = window.localStorage.getItem("ashare_wb_theme");
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (_) {}
+    return "light";
+  }
+
+  function t(key) {
+    return (TEXT[state.lang] && TEXT[state.lang][key]) || TEXT.zh[key] || key;
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    try { window.localStorage.setItem("ashare_wb_theme", state.theme); } catch (_) {}
+  }
+
+  function applyLang() {
+    try { window.localStorage.setItem("ashare_wb_lang", state.lang); } catch (_) {}
+    var title = document.getElementById("wb-title");
+    if (title) title.textContent = t("title");
+    var sub = document.getElementById("wb-sub");
+    if (sub) sub.textContent = t("sub");
+    var warn = document.getElementById("warn-bar");
+    if (warn) warn.textContent = t("warn");
+    var dl = document.getElementById("date-label");
+    if (dl) dl.textContent = t("date_label");
+    var lb = document.getElementById("btn-lang");
+    if (lb) lb.textContent = t("lang_btn");
+    var tb = document.getElementById("btn-theme");
+    if (tb) tb.textContent = t("theme_btn");
+    var tabs = document.querySelectorAll("#tab-bar button[data-tab]");
+    for (var i = 0; i < tabs.length; i++) {
+      var k = tabs[i].getAttribute("data-tab");
+      if (TEXT[state.lang].tabs[k]) tabs[i].textContent = TEXT[state.lang].tabs[k];
+    }
+  }
+
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function fmtMoney(v) {
+    if (v == null || !isFinite(v)) return "—";
+    return Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function fmtPct(v, digits) {
+    if (v == null || !isFinite(v)) return "—";
+    var d = (digits == null ? 2 : digits);
+    var n = Number(v) * 100;
+    return (n > 0 ? "+" : "") + n.toFixed(d) + "%";
+  }
+
+  function fmtNum(v, digits) {
+    if (v == null || !isFinite(v)) return "—";
+    return Number(v).toFixed(digits == null ? 2 : digits);
+  }
+
+  function pctClass(v) {
+    if (v == null || !isFinite(v) || Number(v) === 0) return "";
+    return Number(v) > 0 ? "pos" : "neg";
+  }
+
+  function badge(text, tone) {
+    return '<span class="badge' + (tone ? " " + tone : "") + '">' + esc(text) + "</span>";
+  }
+
+  function rawToggle(obj, label) {
+    var s;
+    try { s = JSON.stringify(obj, null, 1); } catch (_) { s = String(obj); }
+    return '<details class="raw-toggle"><summary>' + esc(label || t("raw_json")) +
+      "</summary><pre>" + esc(s) + "</pre></details>";
+  }
+
+  /* 只读相对路径静态 JSON；不调用任何 /api/* 端点，不读生产文件。 */
+  function fetchJson(path) {
+    return fetch(path, { headers: { Accept: "application/json" }, cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.status + " " + path);
+        return res.json();
+      });
+  }
+
+  function dayPath(date) { return "../site/days/" + date + ".json"; }
+
+  /* ---------------- 各页渲染（纯函数：数据对象 -> HTML 字符串） ---------------- */
+
+  function renderHome(day, summary) {
+    var v2 = day.v2 || {};
+    var ts = summary.top10_summary || {};
+    var ac = summary.account_summary || {};
+    var dh = (day.data_health && day.data_health.p1) || {};
+    var dc = (day.data_health && day.data_health.daily_collection) || {};
+    var flip = "";
+    var hist = day.v2_history || [];
+    if (hist.length >= 2) {
+      var a = hist[hist.length - 2], b = hist[hist.length - 1];
+      if (a.position_next_day !== b.position_next_day) {
+        flip = '<div class="card">' + badge("翻仓", "warn") +
+          " V2 仓位由 " + esc(a.date) + " " + esc(a.position_next_day_pct) + " 变为 " +
+          esc(b.date) + " " + esc(b.position_next_day_pct) +
+          "（动量由 " + fmtPct(a.mom20) + " 变为 " + fmtPct(b.mom20) + "）。</div>";
+      }
+    }
+    var html = '<div class="kpi-grid">';
+    html += '<div class="card"><div class="kpi-label">V2 风控 · 沪深300</div><div class="kpi-val">' +
+      esc(v2.position_next_day_pct || "—") + " " + esc(v2.position_word || "") +
+      '</div><div class="kpi-sub">收盘 ' + fmtMoney(v2.close) + " · 动量 " + fmtPct(v2.mom20) +
+      " · 波动率 " + fmtPct(v2.vol20_ann) + "</div></div>";
+    html += '<div class="card"><div class="kpi-label">Top10 头名</div><div class="kpi-val">' +
+      esc(ts.head_name || "—") + '</div><div class="kpi-sub">' + esc(ts.head_code || "") +
+      " · 得分 " + fmtNum(ts.head_score, 3) + " · 参考价 " + fmtMoney(ts.head_ref_price) + " 元</div></div>";
+    html += '<div class="card"><div class="kpi-label">模拟账户总值</div><div class="kpi-val">' +
+      fmtMoney(ac.total_value) + ' 元</div><div class="kpi-sub">当日 <span class="' + pctClass(ac.daily_pnl) + '">' +
+      (ac.daily_pnl > 0 ? "+" : "") + fmtMoney(ac.daily_pnl) + " 元</span> · 累计 " + fmtPct(ac.cum_return) + "</div></div>";
+    html += '<div class="card"><div class="kpi-label">数据健康</div><div class="kpi-val" style="font-size:18px">' +
+      esc((day.data_health && day.data_health.baseline && day.data_health.baseline.status) || "—") +
+      '</div><div class="kpi-sub">' + esc(dh.review || "") + "</div></div>";
+    html += "</div>" + flip;
+    html += '<div class="card"><div class="section-title">今日要点</div>';
+    html += "<p>Top10 变化：" + esc(ts.change_note || "—") + "；可入选 " + esc(ts.eligible == null ? "—" : ts.eligible) + " 只。</p>";
+    html += "<p>当日采集：" + esc(dc.coverage_note || "—") + " " +
+      (dc.status === "OK" ? badge("OK", "ok") : badge(dc.status || "DATA_NOT_READY", "warn")) + "</p>";
+    html += '<p class="note">数据截至 ' + esc(day.trade_date) + " 收盘 · 生成于 " + esc(day.generated_at) +
+      " · 数据版本 " + esc(day.data_version) + " · 基线 " + esc(day.baseline) + "（已冻结）。</p></div>";
+    html += rawToggle(summary, t("raw_json") + " · summary.json");
+    return html;
+  }
+
+  function renderHealth(day) {
+    var dh = day.data_health || {};
+    var base = dh.baseline || {};
+    var rules = dh.rules || {};
+    var p1 = dh.p1 || {};
+    var ten = p1.ten_day_test || {};
+    var rec = p1.reconciliation_first_edition || {};
+    var dc = dh.daily_collection || {};
+    var srcs = dc.sources || {};
+    var html = '<div class="row">';
+    html += '<div class="card"><div class="section-title">基线</div>' +
+      '<div class="kv"><span>基线</span><b>' + esc(base.name || "—") + "</b></div>" +
+      '<div class="kv"><span>状态</span><b>' + esc(base.status || "—") + "</b></div>" +
+      '<div class="kv"><span>回归测试</span><b>' + esc(base.regression || "—") + "</b></div>" +
+      '<div class="kv"><span>冻结日期</span><b>' + esc(base.frozen_date || "—") + "</b></div></div>";
+    html += '<div class="card"><div class="section-title">规则冻结</div>' +
+      '<div class="kv"><span>V2 / Top10 / 成本</span><b>' + esc(rules.v2_top10_cost || "—") + "</b></div>" +
+      '<div class="kv"><span>成本口径</span><b>' + esc(rules.cost_policy || "—") + "</b></div>" +
+      '<div class="kv"><span>成本口径（详情）</span><b>往返 ' + esc(day.cost_policy ? day.cost_policy.round_trip_bps : "—") +
+      "bp，买入 " + esc(day.cost_policy ? day.cost_policy.buy_bps : "—") +
+      "bp、卖出 " + esc(day.cost_policy ? day.cost_policy.sell_bps : "—") + "bp</b></div></div>";
+    html += "</div>";
+    html += '<div class="card"><div class="section-title">数据层 P1</div>' +
+      '<div class="kv"><span>数据版本</span><b>' + esc(p1.data_version || "—") + "</b></div>" +
+      '<div class="kv"><span>样本截至</span><b>' + esc(p1.as_of_date || "—") + "</b></div>" +
+      '<div class="kv"><span>评审</span><b>' + esc(p1.review || "—") + "</b></div>" +
+      '<div class="kv"><span>10 日采集</span><b>' + esc(ten.status || "—") + " · 已完成 " + esc(ten.done == null ? "—" : ten.done) +
+      " / 10 · " + esc(ten.window || "") + "</b></div>" +
+      '<div class="kv"><span>首版三源对账</span><b>' + esc(rec.cells == null ? "—" : rec.cells) + " 格 · 正常 " +
+      esc(rec.normal == null ? "—" : rec.normal) + " · 缺数 " + esc(rec.missing == null ? "—" : rec.missing) +
+      " · 阻断 " + esc(rec.blocked == null ? "—" : rec.blocked) + "</b></div>" +
+      '<p class="note">' + esc(rec.note || "") + "。对账阈值：价格差异 ≤0.2% 正常、0.2–0.5% 告警、&gt;0.5% 阻断；成交量 ≤2% 正常、2–5% 复核、&gt;5% 阻断。</p></div>";
+    var order = [["tdx", "通达信 TDX"], ["baostock", "BaoStock"], ["akshare_sina", "AkShare 新浪"]];
+    html += '<div class="card"><div class="section-title">当日采集 · ' + esc(dc.date || day.trade_date) + " " +
+      (dc.status === "OK" ? badge("OK", "ok") : badge(dc.status || "DATA_NOT_READY", "warn")) + "</div>" +
+      '<div class="table-wrap"><table><tr><th>数据源</th><th>行数</th><th>状态</th></tr>';
+    order.forEach(function (pair) {
+      var s = srcs[pair[0]] || {};
+      html += "<tr><td>" + esc(pair[1]) + "</td><td class=\"mono\">" + esc(s.rows == null ? "—" : s.rows) +
+        "</td><td>" + esc(s.status || "—") + (s.env ? " · " + esc(s.env) : "") + "</td></tr>";
+    });
+    html += "</table></div>";
+    var rc = dc.reconcile;
+    if (rc && rc.worst_level_counts) {
+      html += '<p class="note">对账汇总：' + esc(JSON.stringify(rc.worst_level_counts)) + "。</p>";
+    }
+    html += '<p class="note">' + esc(dc.coverage_note || "") + "</p></div>";
+    html += rawToggle(day.data_health, t("raw_json") + " · data_health");
+    return html;
+  }
+
+  function svgLine(series, labels) {
+    var W = 720, H = 180, padL = 56, padR = 12, padT = 12, padB = 26;
+    var vals = series.map(function (p) { return p[1]; });
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    if (!isFinite(lo) || !isFinite(hi)) return '<p class="empty">暂无序列数据。</p>';
+    if (hi === lo) { hi = lo + 1; lo = lo - 1; }
+    var x = function (i) { return padL + (series.length <= 1 ? 0 : (W - padL - padR) * i / (series.length - 1)); };
+    var y = function (v) { return padT + (1 - (v - lo) / (hi - lo)) * (H - padT - padB); };
+    var pts = series.map(function (p, i) { return x(i).toFixed(1) + "," + y(p[1]).toFixed(1); }).join(" ");
+    var dots = series.map(function (p, i) {
+      return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p[1]).toFixed(1) + '" r="3.5" fill="var(--accent-hi)"><title>' +
+        esc(p[0]) + " " + fmtMoney(p[1]) + "</title></circle>";
+    }).join("");
+    var xlabels = labels.map(function (lb, i) {
+      return '<text x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" font-size="11" fill="var(--muted)" text-anchor="middle">' + esc(lb) + "</text>";
+    }).join("");
+    return '<svg viewBox="0 0 ' + W + " " + H + '" style="width:100%;height:auto;display:block" role="img" aria-label="沪深300收盘价走势">' +
+      '<text x="8" y="20" font-size="11" fill="var(--muted)">' + fmtMoney(hi) + "</text>" +
+      '<text x="8" y="' + (H - padB + 4) + '" font-size="11" fill="var(--muted)">' + fmtMoney(lo) + "</text>" +
+      '<polyline points="' + pts + '" fill="none" stroke="var(--accent-hi)" stroke-width="2"/>' + dots + xlabels + "</svg>";
+  }
+
+  function renderV2(day) {
+    var v2 = day.v2 || {};
+    var hist = day.v2_history || [];
+    var isEmpty = (v2.position_next_day == null);
+    var html = '<div class="v2banner' + (v2.position_next_day === 0 ? " empty-pos" : "") + '">' +
+      "<div>风控开关 V2 · 沪深300</div>" +
+      '<div class="big">' + esc(v2.position_next_day_pct || "—") + " " + esc(v2.position_word || "") + "</div>" +
+      '<div class="rowline"><span>收盘 <b>' + fmtMoney(v2.close) + "</b></span><span>20日动量 <b>" + fmtPct(v2.mom20) +
+      "</b></span><span>20日年化波动率 <b>" + fmtPct(v2.vol20_ann) + "</b></span></div>" +
+      '<div class="rowline" style="opacity:.9"><span>规则：动量 &gt; 0 且波动率 &lt; 30% 才满仓，否则空仓</span></div>' +
+      "</div>";
+    if (isEmpty) {
+      html += '<div class="card"><p class="empty">当日 V2 数据缺失（DATA_NOT_READY），不展示旧日期数据冒充当日。</p></div>';
+      return html;
+    }
+    var flip = "";
+    if (hist.length >= 2) {
+      var a = hist[hist.length - 2], b = hist[hist.length - 1];
+      if (a.position_next_day !== b.position_next_day) {
+        flip = '<p>' + badge("翻仓", "warn") + " " + esc(a.date) + " " + esc(a.position_next_day_pct) + " → " +
+          esc(b.date) + " " + esc(b.position_next_day_pct) + "。</p>";
+      }
+    }
+    html += '<div class="card"><div class="section-title">沪深300收盘价走势（最近 ' + hist.length + " 日）</div>" +
+      svgLine(hist.map(function (r) { return [r.date, r.close]; }),
+        hist.map(function (r) { return r.date.slice(5); })) + flip + "</div>";
+    html += '<div class="card"><div class="section-title">V2 历史序列</div><div class="table-wrap"><table>' +
+      "<tr><th>日期</th><th>沪深300</th><th>动量20日</th><th>波动率20日</th><th>次日仓位</th></tr>";
+    hist.slice().reverse().forEach(function (r) {
+      html += "<tr><td>" + esc(r.date) + '</td><td class="mono">' + fmtMoney(r.close) + '</td><td class="mono">' +
+        fmtPct(r.mom20) + '</td><td class="mono">' + fmtPct(r.vol20_ann) + "</td><td>" +
+        esc(r.position_next_day_pct) + " " + esc(r.position_word) + "</td></tr>";
+    });
+    html += "</table></div>" +
+      '<p class="note">来源：monitor_ledger 当日行；序列为最近 30 日内全部可用行（当前 ' + hist.length + " 行，随账本增长补齐）。</p></div>";
+    html += rawToggle({ v2: v2, v2_history: hist }, t("raw_json") + " · v2");
+    return html;
+  }
+
+  function renderTop10(day) {
+    var top = day.top10 || {};
+    var picks = top.picks || [];
+    var html = '<div class="card"><div class="section-title">每日 Top10 · ' + esc(day.trade_date) + "（" + picks.length + " 只）</div>" +
+      '<p class="sub">可入选 ' + esc(top.eligible == null ? "—" : top.eligible) + " 只 · 变化：" + esc(top.change_note || "—") +
+      " · 纪律价为参考价 ±3%，止损 -10%，止盈 +15% / +30%</p>" +
+      '<p class="note">' + esc(top.disclaimer || "实验/观察，未经回测验证，不是买入建议") + "</p>";
+    picks.forEach(function (p) {
+      var ch = p.change || {};
+      var tagCls = ch.status === "new" ? "tag new" : "tag";
+      html += '<div class="stock"><div class="head"><span class="name">' + esc(p.rank) + " · " + esc(p.name) + " " + esc(p.code) +
+        '</span><span class="score">得分 ' + fmtNum(p.score, 3) + " · " + esc(p.industry) + "</span></div>" +
+        '<span class="' + tagCls + '">' + esc(ch.label || "") + '</span><span class="tag">主因：' + esc(p.top_factor) + "</span>" +
+        '<div class="grid">' +
+        '<div><div class="k">参考价</div><div class="v">' + fmtMoney(p.ref_price) + " 元</div></div>" +
+        '<div><div class="k">买入区 ±3%</div><div class="v">' + fmtMoney(p.buy_low) + " – " + fmtMoney(p.buy_high) + " 元</div></div>" +
+        '<div><div class="k">止损 -10%</div><div class="v">' + fmtMoney(p.stop_price) + " 元</div></div>" +
+        '<div><div class="k">止盈 +15% / +30%</div><div class="v">' + fmtMoney(p.tp1_price) + " / " + fmtMoney(p.tp2_price) + " 元</div></div>" +
+        "</div></div>";
+    });
+    var dropped = top.dropped_out || [];
+    if (dropped.length) {
+      html += '<p class="note">跌出前 10：' + dropped.map(function (d) {
+        return esc(d.name) + " " + esc(d.code) + "（上期第 " + esc(d.rank) + "）";
+      }).join("；") + "。单只模拟账户收益 ≠ Top10 整体结果，Top10 整体以等权结算为准。</p>";
+    }
+    html += "</div>";
+    html += rawToggle(top, t("raw_json") + " · top10");
+    return html;
+  }
+
+  function renderAccount(day) {
+    var ac = day.account || {};
+    var holdings = ac.holdings || {};
+    var stocks = holdings.stock || [];
+    var etfs = holdings.etf || [];
+    var trades = ac.trades_today || [];
+    var html = '<div class="card"><div class="section-title">模拟账户 · 10000 元（非真钱）</div>' +
+      '<p class="sub">' + esc(ac.version || "") + " · 截至 " + esc(day.trade_date) + " 估值</p>" +
+      '<div class="kv"><span>账户总值</span><b>' + fmtMoney(ac.total_value) + " 元</b></div>" +
+      '<div class="kv"><span>当日盈亏</span><b class="' + pctClass(ac.daily_pnl) + '">' +
+      (ac.daily_pnl > 0 ? "+" : "") + fmtMoney(ac.daily_pnl) + " 元</b></div>" +
+      '<div class="kv"><span>累计收益</span><b class="' + pctClass(ac.cum_return) + '">' + fmtPct(ac.cum_return) + "</b></div>" +
+      '<div class="kv"><span>现金</span><b>' + fmtMoney(ac.cash) + " 元</b></div>" +
+      '<div class="kv"><span>选股层市值</span><b>' + fmtMoney(ac.stock_value) + " 元</b></div>" +
+      '<div class="kv"><span>配置层市值</span><b>' + fmtMoney(ac.alloc_value) + " 元</b></div></div>";
+    html += '<div class="card"><div class="section-title">持仓</div>';
+    if (!stocks.length && !etfs.length) html += '<p class="empty">当前无持仓。</p>';
+    stocks.forEach(function (h) {
+      html += '<div class="kv"><span>' + esc(h.name) + " " + esc(h.code) + " × " + esc(h.shares) + " 股</span><b>成本 " +
+        fmtMoney(h.cost_price) + " 元 · " + esc(h.buy_date) + " 建仓</b></div>" +
+        '<p class="note">买入区 ' + fmtMoney(h.buy_low) + " – " + fmtMoney(h.buy_high) + " 元 · 止损 " +
+        fmtMoney(h.stop_price) + " 元 · 止盈 " + fmtMoney(h.tp1_price) + " / " + fmtMoney(h.tp2_price) + " 元</p>";
+    });
+    etfs.forEach(function (e) {
+      if (e.status === "HELD") {
+        html += '<div class="kv"><span>' + esc(e.name) + " " + esc(e.code) + " × " + esc(e.shares) + " 股</span><b>成本 " +
+          fmtMoney(e.cost_price) + " 元 · " + esc(e.buy_date) + " 建仓</b></div>";
+      } else {
+        html += '<div class="kv"><span>' + esc(e.name) + " " + esc(e.code) + "</span><b>" + esc(e.note || e.status) + "</b></div>";
+      }
+    });
+    html += "</div>";
+    html += '<div class="card"><div class="section-title">当日交易 · ' + esc(day.trade_date) + "</div>";
+    if (!trades.length) {
+      html += '<p class="empty">' + esc(day.trade_date) + " 选股层：当日无交易，持仓不变。</p>";
+    } else {
+      html += '<div class="table-wrap"><table><tr><th>方向</th><th>标的</th><th>股数</th><th>执行价</th><th>佣金</th><th>过户费</th><th>总成本</th></tr>';
+      trades.forEach(function (tr) {
+        html += "<tr><td>" + esc(tr.action) + " · " + esc(tr.layer) + "</td><td>" + esc(tr.name) + " " + esc(tr.code) +
+          '</td><td class="mono">' + esc(tr.shares) + '</td><td class="mono">' + fmtMoney(tr.exec_price) +
+          '</td><td class="mono">' + fmtMoney(tr.commission) + '</td><td class="mono">' + fmtMoney(tr.transfer) +
+          '</td><td class="mono">' + fmtMoney(tr.total_cost) + "</td></tr>";
+      });
+      html += "</table></div>";
+    }
+    html += '<p class="note">纪律价：选股层只买当日 Top10 第一名，买入区内才买；V2 翻回 0% 则次日清仓。单只样本收益 ≠ Top10 整体结果。来源：paper_account 账本（account_ledger.jsonl / trades.jsonl / holdings.csv）。</p></div>';
+    html += rawToggle(ac, t("raw_json") + " · account");
+    return html;
+  }
+
+  function renderLedger(daysMap) {
+    var dates = Object.keys(daysMap).sort();
+    var html = '<div class="card"><div class="section-title">模拟账户估值账本</div>';
+    if (!dates.length) {
+      html += '<p class="empty">暂无账本日期（DATA_NOT_READY）。</p></div>';
+      return html;
+    }
+    html += '<div class="table-wrap"><table><tr><th>日期</th><th>账户总值</th><th>当日盈亏</th><th>累计收益</th><th>现金</th><th>选股层市值</th><th>配置层市值</th></tr>';
+    dates.forEach(function (d) {
+      var ac = daysMap[d].account || {};
+      html += "<tr><td>" + esc(d) + '</td><td class="mono">' + fmtMoney(ac.total_value) + '</td><td class="mono ' +
+        pctClass(ac.daily_pnl) + '">' + (ac.daily_pnl > 0 ? "+" : "") + fmtMoney(ac.daily_pnl) +
+        '</td><td class="mono ' + pctClass(ac.cum_return) + '">' + fmtPct(ac.cum_return) +
+        '</td><td class="mono">' + fmtMoney(ac.cash) + '</td><td class="mono">' + fmtMoney(ac.stock_value) +
+        '</td><td class="mono">' + fmtMoney(ac.alloc_value) + "</td></tr>";
+    });
+    html += "</table></div>" +
+      '<p class="note">每行对应 paper_account 账本当日 daily_valuation 行；成本口径往返 25bp（买入 10bp、卖出 15bp，最低佣金 5 元/边）；T+1。历史随每日 days 文件累积，当前 ' + dates.length + " 日。</p></div>";
+    var allTrades = [];
+    dates.forEach(function (d) {
+      (daysMap[d].account && daysMap[d].account.trades_today || []).forEach(function (tr) {
+        allTrades.push(tr);
+      });
+    });
+    html += '<div class="card"><div class="section-title">交易流水</div>';
+    if (!allTrades.length) {
+      html += '<p class="empty">所载日期内无交易记录。</p>';
+    } else {
+      html += '<div class="table-wrap"><table><tr><th>日期</th><th>方向</th><th>标的</th><th>股数</th><th>开盘价</th><th>执行价</th><th>佣金</th><th>过户费</th><th>总成本</th></tr>';
+      allTrades.forEach(function (tr) {
+        html += "<tr><td>" + esc(tr.date) + "</td><td>" + esc(tr.action) + " · " + esc(tr.layer) + "</td><td>" +
+          esc(tr.name) + " " + esc(tr.code) + '</td><td class="mono">' + esc(tr.shares) + '</td><td class="mono">' +
+          fmtMoney(tr.open) + '</td><td class="mono">' + fmtMoney(tr.exec_price) + '</td><td class="mono">' +
+          fmtMoney(tr.commission) + '</td><td class="mono">' + fmtMoney(tr.transfer) + '</td><td class="mono">' +
+          fmtMoney(tr.total_cost) + "</td></tr>";
+      });
+      html += "</table></div>";
+    }
+    html += "</div>";
+    html += '<div class="card"><div class="section-title">Top10 等权结算</div>' +
+      '<p class="empty">Top10 等权次日超额结算尚未接入 site JSON（首批 T+5 结算 12-08 才出），本页暂不展示 Top10 结算曲线与收益数字，不编数。待 P2/P3 接入后再展示。</p></div>';
+    var ledgerJson = {};
+    dates.forEach(function (d) { ledgerJson[d] = daysMap[d].account || {}; });
+    html += rawToggle(ledgerJson, t("raw_json") + " · 账本（模拟账户）");
+    return html;
+  }
+
+  /* ---------------- 启动与交互 ---------------- */
+
+  function showTab(name) {
+    state.tab = name;
+    var tabs = document.querySelectorAll("#tab-bar button[data-tab]");
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute("data-tab") === name;
+      if (on) tabs[i].classList.add("active"); else tabs[i].classList.remove("active");
+    }
+    ["home", "health", "v2", "top10", "account", "ledger"].forEach(function (k) {
+      var sec = document.getElementById("panel-" + k);
+      if (sec) { if (k === name) sec.classList.remove("hidden"); else sec.classList.add("hidden"); }
+    });
+  }
+
+  function renderAll() {
+    var day = state.days[state.currentDate];
+    var meta = document.getElementById("date-meta");
+    var hist = document.getElementById("hist-note");
+    if (!day) return;
+    if (meta) {
+      meta.textContent = "数据截至 " + day.trade_date + " 收盘 · 生成于 " + day.generated_at +
+        " · 数据版本 " + day.data_version + " · 基线 " + day.baseline + "（已冻结）";
+    }
+    if (hist) {
+      if (state.currentDate !== state.latestDate) {
+        hist.classList.remove("hidden");
+        hist.textContent = t("hist_note") + " " + state.currentDate + "（" + t("latest_note") + " " + state.latestDate + "）";
+      } else { hist.classList.add("hidden"); hist.textContent = ""; }
+    }
+    var setHtml = function (id, html) {
+      var n = document.getElementById(id);
+      if (n) n.innerHTML = html;
+    };
+    setHtml("panel-home", renderHome(day, state.summary));
+    setHtml("panel-health", renderHealth(day));
+    setHtml("panel-v2", renderV2(day));
+    setHtml("panel-top10", renderTop10(day));
+    setHtml("panel-account", renderAccount(day));
+    setHtml("panel-ledger", renderLedger(state.days));
+    var title = document.querySelector("title");
+    if (title) title.textContent = t("title") + " · " + state.currentDate;
+  }
+
+  function showBanner(msg) {
+    var b = document.getElementById("status-banner");
+    if (!b) return;
+    if (!msg) { b.classList.add("hidden"); b.textContent = ""; return; }
+    b.classList.remove("hidden");
+    b.textContent = msg;
+  }
+
+  function dateListBackFrom(latest, n) {
+    var out = [];
+    var d = new Date(latest + "T12:00:00+08:00");
+    for (var i = 0; i < n; i++) {
+      var y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, "0"), dd = String(d.getDate()).padStart(2, "0");
+      out.push(y + "-" + m + "-" + dd);
+      d.setDate(d.getDate() - 1);
+    }
+    return out;
+  }
+
+  function init() {
+    applyTheme();
+    applyLang();
+    var tabs = document.querySelectorAll("#tab-bar button[data-tab]");
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener("click", function (ev) {
+        showTab(ev.currentTarget.getAttribute("data-tab"));
+      });
+    }
+    var lb = document.getElementById("btn-lang");
+    if (lb) lb.addEventListener("click", function () {
+      state.lang = state.lang === "zh" ? "en" : "zh";
+      applyLang();
+      renderAll();
+    });
+    var tb = document.getElementById("btn-theme");
+    if (tb) tb.addEventListener("click", function () {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      applyTheme();
+    });
+    var sel = document.getElementById("date-select");
+    if (sel) sel.addEventListener("change", function () {
+      state.currentDate = sel.value;
+      renderAll();
+    });
+
+    fetchJson("../site/status.json").then(function (st) { state.statusDoc = st; return fetchJson("../site/summary.json"); })
+      .then(function (summary) {
+        state.summary = summary;
+        state.latestDate = summary.trade_date;
+        return fetchJson(dayPath(state.latestDate)).then(function (day) {
+          state.days[state.latestDate] = day;
+          state.currentDate = state.latestDate;
+          var cands = dateListBackFrom(state.latestDate, 14);
+          var probes = cands.slice(1).map(function (d) {
+            return fetchJson(dayPath(d)).then(function (dd) { state.days[d] = dd; }).catch(function () {});
+          });
+          return Promise.all(probes);
+        }).catch(function () {
+          /* 最新日文件缺失：退到 status.json 的 last_good_date，不拿旧数冒充当日。 */
+          var good = state.statusDoc && state.statusDoc.last_good_date;
+          if (good && good !== state.latestDate) {
+            return fetchJson(dayPath(good)).then(function (day) {
+              state.days[good] = day;
+              state.currentDate = good;
+              showBanner(t("day_fail") + " " + state.latestDate + " 未生成，当前展示最近成功日 " + good + "。");
+            });
+          }
+          throw new Error("days file missing for " + state.latestDate);
+        });
+      })
+      .then(function () {
+        var dates = Object.keys(state.days).sort().reverse();
+        if (sel) {
+          sel.innerHTML = dates.map(function (d) {
+            return '<option value="' + esc(d) + '"' + (d === state.currentDate ? " selected" : "") + ">" + esc(d) + "</option>";
+          }).join("");
+        }
+        if (state.statusDoc && state.statusDoc.status && state.statusDoc.status !== "OK") {
+          showBanner("生成状态 " + state.statusDoc.status + "（" + (state.statusDoc.trade_date || "") + "）：" +
+            (state.statusDoc.reason || "") + " 最近成功日 " + (state.statusDoc.last_good_date || "—") + "。");
+        }
+        renderAll();
+      })
+      .catch(function (err) {
+        showBanner(t("load_fail"));
+        var meta = document.getElementById("date-meta");
+        if (meta) meta.textContent = "DATA_NOT_READY";
+      });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

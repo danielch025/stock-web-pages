@@ -1,0 +1,141 @@
+{
+ "trade_date": "2026-12-02",
+ "generated_at": "2026-12-02 21:42:26 CST",
+ "data_version": "SITE_DATA_V1",
+ "baseline": "BASELINE_V1",
+ "baseline_frozen_date": "2026-12-02",
+ "source_snapshot": {
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/monitor_ledger.jsonl": {
+   "sha256": "d15294fd36439af3",
+   "version": "MONITOR_V1"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_picks_2026-12-02.json": {
+   "sha256": "831584b897b522d5",
+   "version": "DAILY_PICKS_V1"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/account_ledger.jsonl": {
+   "sha256": "5e78210a0fc9077e",
+   "version": "REAL_RULES_V3.1"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/holdings.csv": {
+   "sha256": "2aff5634768bb4fb"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/etf_holdings.csv": {
+   "sha256": "2f8124b92ceb2b1b"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/trades.jsonl": {
+   "sha256": "8478a313502def75"
+  },
+  "data_layer/data_status.json": {
+   "sha256": "3aab684122f04d76"
+  },
+  "baseline/BASELINE_V1/cost_policy_v1.json": {
+   "sha256": "f536cb7ae8736478",
+   "version": "cost_policy_v1"
+  }
+ },
+ "status": "OK",
+ "v2": {
+  "date": "2026-12-02",
+  "close": 4076.09,
+  "mom20": -0.0062,
+  "vol20_ann": 0.1899,
+  "position_next_day": 0.0,
+  "position_next_day_pct": "0%",
+  "position_word": "空仓"
+ },
+ "top10_summary": {
+  "count": 10,
+  "eligible": 2171,
+  "head_code": "600345",
+  "head_name": "长江通信",
+  "head_score": 1.528,
+  "head_ref_price": 38.29,
+  "change_summary": {
+   "new": 1,
+   "returning": 0,
+   "continuing": 9
+  },
+  "change_note": "新加入 1 只、回归 0 只、延续 9 只（与上一期 Top10 对比）",
+  "dropped_out": [
+   {
+    "name": "光环新网",
+    "code": "300383",
+    "rank": 10,
+    "hard_filtered": false
+   }
+  ]
+ },
+ "account_summary": {
+  "version": "REAL_RULES_V3.1",
+  "total_value": 10141.54,
+  "daily_pnl": 163.9,
+  "cum_return": 0.0142,
+  "cash": 5162.64,
+  "stock_value": 3829.0,
+  "alloc_value": 1149.9
+ },
+ "cost_policy": {
+  "policy_id": "cost_policy_v1",
+  "round_trip_bps": 25,
+  "buy_bps": 10,
+  "sell_bps": 15,
+  "minimum_commission_cny_per_side": 5.0
+ },
+ "data_health": {
+  "baseline": {
+   "name": "BASELINE_V1",
+   "status": "已冻结",
+   "regression": "通过",
+   "frozen_date": "2026-12-02"
+  },
+  "rules": {
+   "v2_top10_cost": "已冻结，未改动",
+   "cost_policy": "cost_policy_v1，往返25bp"
+  },
+  "p1": {
+   "data_version": "DATA_V1-收尾",
+   "as_of_date": "2026-12-01",
+   "review": "中期复验部分通过（B1 合并环境待 10 日窗口验证）；10 日采集中（12-02～12-15），P2 未启动",
+   "ten_day_test": {
+    "status": "进行中",
+    "done": 1,
+    "window": "2026-12-02..2026-12-15"
+   },
+   "reconciliation_first_edition": {
+    "cells": 99,
+    "normal": 96,
+    "missing": 3,
+    "blocked": 0,
+    "note": "缺数均为 BaoStock 沪深300指数空表"
+   }
+  },
+  "daily_collection": {
+   "date": "2026-12-02",
+   "status": "DATA_NOT_READY",
+   "sources": {
+    "tdx": {
+     "env": null,
+     "rows": 40,
+     "status": "OK"
+    },
+    "baostock": {
+     "rows": 0,
+     "status": "MISSING"
+    },
+    "akshare_sina": {
+     "rows": 0,
+     "status": "MISSING"
+    }
+   },
+   "reconcile": {
+    "worst_level_counts": {
+     "缺数": 33
+    },
+    "blocked_cells": [],
+    "warn_cells": []
+   },
+   "coverage_note": "当日统一表实际为 TDX 单源，交叉核对覆盖 0/33"
+  }
+ }
+}
