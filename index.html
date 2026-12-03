@@ -688,6 +688,13 @@ details.our-more summary:hover { color: var(--ink); }
 /* 单策略时 explorer 卡片占满整行：底座按 10 套策略排卡，我们只有 1 套；
    独占一卡时不留空列（P3 第二轨接入后自动恢复多列）。2026-12-03 用户拍屏反馈 04 节表只占左 1/3。 */
 #latest .card:only-child, #history .card:only-child { grid-column: 1 / -1; }
+/* ============ 结算窗口表 + 多窗口曲线（PRD 1.1 / 1.2）============ */
+#win-trend { display: none !important; }
+#settle-windows .settle-win-row { cursor: pointer; }
+#settle-windows .settle-win-row:hover td { background: var(--accent-soft); }
+#settle-windows .settle-detail td { background: transparent; }
+.legend-btn:disabled { opacity: 0.55; cursor: default; }
+#trend-insufficient { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -785,7 +792,7 @@ details.our-more summary:hover { color: var(--ink); }
     <div class="sec-head">
       <div>
         <h2><span class="sec-num">01</span><span data-i18n="sec1_title">今日高共识精选与盘面快照</span></h2>
-        <p class="sec-hint" data-i18n="sec1_hint">当日 Top10 观察名单与 V2 仓位、盘面快照；共识须 ≥2 个策略同时命中才上榜（当前仅一套策略，共识暂空）。</p>
+        <p class="sec-hint" data-i18n="sec1_hint">今天挑出来的 10 只股票、现在满仓还是空仓都在这一节；“共识”是好几套办法同时看中同一只股票才算，现在只有一套办法在跑，所以这里是空的。</p>
       </div>
     </div>
     <div class="bento-command">
@@ -803,7 +810,7 @@ details.our-more summary:hover { color: var(--ink); }
     <div class="sec-head">
       <div>
         <h2><span class="sec-num">02</span><span data-i18n="sec2_title">策略 T+N 超额排行榜</span></h2>
-        <p class="sec-hint" data-i18n-html="sec2_hint">按单只选股统计已到期窗口（超额 = 选股收益 − 同期市场基准收益）；当前仅 T+1 有已结算期数（4 期），T+5/T+10/T+20 待结算。</p>
+        <p class="sec-hint" data-i18n-html="sec2_hint">看挑出来的股票比大盘多赚还是少赚，正数就是跑赢、负数就是跑输；现在只有 1 天后的成绩算出来了，已结算期数（4 期），5 天、10 天、20 天后的还没到日子。</p>
       </div>
       <div class="controls" style="margin-bottom:0;">
         <div class="seg" id="win-score"></div>
@@ -819,10 +826,11 @@ details.our-more summary:hover { color: var(--ink); }
       <div class="pill-tabs" id="market-score-pills"></div>
     </div>
     <div class="panel scroll"><table id="scorecard"></table></div>
+    <div id="settle-windows"></div>
     <div class="small dim" style="margin-top:8px;line-height:1.7;">
       成本口径：本页面沿用生产DAILY_PICKS_V1历史结算成本口径：等权收益扣除0.20%一次。该口径不同于P0冻结的回测往返成本25bp，不与AlphaSift T+5评估或P2 BACKTEST_V1直接比较。<br>
       Top10等权、T+1每日轮换假设曲线。样本自2026-11-27起。每期名单先出、窗口走完再结。按决策日收盘价作为统一观察基准价，下一交易日收盘价结算；不代表名单生成后仍可按决策日收盘价成交。不是模拟账户收益，不是实盘收益，不代表可执行策略收益。Top10为实验/观察名单，未经回测验证，不构成买入建议。<br>
-      样本仅 4 期（n&lt;10），仅供观察。曲线在 12-03 处截断。首批 T+5 结算日 2026-12-04，T+10 12-11、T+20 12-25。
+      <span id="settle-sample-note">样本仅 4 期（n&lt;10），仅供观察。曲线在 12-03 处截断。首批 T+5 结算日 2026-12-04，T+10 12-11、T+20 12-25。</span>
     </div>
   </section>
 
@@ -831,7 +839,7 @@ details.our-more summary:hover { color: var(--ink); }
     <div class="sec-head">
       <div>
         <h2><span class="sec-num">03</span><span data-i18n="sec3_title">分赛道累计超额收益走势</span></h2>
-        <p class="sec-hint" data-i18n="sec3_hint">我方 Top10 单一赛道累计超额曲线；点击底部图例可单独聚焦，悬停查看单日明细。</p>
+        <p class="sec-hint" data-i18n="sec3_hint">这条线是把每天“比大盘多赚多少”一点点攒起来的走势，线往上走就是越攒越多，往下走就是在吐回去；点下面图例可以只看一条线，鼠标放上去能看当天的数。</p>
       </div>
       <div class="controls" style="margin-bottom:0;">
         <div class="seg" id="win-trend"></div>
@@ -853,7 +861,8 @@ details.our-more summary:hover { color: var(--ink); }
         <div class="chart-tip" id="chart-tip"></div>
       </div>
       <div class="legend" id="legend"></div>
-      <div class="small dim" style="margin-top:8px;line-height:1.7;">样本仅 4 期（n&lt;10），仅供观察。曲线为 T+1 每日轮换累计几何超额，在 12-03 处截断。累计值按生产账本结算值计算（G1 合同 §4，2026-12-03 修正：累计几何超额 +7.2948%）。</div>
+      <div class="small dim" id="trend-note" style="margin-top:8px;line-height:1.7;">四窗口并列：T+1、T+5、T+10、T+20 各一条累计几何超额曲线（各窗口曲线只画到最后一个有账本行的期，严格截断，不向未来延伸）；每期表的当期超额是算术超额，曲线的累计值是几何超额，两者是两个不同指标；衍生数按账本存储值算。样本仅 4 期（n&lt;10），仅供观察。曲线在 12-03 处截断。累计值按生产账本结算值计算（G1 合同 §4，2026-12-03 修正：累计几何超额 +7.2948%）。多窗口曲线为各期对应持有窗口收益的几何连乘观察指数。T+5/T+10/T+20 窗口存在样本重叠，不代表连续持仓净值或可执行组合收益。</div>
+      <div id="trend-insufficient" class="small dim" style="margin-top:6px;line-height:1.7;"></div>
     </div>
   </section>
 
@@ -862,7 +871,7 @@ details.our-more summary:hover { color: var(--ink); }
     <div class="sec-head">
       <div>
         <h2><span class="sec-num">04</span><span data-i18n="sec4_title">策略选股与历史复盘浏览器</span></h2>
-        <p class="sec-hint" data-i18n="sec4_hint">支持按股票代码、名称、行业或策略名实时过滤；切换「按日回看」可追踪每一天每只候选的 T+1 / T+5 / T+10 / T+20 到期验证结果。</p>
+        <p class="sec-hint" data-i18n="sec4_hint">在这里搜股票、按行业找，当天的 10 只名单都在一张表里；点“按日回看”能翻以前每一天的名单，看它们 1 天、5 天、10 天、20 天后到底涨没涨、比大盘强不强。</p>
       </div>
       <div class="controls" style="margin-bottom:0;">
         <div class="seg" id="explorer-mode">
@@ -888,7 +897,7 @@ details.our-more summary:hover { color: var(--ink); }
     <div class="sec-head">
       <div>
         <h2><span class="sec-num">05</span><span data-i18n="sec5_title">规则榜 vs AI 榜同日配对归因</span></h2>
-        <p class="sec-hint" data-i18n="sec5_hint">仅针对同一策略在同一交易日的双轨运行严格配对对比（同日配对 &lt; 10 日时隐藏差值，单列 AI 缺失率与重合度）。</p>
+        <p class="sec-hint" data-i18n="sec5_hint">这一节是把“只按规则挑”和“让 AI 再排一遍”放在同一天比一比，看谁挑得更好；现在第二条路还没每天跑，所以这里是空的，等攒够 10 天的对比才会出数。</p>
       </div>
       <div class="controls" style="margin-bottom:0;"><div class="seg" id="win-compare"></div></div>
     </div>
@@ -924,7 +933,7 @@ details.our-more summary:hover { color: var(--ink); }
     <div class="sec-head">
       <div>
         <h2><span class="sec-num">06</span><span data-i18n="sec6_title">当日资讯</span></h2>
-        <p class="sec-hint" data-i18n="sec6_hint">当日权威资讯列表；资讯是信息展示，不是交易信号，不影响 Top10 得分与 V2 仓位。</p>
+        <p class="sec-hint" data-i18n="sec6_hint">今天各大官方和财经媒体发的重要消息，按时间排着；只给你看消息，不会因为这些消息改选股名单、也不会改仓位。</p>
       </div>
     </div>
     <div id="our-news-body"><div class="empty" data-i18n="loading">加载中</div></div>
@@ -935,7 +944,7 @@ details.our-more summary:hover { color: var(--ink); }
     <div class="sec-head">
       <div>
         <h2><span class="sec-num">07</span><span data-i18n="sec7_title">今日涨停</span></h2>
-        <p class="sec-hint" data-i18n="sec7_hint">当日收盘涨停池快照：板块分布、连板梯队、涨停股表；展示用，不构成买入建议。</p>
+        <p class="sec-hint" data-i18n="sec7_hint">今天收盘涨停的股票有几只、集中在哪些行业、连续涨停了几天的排队情况；只给你看个热闹，不是让你照着买。</p>
       </div>
     </div>
     <div id="our-limitup-body"><div class="empty" data-i18n="loading">加载中</div></div>
@@ -946,7 +955,7 @@ details.our-more summary:hover { color: var(--ink); }
     <div class="sec-head">
       <div>
         <h2><span class="sec-num">08</span><span data-i18n="sec8_title">行业涨跌</span></h2>
-        <p class="sec-hint" data-i18n="sec8_hint">同花顺板块日线（滞后一天），仅供参考的上下文；不构成选股信号，不影响 Top10 得分与 V2 仓位。</p>
+        <p class="sec-hint" data-i18n="sec8_hint">各个行业今天是涨是跌的排行榜，数据是昨天的（晚一天到）；只当背景看，不会因为哪个行业涨得好就去买它的股票。</p>
       </div>
     </div>
     <div id="our-sectors-body"><div class="empty" data-i18n="loading">加载中</div></div>
@@ -957,7 +966,7 @@ details.our-more summary:hover { color: var(--ink); }
     <div class="sec-head">
       <div>
         <h2><span class="sec-num">09</span><span data-i18n="sec9_title">V2 风控总闸</span></h2>
-        <p class="sec-hint" data-i18n="sec9_hint">沪深300动量+波动率双条件开关：动量 &gt; 0 且波动率 &lt; 30% 才满仓，否则空仓。</p>
+        <p class="sec-hint" data-i18n="sec9_hint">这是管仓位的总开关：只看大盘最近 20 天涨没涨、晃得厉不厉害，涨且稳才满仓，不然就空仓等着。</p>
       </div>
     </div>
     <div id="our-v2-body"><div class="empty" data-i18n="loading">加载中</div></div>
@@ -968,7 +977,7 @@ details.our-more summary:hover { color: var(--ink); }
     <div class="sec-head">
       <div>
         <h2><span class="sec-num">10</span><span data-i18n="sec10_title">模拟账户</span></h2>
-        <p class="sec-hint" data-i18n="sec10_hint">10000 元模拟账户（非真钱），含接力账与风险平价配置层；单只样本收益 ≠ Top10 整体结果。</p>
+        <p class="sec-hint" data-i18n="sec10_hint">一个 1 万元的假账户（不是真钱），照我们的买卖规矩模拟操作，看看会赚还是亏；它每天只买当天第 1 名一只股票，这一只的盈亏不等于整个 Top10 名单的盈亏。</p>
       </div>
     </div>
     <div id="our-account-body"><div class="empty" data-i18n="loading">加载中</div></div>
@@ -979,7 +988,7 @@ details.our-more summary:hover { color: var(--ink); }
     <div class="sec-head">
       <div>
         <h2><span class="sec-num">11</span><span data-i18n="sec11_title">自有账本</span></h2>
-        <p class="sec-hint" data-i18n="sec11_hint">模拟账户估值账本与交易流水；成本口径往返 25bp。</p>
+        <p class="sec-hint" data-i18n="sec11_hint">模拟账户的流水账：每天值多少钱、买了什么卖了什么都记在这里，买卖一次来回的成本按 0.25% 算。</p>
       </div>
     </div>
     <div id="our-ledger-body"><div class="empty" data-i18n="loading">加载中</div></div>
@@ -990,7 +999,7 @@ details.our-more summary:hover { color: var(--ink); }
     <div class="sec-head">
       <div>
         <h2><span class="sec-num">12</span><span data-i18n="sec12_title">数据健康</span></h2>
-        <p class="sec-hint" data-i18n="sec12_hint">基线冻结状态、P1 数据层评审与当日采集对账。</p>
+        <p class="sec-hint" data-i18n="sec12_hint">检查我们的数据靠不靠谱：今天的数据都取到了没有、几家来源对没对上、哪里缺数都写在这里。</p>
       </div>
     </div>
     <div id="our-health-body"><div class="empty" data-i18n="loading">加载中</div></div>
@@ -1051,22 +1060,22 @@ const I18N = {
     loading_pat: "加载形态命中…",
     no_replay_yet: "暂无 250 日形态回放结果",
     sec1_title: "今日高共识精选与盘面快照",
-    sec1_hint: "当日 Top10 观察名单与 V2 仓位、盘面快照；共识须 ≥2 个策略同时命中才上榜（当前仅一套策略，共识暂空）。",
+    sec1_hint: "今天挑出来的 10 只股票、现在满仓还是空仓都在这一节；“共识”是好几套办法同时看中同一只股票才算，现在只有一套办法在跑，所以这里是空的。",
     sec2_title: "策略 T+N 超额排行榜",
-    sec2_hint: "按单只选股统计已到期窗口（超额 = 选股收益 − 同期市场基准收益）；当前仅 T+1 有已结算期数（4 期），T+5/T+10/T+20 待结算。",
+    sec2_hint: "看挑出来的股票比大盘多赚还是少赚，正数就是跑赢、负数就是跑输；现在只有 1 天后的成绩算出来了，已结算期数（4 期），5 天、10 天、20 天后的还没到日子。",
     sort_aria: "排序维度",
     sort_excess: "按超额收益",
     sort_beat: "按跑赢基准率",
     sort_return: "按绝对收益",
     sort_evaluated: "按样本数",
     sec3_title: "分赛道扩展均值超额走势",
-    sec3_hint: "我方 Top10 单一赛道累计超额曲线；点击底部图例可单独聚焦，悬停查看单日明细。",
+    sec3_hint: "这条线是把每天“比大盘多赚多少”一点点攒起来的走势，线往上走就是越攒越多，往下走就是在吐回去；点下面图例可以只看一条线，鼠标放上去能看当天的数。",
     track_both: "双赛道",
     track_rules: "仅规则",
     track_ai: "仅 AI",
     trend_mkt_aria: "走势市场",
     sec4_title: "策略选股与历史复盘浏览器",
-    sec4_hint: "支持按股票代码、名称、行业或策略名实时过滤；切换「按日回看」可追踪每一天每只候选的 T+1 / T+5 / T+10 / T+20 到期验证结果。",
+    sec4_hint: "在这里搜股票、按行业找，当天的 10 只名单都在一张表里；点“按日回看”能翻以前每一天的名单，看它们 1 天、5 天、10 天、20 天后到底涨没涨、比大盘强不强。",
     mode_latest: "最新选股",
     mode_history: "按日回看",
     mkt_filter_aria: "市场筛选",
@@ -1075,21 +1084,21 @@ const I18N = {
     clear_filter: "× 清除筛选",
     search_aria: "过滤选股",
     sec5_title: "规则榜 vs AI 榜同日配对归因",
-    sec5_hint: "仅针对同一策略在同一交易日的双轨运行严格配对对比（同日配对 < 10 日时隐藏差值，单列 AI 缺失率与重合度）。",
+    sec5_hint: "这一节是把“只按规则挑”和“让 AI 再排一遍”放在同一天比一比，看谁挑得更好；现在第二条路还没每天跑，所以这里是空的，等攒够 10 天的对比才会出数。",
     sec6_title: "当日资讯",
-    sec6_hint: "当日权威资讯列表；资讯是信息展示，不是交易信号，不影响 Top10 得分与 V2 仓位。",
+    sec6_hint: "今天各大官方和财经媒体发的重要消息，按时间排着；只给你看消息，不会因为这些消息改选股名单、也不会改仓位。",
     sec7_title: "今日涨停",
-    sec7_hint: "当日收盘涨停池快照：板块分布、连板梯队、涨停股表；展示用，不构成买入建议。",
+    sec7_hint: "今天收盘涨停的股票有几只、集中在哪些行业、连续涨停了几天的排队情况；只给你看个热闹，不是让你照着买。",
     sec8_title: "行业涨跌",
-    sec8_hint: "同花顺板块日线（滞后一天），仅供参考的上下文；不构成选股信号，不影响 Top10 得分与 V2 仓位。",
+    sec8_hint: "各个行业今天是涨是跌的排行榜，数据是昨天的（晚一天到）；只当背景看，不会因为哪个行业涨得好就去买它的股票。",
     sec9_title: "V2 风控总闸",
-    sec9_hint: "沪深300动量+波动率双条件开关：动量 > 0 且波动率 < 30% 才满仓，否则空仓。",
+    sec9_hint: "这是管仓位的总开关：只看大盘最近 20 天涨没涨、晃得厉不厉害，涨且稳才满仓，不然就空仓等着。",
     sec10_title: "模拟账户",
-    sec10_hint: "10000 元模拟账户（非真钱），含接力账与风险平价配置层；单只样本收益 ≠ Top10 整体结果。",
+    sec10_hint: "一个 1 万元的假账户（不是真钱），照我们的买卖规矩模拟操作，看看会赚还是亏；它每天只买当天第 1 名一只股票，这一只的盈亏不等于整个 Top10 名单的盈亏。",
     sec11_title: "自有账本",
-    sec11_hint: "模拟账户估值账本与交易流水；成本口径往返 25bp。",
+    sec11_hint: "模拟账户的流水账：每天值多少钱、买了什么卖了什么都记在这里，买卖一次来回的成本按 0.25% 算。",
     sec12_title: "数据健康",
-    sec12_hint: "基线冻结状态、P1 数据层评审与当日采集对账。",
+    sec12_hint: "检查我们的数据靠不靠谱：今天的数据都取到了没有、几家来源对没对上、哪里缺数都写在这里。",
     details_pat_title: "A 股无状态形态雷达命中（20 日迷你 K 线）",
     details_pat_hint: "未通过 250 日 <code>next_open</code> 严苛门槛（N ≥ 200、扣 25bp 净超额 > 0%、同日跑赢全A等权、H1/H2 各 ≥15d 且 ≥30 样本同号正超额、Newey-West t ≥ 1.96 且 BH-FDR q ≤ 0.05）的形态一律置灰标 <code>experimental</code>，仅作研究观察。",
     details_replay_title: "250 日 next_open 形态回放、聚日稳定性与切片验证",
@@ -1370,22 +1379,22 @@ const I18N = {
     loading_pat: "Loading pattern radar hits…",
     no_replay_yet: "No 250-day pattern replay available yet",
     sec1_title: "Today's Consensus Signals & Market Pulse",
-    sec1_hint: "Today's Top10 watchlist, V2 position and market snapshot; consensus needs ≥2 strategies on the same pick (only one strategy runs now, so consensus is empty).",
+    sec1_hint: "Today's 10 picks and whether we're fully invested or empty; “consensus” means several methods picking the same stock at once — only one method runs now, so this is empty.",
     sec2_title: "Strategy T+N Excess Return Leaderboard",
-    sec2_hint: "Per-pick excess over matured windows (excess = pick return − benchmark return); only T+1 has settled periods (4), T+5/T+10/T+20 are pending.",
+    sec2_hint: "Did our picks beat the market or lag it — a plus means ahead, a minus means behind; only the 1-day results are in so far (4 settled periods), the 5/10/20-day results aren't due yet.",
     sort_aria: "Sort metric",
     sort_excess: "Sort by Excess Return",
     sort_beat: "Sort by Beat Rate",
     sort_return: "Sort by Raw Return",
     sort_evaluated: "Sort by Sample Size",
     sec3_title: "Expanding Mean Excess Return by Track",
-    sec3_hint: "Single-track cumulative excess curve for our Top10; click the legend to isolate a line, hover/touch for daily details.",
+    sec3_hint: "This line adds up, day by day, how much our picks beat the market — up means the lead is growing, down means it's shrinking; click the legend to isolate a line, hover to see a day's number.",
     track_both: "Both Tracks",
     track_rules: "Rules Only",
     track_ai: "AI Only",
     trend_mkt_aria: "Trend market",
     sec4_title: "Strategy Picks & Historical Explorer",
-    sec4_hint: "Filter live across symbol, name, sector, or strategy; switch to By Date to audit individual picks at T+1 / T+5 / T+10 / T+20.",
+    sec4_hint: "Search stocks or browse by sector — today's 10 picks are in one table; switch to By Date to look back at any day's list and see how those picks did 1, 5, 10 or 20 days later.",
     mode_latest: "Latest Picks",
     mode_history: "By Date",
     mkt_filter_aria: "Filter market",
@@ -1394,21 +1403,21 @@ const I18N = {
     clear_filter: "× Clear",
     search_aria: "Filter picks",
     sec5_title: "Rules vs AI Same-Day Paired Attribution",
-    sec5_hint: "Strict same-date, same-strategy paired comparison between rules and AI tracks (delta hidden when paired sessions < 10).",
+    sec5_hint: "This section puts “rules-only picks” and “AI re-ranked picks” side by side on the same day to see which did better; the second track isn't running daily yet, so it's empty until 10 days of comparisons are collected.",
     sec6_title: "Daily News",
-    sec6_hint: "Daily authoritative news list. News is information only — not a trading signal; it never changes Top10 scores or the V2 position.",
+    sec6_hint: "Today's important news from official and financial media, newest first; it's for reading only — news never changes the pick list or the position.",
     sec7_title: "Limit-up Today",
-    sec7_hint: "Snapshot of today's close limit-up pool: board distribution, ladder, the stock list. Display only — not investment advice.",
+    sec7_hint: "How many stocks hit the daily limit-up today, which sectors they cluster in, and how the multi-day limit-up streaks line up; for watching only — not a reason to buy.",
     sec8_title: "Sector Moves",
-    sec8_hint: "THS sector daily lines (one-day lag), context only; not a stock-picking signal and never changes Top10 scores or the V2 position.",
+    sec8_hint: "Today's sector ranking — which sectors rose and which fell. The data is yesterday's (one day late); background context only, never a reason to buy a hot sector.",
     sec9_title: "V2 Risk Switch",
-    sec9_hint: "CSI 300 momentum + volatility switch: fully invested only when momentum > 0 and volatility < 30%, otherwise empty.",
+    sec9_hint: "The master switch for how much we hold: it only looks at whether the market rose over the last 20 days and how choppy it was — fully invested only when it rose and stayed steady, otherwise empty.",
     sec10_title: "Paper Account",
-    sec10_hint: "¥10,000 paper account (not real money), including the relay account and the risk-parity layer. A single pick's return is not the Top10's overall result.",
+    sec10_hint: "A ¥10,000 pretend account (not real money) that trades by our rules to show what would have happened; it buys only the day's No.1 pick, so that one stock's result is not the whole Top10's result.",
     sec11_title: "Ledger",
-    sec11_hint: "Paper-account valuation ledger and trade history. Round-trip cost 25bp.",
+    sec11_hint: "The paper account's ledger: what it's worth each day and every buy and sell, with a 0.25% round-trip cost on each trade.",
     sec12_title: "Data Health",
-    sec12_hint: "Baseline freeze status, P1 data-layer review and the day's collection reconciliation.",
+    sec12_hint: "A check on whether our data is trustworthy: did today's data all arrive, do the sources agree, and where are the gaps.",
     details_pat_title: "CN Stateless Pattern Radar Hits (20-Day Mini K-Line)",
     details_pat_hint: "Patterns below the strict 250-day <code>next_open</code> graduation gate (matched N ≥ 200, net excess > 0% after 25bp, matched-day alpha over All-A EW, H1/H2 ≥15d and ≥30 samples positive, Newey-West t ≥ 1.96, and BH-FDR q ≤ 0.05) stay muted as <code>experimental</code>.",
     details_replay_title: "250-Day next_open Replay, Clustered Stability & Regime Slices",
@@ -1689,22 +1698,22 @@ const I18N = {
     loading_pat: "パターン検出結果を読込中…",
     no_replay_yet: "250日リプレイ結果はまだありません",
     sec1_title: "本日のコンセンサス銘柄・市場サマリー",
-    sec1_hint: "当日の Top10 観測リストと V2 ポジション、相場スナップショット。コンセンサスは 2 戦略以上の同時ヒットが必要（現在は 1 戦略のみのため空欄）。",
+    sec1_hint: "今日の 10 銘柄と、現在フルポジションか空っぽか。「コンセンサス」は複数の方法が同じ銘柄を選んだ場合のみで、現在は 1 つの方法しか稼働していないため空欄です。",
     sec2_title: "戦略別 T+N 超過リターンランキング",
-    sec2_hint: "満期ウィンドウごとの超過収益（超過収益 = 銘柄収益 − ベンチマーク収益）。決済済みは T+1 のみ（4 期）、T+5/T+10/T+20 は未決済。",
+    sec2_hint: "選んだ銘柄が市場を上回ったか下回ったか。プラスは上回り、マイナスは下回り。決済済みは 1 日後の結果のみ（4 期）、5 日・10 日・20 日後はまだ期日が来ていません。",
     sort_aria: "並び順",
     sort_excess: "超過リターン順",
     sort_beat: "ベンチマーク勝率順",
     sort_return: "絶対リターン順",
     sort_evaluated: "評価銘柄数順",
     sec3_title: "トラック別 拡張平均超過リターン推移",
-    sec3_hint: "我方 Top10 単一トラックの累積超過収益曲線。凡例クリックで固定・ホバーやタップで詳細表示します。",
+    sec3_hint: "この線は、毎日「市場をどれだけ上回ったか」を積み上げたものです。上向きはリード拡大、下向きは縮小。凡例をクリックすると 1 本だけ表示し、ホバーで当日の数値が見られます。",
     track_both: "両トラック",
     track_rules: "ルールのみ",
     track_ai: "AI のみ",
     trend_mkt_aria: "推移の市場",
     sec4_title: "選定銘柄・過去アーカイブブラウザ",
-    sec4_hint: "銘柄コード・銘柄名・業種・戦略名でリアルタイム絞り込み。「日別アーカイブ」で各日の T+1 / T+5 / T+10 / T+20 実測結果を確認できます。",
+    sec4_hint: "銘柄を検索したり業種で探したりできます。当日の 10 銘柄は 1 つの表に。「日別アーカイブ」で過去の日のリストを開き、1 日後・5 日後・10 日後・20 日後にどうなったか確認できます。",
     mode_latest: "最新選定",
     mode_history: "日別アーカイブ",
     mkt_filter_aria: "市場フィルタ",
@@ -1713,21 +1722,21 @@ const I18N = {
     clear_filter: "× 解除",
     search_aria: "銘柄フィルタ",
     sec5_title: "ルール vs AI 同日ペア帰属分析",
-    sec5_hint: "同一戦略・同一営業日の両トラック実行のみを厳密にペア比較します（ペア日数 < 10 日の場合、差分は非表示）。",
+    sec5_hint: "「ルールのみの選定」と「AI が並び替えた選定」を同じ日に並べて、どちらが良かったか比べる節です。第 2 の方法はまだ毎日稼働していないため、10 日分の比較がたまるまで空欄です。",
     sec6_title: "当日ニュース",
-    sec6_hint: "当日の主要ニュース一覧。情報提供のみであり、売買シグナルではありません。Top10 スコアや V2 ポジションには影響しません。",
+    sec6_hint: "官公庁や金融メディアの本日の重要ニュースを新しい順に。読むための情報であり、ニュースで選定リストやポジションが変わることはありません。",
     sec7_title: "本日のストップ高",
-    sec7_hint: "当日引けのストップ高プールのスナップショット：セクター分布・連板分布・銘柄一覧。表示のみで、投資助言ではありません。",
+    sec7_hint: "本日ストップ高になった銘柄の数、集中している業種、連続ストップ高の日数順の一覧。見るためのもので、買う理由ではありません。",
     sec8_title: "セクター騰落",
-    sec8_hint: "同花順セクター日次データ（1日遅れ）、参考情報のみ。選株シグナルではなく、Top10 スコアや V2 ポジションには影響しません。",
+    sec8_hint: "本日のセクター騰落ランキング。データは昨日分（1 日遅れ）。背景情報のみで、上がっているセクターだからといって買う理由にはなりません。",
     sec9_title: "V2リスクスイッチ",
-    sec9_hint: "CSI 300 モメンタム＋ボラティリティのスイッチ：モメンタム > 0 かつボラティリティ < 30% のときのみフルポジション、それ以外は空仓です。",
+    sec9_hint: "保有量を決めるメインスイッチ。見るのは市場がここ 20 日で上がったか、荒れたかどうかだけ。上がって穏やかなときだけフルポジション、それ以外はポジションなしです。",
     sec10_title: "模擬口座",
-    sec10_hint: "1万元の模擬口座（実際のお金ではありません）。リレー口座とリスクパリティ層を含みます。単一銘柄の収益は Top10 全体の結果ではありません。",
+    sec10_hint: "1 万元の仮想口座（実際のお金ではありません）。ルール通りに売買して、どうなったかを示します。買うのは当日の 1 位の銘柄だけなので、その 1 銘柄の損益は Top10 全体の結果ではありません。",
     sec11_title: "元帳",
-    sec11_hint: "模擬口座の評価元帳と取引履歴。コストは往復 25bp。",
+    sec11_hint: "模擬口座の元帳。毎日の評価額とすべての売買を記録しています。売買 1 回あたりの往復コストは 0.25% です。",
     sec12_title: "データ健全性",
-    sec12_hint: "ベースライン凍結状況、P1 データ層レビュー、当日収集の照合。",
+    sec12_hint: "データが信頼できるかの確認。当日のデータがすべて届いたか、各ソースが一致しているか、どこが欠けているかを示します。",
     details_pat_title: "中国 A 株 ステートレスパターン検出（20日ミニローソク足）",
     details_pat_hint: "250日 <code>next_open</code> 厳格基準（一致標本 ≥ 200、25bp 控除後純超過 > 0%、同日全A等重超過、H1/H2 各 ≥15日かつ ≥30標本同符号正超過、Newey-West t ≥ 1.96 かつ BH-FDR q ≤ 0.05）未達のパターンは <code>experimental</code> としてグレー表示されます。",
     details_replay_title: "250日 next_open リプレイ・日別安定性・局面別スライス検証",
@@ -2264,6 +2273,7 @@ function refreshAllViews() {
   renderChart();
   renderLatest();
   renderOurSections();
+  renderSettlementWindows();
   if (state.currentDay) renderDay(state.currentDay);
 }
 
@@ -3623,24 +3633,45 @@ function renderPatternRadar() {
 }
 
 function renderChart() {
-  const rulesSeries = ((state.summary.trend || {})[state.trendMarket] || {})[state.trendWin] || {};
-  const aiSeries = ((state.summary.trend_ai || {})[state.trendMarket] || {})[state.trendWin] || {};
-  const lines = [];
-  if (state.trendTrack === "rules" || state.trendTrack === "both") {
-    for (const n of Object.keys(rulesSeries).sort()) {
-      lines.push({ id: `${n}:rules`, label: rawSname(n), track: "rules", pts: rulesSeries[n] });
+  // 我方多窗口曲线（PRD 1.2）：settlement 到位时四窗口并列，只画已结算 >= 2 期的窗口；
+  // 无 settlement 时回退模板单窗口逻辑。
+  const isOurMulti = !!(state.summary && state.summary.settlement && state.summary.trend);
+  const legendWindows = [];
+  let lines = [];
+  if (isOurMulti) {
+    const trendByWin = (state.summary.trend || {})[state.trendMarket] || {};
+    const wmapMulti = {};
+    for (const w of (state.summary.settlement.windows || [])) wmapMulti[String(w.window)] = w;
+    for (const w of [1, 5, 10, 20]) {
+      const series = trendByWin[String(w)] || {};
+      const pts = series[OUR_STRATEGY] || [];
+      const settledN = finiteNum((wmapMulti[String(w)] || {}).settled_n);
+      legendWindows.push({ w, pts, settledN: settledN === null ? 0 : settledN });
+      if (state.trendTrack !== "ai" && pts.length >= 2) lines.push({ id: `win:${w}`, label: `T+${w}`, track: "rules", pts });
     }
-  }
-  if (state.trendTrack === "ai" || state.trendTrack === "both") {
-    for (const n of Object.keys(aiSeries).sort()) {
-      lines.push({ id: `${n}:ai`, label: `${rawSname(n)} [AI]`, track: "ai", pts: aiSeries[n] });
+  } else {
+    const rulesSeries = ((state.summary.trend || {})[state.trendMarket] || {})[state.trendWin] || {};
+    const aiSeries = ((state.summary.trend_ai || {})[state.trendMarket] || {})[state.trendWin] || {};
+    if (state.trendTrack === "rules" || state.trendTrack === "both") {
+      for (const n of Object.keys(rulesSeries).sort()) {
+        lines.push({ id: `${n}:rules`, label: rawSname(n), track: "rules", pts: rulesSeries[n] });
+      }
+    }
+    if (state.trendTrack === "ai" || state.trendTrack === "both") {
+      for (const n of Object.keys(aiSeries).sort()) {
+        lines.push({ id: `${n}:ai`, label: `${rawSname(n)} [AI]`, track: "ai", pts: aiSeries[n] });
+      }
     }
   }
   const tip = $("chart-tip");
   if (tip) tip.style.display = "none";
   if (!lines.length) {
     $("chart").innerHTML = `<div class="empty">${esc(t("chart_empty", { w: state.trendWin }))}</div>`;
-    $("legend").innerHTML = "";
+    if (isOurMulti) {
+      renderOurLegend(legendWindows, lines);
+      renderTrendInsufficient();
+      renderTrendNote();
+    } else $("legend").innerHTML = "";
     return;
   }
 
@@ -3687,7 +3718,7 @@ function renderChart() {
     const dashAttr = l.track === "ai" ? ' stroke-dasharray="5 3"' : "";
     parts.push(`<polyline fill="none" stroke="${color}" stroke-width="${sw}" stroke-opacity="${op}" stroke-linecap="round" stroke-linejoin="round"${dashAttr} points="${l.pts.map((p) => `${x(p[0])},${y(p[1])}`).join(" ")}"/>`);
     for (const p of l.pts) {
-      parts.push(`<circle class="pt" data-id="${esc(l.id)}" data-label="${esc(l.label)}" data-date="${esc(p[0])}" data-val="${p[1]}" data-n="${p[2]}" data-col="${color}" cx="${x(p[0])}" cy="${y(p[1])}" r="${state.trendFocus === l.id ? 4 : 3}" fill="${color}" fill-opacity="${op}"/>`);
+      parts.push(`<circle class="pt" data-id="${esc(l.id)}" data-label="${esc(l.label)}" data-date="${esc(p[0])}" data-val="${p[1]}" data-n="${p[2]}" data-excess="${p[3] == null ? "" : p[3]}" data-col="${color}" cx="${x(p[0])}" cy="${y(p[1])}" r="${state.trendFocus === l.id ? 4 : 3}" fill="${color}" fill-opacity="${op}"/>`);
     }
     if (l.pts.length && (!isDim || state.trendFocus === l.id)) {
       const lp = l.pts[l.pts.length - 1];
@@ -3745,11 +3776,16 @@ function renderChart() {
         const extra = rowsForDate.slice(0, 5).map((item) => {
           const mark = item.id === c.dataset.id ? "▸ " : "";
           const sign = item.val > 0 ? "+" : "";
-          return `<div style="display:flex;justify-content:space-between;gap:12px;margin-top:2px;"><span>${mark}<span style="color:${item.col}">●</span> ${esc(item.label)}</span><span class="${item.val >= 0 ? "up" : "down"}">${sign}${item.val.toFixed(2)}%</span></div>`;
+          const ex = item.excess === null || item.excess === undefined || item.excess === "" ? null : Number(item.excess);
+          const exTxt = ex === null ? "当期 待结算" : `当期 ${ex > 0 ? "+" : ""}${ex.toFixed(2)}%`;
+          return `<div style="display:flex;justify-content:space-between;gap:12px;margin-top:2px;"><span>${mark}<span style="color:${item.col}">●</span> ${esc(item.label)}</span><span><span class="${item.val >= 0 ? "up" : "down"}">${sign}${item.val.toFixed(2)}%</span> <span class="dim">${exTxt}</span></span></div>`;
         }).join("");
-        tip.innerHTML = `<div style="font-weight:700;margin-bottom:3px;">${esc(c.dataset.date)} · ${esc(t("chart_tip_excess"))}</div>${extra}`;
+        tip.innerHTML = `<div style="font-weight:700;margin-bottom:3px;">结算日 ${esc(c.dataset.date)} · 累计几何超额</div>${extra}`;
       } else {
-        tip.innerHTML = `<b>${esc(c.dataset.label)}</b><br>${esc(c.dataset.date)} · ${esc(t("chart_tip_excess"))} <span class="${val >= 0 ? "up" : "down"}">${val > 0 ? "+" : ""}${val.toFixed(2)}%</span> · ${esc(t("chart_tip_picks", { n: c.dataset.n }))}`;
+        const ex0 = c.dataset.excess === "" || c.dataset.excess === undefined ? null : Number(c.dataset.excess);
+        const ex0Txt = ex0 === null ? "待结算" : `${ex0 > 0 ? "+" : ""}${ex0.toFixed(2)}%`;
+        const ex0Cls = ex0 === null ? "" : ex0 >= 0 ? "up" : "down";
+        tip.innerHTML = `<b>${esc(c.dataset.label)}</b><br>结算日 ${esc(c.dataset.date)} · 累计几何超额 <span class="${val >= 0 ? "up" : "down"}">${val > 0 ? "+" : ""}${val.toFixed(2)}%</span> · 当期超额 <span class="${ex0Cls}">${ex0Txt}</span> · ${esc(t("chart_tip_picks", { n: c.dataset.n }))}`;
       }
       tip.style.display = "block";
       const wrapBox = $("chart").parentElement.getBoundingClientRect();
@@ -3793,6 +3829,7 @@ function renderChart() {
                 label: p.dataset.label,
                 col: p.dataset.col,
                 val: Number(p.dataset.val),
+                excess: p.dataset.excess === "" ? null : Number(p.dataset.excess),
               }))
               .sort((a, b) => b.val - a.val);
           }
@@ -3805,19 +3842,25 @@ function renderChart() {
     }
   }
 
-  $("legend").innerHTML = lines.map((l, i) => {
-    const col = `var(--s${(i % 12) + 1})`;
-    const focused = state.trendFocus === l.id;
-    return `<button type="button" class="legend-btn${focused ? " focused" : ""}" data-id="${esc(l.id)}"><i class="${l.track === "ai" ? "dashed" : ""}" style="background:${col};color:${col}"></i><span>${esc(l.label)}</span></button>`;
-  }).join("");
-
-  $("legend").querySelectorAll("button.legend-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.id;
-      state.trendFocus = state.trendFocus === id ? null : id;
-      renderChart();
+  if (isOurMulti) renderOurLegend(legendWindows, lines);
+  else {
+    $("legend").innerHTML = lines.map((l, i) => {
+      const col = `var(--s${(i % 12) + 1})`;
+      const focused = state.trendFocus === l.id;
+      return `<button type="button" class="legend-btn${focused ? " focused" : ""}" data-id="${esc(l.id)}"><i class="${l.track === "ai" ? "dashed" : ""}" style="background:${col};color:${col}"></i><span>${esc(l.label)}</span></button>`;
+    }).join("");
+    $("legend").querySelectorAll("button.legend-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        state.trendFocus = state.trendFocus === id ? null : id;
+        renderChart();
+      });
     });
-  });
+  }
+  if (isOurMulti) {
+    renderTrendInsufficient();
+    renderTrendNote();
+  }
 }
 
 function picksTable(picks, withEval) {
@@ -4140,10 +4183,17 @@ function adaptOurData() {
       runs: pickDates.length, entry_modes: ["close"],
       windows: { "1": winView(1), "5": winView(5), "10": winView(10), "20": winView(20) },
     }];
-    const pts = (st.curve || [])
-      .filter((p) => Number(p.window) === 1)
-      .map((p) => [p.date, p.excess_cum, p.n]);
-    s.trend = { cn: { "1": { [OUR_STRATEGY]: pts }, "5": {}, "10": {}, "20": {} } };
+    // 曲线点第 4 个元素为当期算术超额（per_list 同窗口同 settle_date 行的 excess_ret），
+    // 供 03 悬停提示用；模板画圆只读前 3 个元素，多余元素忽略。
+    const excessByWinDate = {};
+    for (const r of st.per_list) {
+      if (r.status === "settled" && r.settle_date != null && finiteNum(r.excess_ret) !== null)
+        excessByWinDate[`${Number(r.window)}|${r.settle_date}`] = finiteNum(r.excess_ret);
+    }
+    const ptsFor = (w) => (st.curve || [])
+      .filter((p) => Number(p.window) === w)
+      .map((p) => [p.date, p.excess_cum, p.n, excessByWinDate[`${w}|${p.date}`] ?? null]);
+    s.trend = { cn: { "1": { [OUR_STRATEGY]: ptsFor(1) }, "5": { [OUR_STRATEGY]: ptsFor(5) }, "10": { [OUR_STRATEGY]: ptsFor(10) }, "20": { [OUR_STRATEGY]: ptsFor(20) } } };
   }
 }
 
@@ -4202,6 +4252,160 @@ async function loadLatestRun() {
   } catch (_) {
     s.latest = { cn: [] };
   }
+}
+
+/* ============ 结算窗口表 + 多窗口曲线（PRD 1.1 / 1.2）============
+   全部数字现场取 state.summary.settlement 与 trade_date，不写死期数、日期与数值；
+   settlement 缺失时窗口表留空、曲线说明与不足提示留空，不崩。 */
+
+function settleWinRows(w) {
+  const st = state.summary && state.summary.settlement;
+  if (!st || !Array.isArray(st.per_list)) return [];
+  return st.per_list.filter((r) => Number(r.window) === w).slice()
+    .sort((a, b) => String(a.pick_date).localeCompare(String(b.pick_date)));
+}
+function settleWinMeta(w) {
+  const st = state.summary && state.summary.settlement;
+  const meta = (st && Array.isArray(st.windows)) ? st.windows.find((x) => Number(x.window) === w) : null;
+  return meta || {};
+}
+function settleDateFor(w) {
+  const rows = settleWinRows(w);
+  const settled = rows.filter((r) => r.status === "settled" && r.settle_date);
+  if (settled.length) return settled[settled.length - 1].settle_date;
+  const recon = rows.filter((r) => r.status === "reconciliation_pending" && r.settle_date);
+  if (recon.length) return recon[0].settle_date;
+  const pend = rows.filter((r) => r.status === "pending" && r.settle_date);
+  if (pend.length) return pend[0].settle_date;
+  return null;
+}
+function fmtWinRate(v) {
+  const n = finiteNum(v);
+  return n === null ? null : `${Math.round(n * 100)}%`;
+}
+function fmtMeanExcess(v) {
+  const n = finiteNum(v);
+  return n === null ? null : `${n > 0 ? "+" : ""}${n.toFixed(2)}%`;
+}
+
+function renderSettlementWindows() {
+  const el = $("settle-windows");
+  if (!el) return;
+  const st = state.summary && state.summary.settlement;
+  if (!st || st.status === "NOT_READY" || !Array.isArray(st.windows) || !Array.isArray(st.per_list)) {
+    el.innerHTML = "";
+    return;
+  }
+  const rowsHtml = [1, 5, 10, 20].map((w) => {
+    const meta = settleWinMeta(w);
+    const settledN = finiteNum(meta.settled_n);
+    const settled = settledN !== null && settledN > 0;
+    const sd = settleDateFor(w);
+    const hasRecon = settleWinRows(w).some((r) => r.status === "reconciliation_pending");
+    const pendingLabel = hasRecon ? "已到期，待独立价格核验" : "待结算";
+    const cell = (v) => settled
+      ? (v === null ? '<span class="dim">–</span>' : esc(v))
+      : `<span class="dim">${pendingLabel}</span>`;
+    const nCell = settled
+      ? (hasRecon ? `${esc(settledN)} 期 <span class="dim">（已到期，待独立价格核验）</span>` : `${esc(settledN)} 期`)
+      : `<span class="dim">${pendingLabel}</span>`;
+    return `<tr class="settle-win-row" data-win="${w}" tabindex="0" aria-expanded="false"><td class="mono">T+${w}</td><td class="mono">${sd ? esc(sd) : '<span class="dim">—</span>'}</td><td class="mono">${nCell}</td><td class="mono">${cell(fmtWinRate(meta.win_rate_excess))}</td><td class="mono">${cell(fmtWinRate(meta.win_rate_abs))}</td><td class="mono">${cell(fmtMeanExcess(meta.mean_excess))}</td></tr>`
+      + `<tr class="settle-detail" data-win="${w}" style="display:none;"><td colspan="6"></td></tr>`;
+  }).join("");
+  el.innerHTML = `<div class="panel scroll"><table class="compact-tbl"><thead><tr><th>窗口</th><th>结算日</th><th>已结算期数</th><th>超额胜率</th><th>绝对胜率</th><th>平均超额</th></tr></thead><tbody>${rowsHtml}</tbody></table><div class="small dim" style="margin-top:6px;">点击某一行展开该窗口逐期明细，再点收起。</div></div>`;
+  if (!el._settleBound) {
+    el._settleBound = true;
+    const toggle = (row) => {
+      const w = Number(row.dataset.win);
+      const det = el.querySelector(`tr.settle-detail[data-win="${w}"]`);
+      if (!det) return;
+      const open = det.style.display === "none";
+      if (open) {
+        const items = settleWinRows(w).map((r) => {
+          const ex = finiteNum(r.excess_ret);
+          const exTxt = r.status === "settled" && ex !== null ? `${ex > 0 ? "+" : ""}${ex.toFixed(2)}%` : r.status === "reconciliation_pending" ? '<span class="dim">–</span>' : "待结算";
+          const stTxt = r.status === "settled" ? "已结算" : r.status === "evidence_missing" ? "对账证据缺失" : r.status === "reconciliation_pending" ? "已到期，待独立价格核验" : "待结算";
+          return `<tr><td class="mono">${esc(r.pick_date)}</td><td class="mono">${r.settle_date ? esc(r.settle_date) : '<span class="dim">—</span>'}</td><td class="mono">${exTxt}</td><td>${esc(stTxt)}</td></tr>`;
+        }).join("");
+        det.querySelector("td").innerHTML = `<table class="compact-tbl"><thead><tr><th>决策日</th><th>结算日</th><th>当期超额</th><th>状态</th></tr></thead><tbody>${items}</tbody></table>`;
+        det.style.display = "";
+        row.setAttribute("aria-expanded", "true");
+      } else {
+        det.style.display = "none";
+        row.setAttribute("aria-expanded", "false");
+      }
+    };
+    el.addEventListener("click", (e) => {
+      const row = e.target.closest("tr.settle-win-row");
+      if (row) toggle(row);
+    });
+    el.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const row = e.target.closest("tr.settle-win-row");
+      if (row) { e.preventDefault(); toggle(row); }
+    });
+  }
+  // 02 注脚样本/截断行：运行时按账本现场推导，不写死期数与日期。
+  const note = $("settle-sample-note");
+  if (note) {
+    const n1 = finiteNum(settleWinMeta(1).settled_n);
+    const td = (state.summary && state.summary.trade_date) || "";
+    const short = (d) => d ? d.slice(5) : "—";
+    note.textContent = `样本仅 ${n1 === null ? "–" : n1} 期（n<10），仅供观察。曲线在 ${td.slice(5)} 处截断。首批 T+5 结算日 ${settleDateFor(5) || "—"}，T+10 ${short(settleDateFor(10))}、T+20 ${short(settleDateFor(20))}。`;
+  }
+}
+
+function renderTrendNote() {
+  const el = $("trend-note");
+  if (!el) return;
+  const st = state.summary && state.summary.settlement;
+  if (!st || !Array.isArray(st.curve)) return;
+  const n1 = finiteNum(settleWinMeta(1).settled_n);
+  const td = (state.summary && state.summary.trade_date) || "";
+  const last1 = (st.curve || []).filter((p) => Number(p.window) === 1).slice(-1)[0];
+  const cum = last1 ? finiteNum(last1.excess_cum) : null;
+  const cumTxt = cum === null ? "–" : `${cum > 0 ? "+" : ""}${cum.toFixed(4)}%`;
+  el.textContent = `四窗口并列：T+1、T+5、T+10、T+20 各一条累计几何超额曲线（各窗口曲线只画到最后一个有账本行的期，严格截断，不向未来延伸）；每期表的当期超额是算术超额，曲线的累计值是几何超额，两者是两个不同指标；衍生数按账本存储值算。样本仅 ${n1 === null ? "–" : n1} 期（n<10），仅供观察。曲线在 ${td.slice(5)} 处截断。累计值按生产账本结算值计算（G1 合同 §4，2026-12-03 修正：累计几何超额 ${cumTxt}）。多窗口曲线为各期对应持有窗口收益的几何连乘观察指数。T+5/T+10/T+20 窗口存在样本重叠，不代表连续持仓净值或可执行组合收益。`;
+}
+
+function renderTrendInsufficient() {
+  const el = $("trend-insufficient");
+  if (!el) return;
+  const st = state.summary && state.summary.settlement;
+  if (!st || !Array.isArray(st.windows)) { el.innerHTML = ""; return; }
+  // 空态期数取连续前缀点数（curve.length），不用 settled_n：settled →
+  // evidence_missing → settled 时 settled_n=2 但曲线只有 1 点，仍须显示
+  // 「已结算样本不足（当前 1 期，至少 2 期后绘线）」；窗口表的已结算期数
+  // 仍取 settled_n（renderSettlementWindows，不动）。
+  const trendByWin = (state.summary.trend || {})[state.trendMarket] || {};
+  const items = [1, 5, 10, 20].map((w) => {
+    const series = trendByWin[String(w)] || {};
+    const pts = series[OUR_STRATEGY] || [];
+    return { w, n: pts.length };
+  }).filter((x) => x.n < 2);
+  if (!items.length) { el.innerHTML = ""; return; }
+  el.innerHTML = items.map((x) => `<div>T+${x.w} 已结算样本不足（当前 ${x.n} 期，至少 2 期后绘线）。</div>`).join("");
+}
+
+function renderOurLegend(legendWindows, lines) {
+  const lg = $("legend");
+  if (!lg) return;
+  const drawn = {};
+  lines.forEach((l, i) => { drawn[l.id] = `var(--s${(i % 12) + 1})`; });
+  lg.innerHTML = legendWindows.map((lw, i) => {
+    const id = `win:${lw.w}`;
+    const col = drawn[id] || `var(--s${(i % 12) + 1})`;
+    const focused = state.trendFocus === id;
+    if (lw.pts.length < 2) return `<button type="button" class="legend-btn" disabled title="已结算样本不足（当前 ${lw.pts.length} 期，至少 2 期后绘线）"><i style="background:${col};color:${col}"></i><span>T+${lw.w}（已结算样本不足）</span></button>`;
+    return `<button type="button" class="legend-btn${focused ? " focused" : ""}" data-id="${esc(id)}"><i style="background:${col};color:${col}"></i><span>T+${lw.w}</span></button>`;
+  }).join("");
+  lg.querySelectorAll("button.legend-btn[data-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.id;
+      state.trendFocus = state.trendFocus === id ? null : id;
+      renderChart();
+    });
+  });
 }
 
 
@@ -4708,6 +4912,7 @@ async function init() {
   renderTrackComparison();
   renderPatternRadar();
   renderChart();
+  renderSettlementWindows();
   renderLatest();
   openRadarAccordionsForHash(window.location.hash);
   window.addEventListener("hashchange", () => openRadarAccordionsForHash(window.location.hash));

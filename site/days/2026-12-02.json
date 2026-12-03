@@ -1,7 +1,7 @@
 {
  "trade_date": "2026-12-02",
- "generated_at": "2026-12-03 18:22:15 CST",
- "data_version": "SITE_DATA_V8",
+ "generated_at": "2026-12-04 00:06:29 CST",
+ "data_version": "SITE_DATA_V10",
  "baseline": "BASELINE_V1",
  "baseline_frozen_date": "2026-12-02",
  "source_snapshot": {
@@ -697,7 +697,7 @@
  "news": {
   "status": "READY",
   "trade_date": "2026-12-02",
-  "generated_at": "2026-12-03 18:22:15 CST",
+  "generated_at": "2026-12-04 00:06:29 CST",
   "count": 34,
   "items": [
    {
@@ -943,7 +943,7 @@
  "limit_up": {
   "status": "READY",
   "trade_date": "2026-12-02",
-  "generated_at": "2026-12-03 18:22:15 CST",
+  "generated_at": "2026-12-04 00:06:29 CST",
   "count": 85,
   "boards": [
    {
@@ -2168,7 +2168,7 @@
   "status": "READY",
   "trade_date": "2026-12-02",
   "board_date": "2026-12-02",
-  "generated_at": "2026-12-03 18:22:15 CST",
+  "generated_at": "2026-12-04 00:06:29 CST",
   "industry_count": 90,
   "lag_trading_days": 0,
   "calendar_available": true,
