@@ -1,6 +1,6 @@
 {
  "trade_date": "2026-12-03",
- "generated_at": "2026-12-03 20:02:42 CST",
+ "generated_at": "2026-12-03 20:12:32 CST",
  "data_version": "SITE_DATA_V8",
  "baseline": "BASELINE_V1",
  "baseline_frozen_date": "2026-12-02",
@@ -169,7 +169,7 @@
  "settlement": {
   "status": "READY",
   "as_of": "2026-12-03",
-  "generated_at": "2026-12-03 20:02:42 CST",
+  "generated_at": "2026-12-03 20:12:32 CST",
   "strategy": "我方 Top10（质量+价值）",
   "windows": [
    {
