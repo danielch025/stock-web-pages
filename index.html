@@ -15,6 +15,16 @@
   修改记录：2026-12-02 由 workbench_ui.py 改写为我方六页静态工作台
     （删除 POST /api/screen 与 MCP 页；端点全部改为相对路径静态 JSON；
     语言默认中文、主题默认浅色；警示条与页脚沿用瘦版页）。
+  2026-12-02 第 1 步选股深度（G3，附带 G8；GPT 白名单扩项裁定）：
+    Top10 卡片加因子分项（质量分/价值分 + EP/BP（市净率倒数）/ROIC/ROE
+    + 财报日期；杠杆/毛利率波动/20日均成交额放展开的详细指标区）、
+    候补池一节、代码/名称搜索框；模拟账户页加接力账与风险平价层两节。
+    只加解释信息，不改排名、不重算、不改纪律价。
+  2026-12-03 第 5 步资讯页（GPT 工作台资讯页独立裁定）：
+    加第 7 个导航页「资讯」（六页变七页）：分类筛选（全部/宏观/行业/
+    政策/市场数据）+ 时间倒序列表 + 原始来源链接；只出 title、source、
+    published_at、url、category 5 个批准字段，summary 永不复制；资讯是
+    展示模块，不是交易信号（不影响 Top10 得分与 V2 仓位）。
   ============================================================================
   数据口径：只读 site/summary.json、site/days/<日期>.json、site/status.json
   （PUBLIC_DATA_ALLOWLIST 已在生成端把关）。缺数时页面显示 DATA_NOT_READY，
@@ -141,7 +151,7 @@
   details.raw-toggle { margin-top: 10px; font-size: 12px; color: var(--muted); }
   details.raw-toggle summary { cursor: pointer; font-weight: 600; }
   .chg-up { color: var(--up); } .chg-down { color: var(--down); }
-  .neg { color: var(--rose); } .pos { color: var(--down); }
+  .neg { color: var(--down); } .pos { color: var(--up); } /* A股配色：盈利为红、亏损为绿（--up 红、--down 绿）；勿改回西方绿涨红跌 */
   .v2banner { background: #1a7f37; color: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
   .v2banner.empty-pos { background: #8a6d1a; }
   .v2banner .big { font-size: 30px; font-weight: 800; }
@@ -150,6 +160,12 @@
   .stock .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
   .stock .name { font-size: 16px; font-weight: 700; }
   .stock .score { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .factor { font-size: 13px; margin-top: 6px; }
+  .factor b { font-variant-numeric: tabular-nums; }
+  details.factors { margin-top: 6px; font-size: 13px; }
+  details.factors summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+  .search-row { display: flex; gap: 8px; margin: 10px 0 4px; }
+  .search-row input { flex: 1; min-width: 0; }
   .tag { display: inline-block; font-size: 12px; background: var(--surface-2); color: var(--ink); border-radius: 6px; padding: 1px 6px; margin-left: 6px; border: 1px solid var(--border); }
   .tag.new { background: #ffe8e8; color: #a00; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 8px; font-size: 14px; }
@@ -171,7 +187,7 @@
       <div class="brand-mark">A股</div>
       <div>
         <h1 id="wb-title">A股工作台</h1>
-        <p id="wb-sub">V2 风控 · 每日 Top10 · 模拟账户 · 自有账本（只读静态站）</p>
+        <p id="wb-sub">V2 风控 · 每日 Top10 · 模拟账户 · 自有账本 · 资讯（只读静态站）</p>
       </div>
     </div>
     <div class="controls">
@@ -197,6 +213,8 @@
     <button type="button" data-tab="top10">每日 Top10</button>
     <button type="button" data-tab="account">模拟账户</button>
     <button type="button" data-tab="ledger">自有账本</button>
+    <button type="button" data-tab="news">资讯</button>
+    <button type="button" data-tab="settle">结算</button>
   </nav>
 
   <section id="panel-home"><p class="empty">正在加载数据…（如长时间停留于此，请用 python3 -m http.server 在 stock-web 目录下打开本页；file:// 打开仅展示布局，不加载数据。）</p></section>
@@ -205,12 +223,14 @@
   <section id="panel-top10" class="hidden"><p class="empty">正在加载数据…</p></section>
   <section id="panel-account" class="hidden"><p class="empty">正在加载数据…</p></section>
   <section id="panel-ledger" class="hidden"><p class="empty">正在加载数据…</p></section>
+  <section id="panel-news" class="hidden"><p class="empty">正在加载数据…</p></section>
+  <section id="panel-settle" class="hidden"><p class="empty">正在加载数据…</p></section>
 
   <div class="foot" id="page-foot">
     V2 规则：沪深300 20日动量 &gt; 0 且 20日年化波动率 &lt; 30% 才满仓，否则空仓；关键数据缺失为 DATA_NOT_READY。<br>
     成本口径（已冻结）：往返 25bp，买入 10bp、卖出 15bp，最低佣金 5 元/边。<br>
-    工作台说明：本页为 P6 工作台首期六页（首页、数据健康、V2、Top10、模拟账户、自有账本）；策略目录、DSA、回测实验页延期到 P6 之后。数据每日 17:30 生成，来自 site/*.json 静态文件，无后端、无登录。<br>
-    界面框架基于 <a href="https://github.com/ZhuLinsen/alphasift" target="_blank" rel="noopener noreferrer">AlphaSift</a>（Apache-2.0）修改，许可证原文见 <a href="https://github.com/ZhuLinsen/alphasift/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>；数据与选股逻辑为自有系统，基线 BASELINE_V1 已冻结。<br>
+    工作台说明：本页为 P6 工作台八页（首页、数据健康、V2、Top10、模拟账户、自有账本、资讯、结算）；策略目录、DSA、回测实验页延期到 P6 之后。数据每日 17:30 生成，来自 site/*.json 静态文件，无后端、无登录。<br>
+    数据与选股逻辑为自有系统，基线 BASELINE_V1 已冻结。<br>
     来源：site/summary.json 与 site/days/&lt;日期&gt;.json（由 render_data.py 只读生产账本生成）。
   </div>
 </div>
@@ -223,10 +243,10 @@
   var TEXT = {
     zh: {
       title: "A股工作台",
-      sub: "V2 风控 · 每日 Top10 · 模拟账户 · 自有账本（只读静态站）",
+      sub: "V2 风控 · 每日 Top10 · 模拟账户 · 自有账本 · 资讯 · 结算（只读静态站）",
       warn: "⚠ 观察名单，非买入建议。Top10 为实验/观察，未经回测验证；模拟账户非真钱。",
       date_label: "交易日",
-      tabs: { home: "首页", health: "数据健康", v2: "V2 总闸", top10: "每日 Top10", account: "模拟账户", ledger: "自有账本" },
+      tabs: { home: "首页", health: "数据健康", v2: "V2 总闸", top10: "每日 Top10", account: "模拟账户", ledger: "自有账本", news: "资讯", settle: "结算" },
       lang_btn: "中文 / EN", theme_btn: "浅色 / 深色",
       loading: "正在加载数据…",
       load_fail: "数据未加载：site/summary.json 读取失败。请用 python3 -m http.server 在 stock-web 目录下打开本页（file:// 打开仅展示布局，不加载数据）。",
@@ -237,10 +257,10 @@
     },
     en: {
       title: "A-Share Workbench",
-      sub: "V2 gate · Daily Top10 · Paper account · Own ledger (read-only static site)",
+      sub: "V2 gate · Daily Top10 · Paper account · Own ledger · News · Settlement (read-only static site)",
       warn: "⚠ Watchlist only, not investment advice. Top10 is experimental / observational, not backtest-validated; the paper account is not real money.",
       date_label: "Trade date",
-      tabs: { home: "Home", health: "Data Health", v2: "V2 Gate", top10: "Daily Top10", account: "Paper Account", ledger: "Own Ledger" },
+      tabs: { home: "Home", health: "Data Health", v2: "V2 Gate", top10: "Daily Top10", account: "Paper Account", ledger: "Own Ledger", news: "News", settle: "Settlement" },
       lang_btn: "中文 / EN", theme_btn: "Light / Dark",
       loading: "Loading data…",
       load_fail: "Data not loaded: failed to read site/summary.json. Open this page via python3 -m http.server from the stock-web directory (file:// shows layout only, no data).",
@@ -255,8 +275,11 @@
     lang: initialLang(),
     theme: initialTheme(),
     tab: "home",
+    newsFilter: "全部",
+    newsStockOnly: false,
     latestDate: "",
     currentDate: "",
+    currentDay: null,
     summary: null,
     statusDoc: null,
     days: {}   /* date -> days/<date>.json */
@@ -337,6 +360,24 @@
     return Number(v).toFixed(digits == null ? 2 : digits);
   }
 
+  /* 比值转百分比（如 EP 0.1013 -> 10.13%）；百分制原值直接加 %（如 ROIC 24.64 -> 24.64%）。
+     口径见第1步来源映射：ep/bp/roe_ttm 为比值；roic/lev/gm_vol 为百分制。 */
+  function fmtRatioPct(v) {
+    if (v == null || !isFinite(v)) return "—";
+    return (Number(v) * 100).toFixed(2) + "%";
+  }
+
+  function fmtPctVal(v) {
+    if (v == null || !isFinite(v)) return "—";
+    return Number(v).toFixed(2) + "%";
+  }
+
+  function fmtDevPP(v) {
+    if (v == null || !isFinite(v)) return "—";
+    var n = Number(v);
+    return (n > 0 ? "+" : "") + n.toFixed(2) + "pp";
+  }
+
   function pctClass(v) {
     if (v == null || !isFinite(v) || Number(v) === 0) return "";
     return Number(v) > 0 ? "pos" : "neg";
@@ -371,6 +412,103 @@
   function dayPath(date) { return SITE_BASE + "days/" + date + ".json"; }
 
   /* ---------------- 各页渲染（纯函数：数据对象 -> HTML 字符串） ---------------- */
+
+  function renderLimitUp(day) {
+    /* 今日涨停（2026-12-03）：生产涨停池快照只读展示。板块表前 10 名、
+       涨停股表前 12 只默认显示，其余放 <details> 里；纯文本渲染。 */
+    var lu = day.limit_up || {};
+    var stocks = lu.stocks || [];
+    var boards = lu.boards || [];
+    var ladder = lu.ladder || [];
+    var html = '<div class="card"><div class="section-title">今日涨停 · ' + esc(day.trade_date) + "</div>";
+    if (lu.status !== "READY") {
+      html += '<p class="empty">涨停数据暂不可用（当日涨停池未生成，DATA_NOT_READY；不冒充最新）。</p></div>';
+      return html;
+    }
+    html += '<p class="sub">共 ' + esc(lu.count) + " 只 · " + esc(lu.trade_date) + " 收盘涨停池。</p>";
+    html += "<p>连板梯队：" + ladder.map(function (l) {
+      return esc(l.boards) + "板" + esc(l.count) + "只";
+    }).join(" · ") + "</p>";
+    var boardRow = function (b) {
+      return '<tr class="lu-board"><td>' + esc(b.industry) + '</td><td class="mono">' + esc(b.count) + "</td></tr>";
+    };
+    html += '<div class="table-wrap"><table><tr><th>涨停板块</th><th>只数</th></tr>';
+    boards.slice(0, 10).forEach(function (b) { html += boardRow(b); });
+    html += "</table></div>";
+    if (boards.length > 10) {
+      html += '<details><summary>其余板块（' + (boards.length - 10) + ' 个）</summary><div class="table-wrap"><table><tr><th>涨停板块</th><th>只数</th></tr>';
+      boards.slice(10).forEach(function (b) { html += boardRow(b); });
+      html += "</table></div></details>";
+    }
+    var stockRow = function (s) {
+      return '<tr class="lu-stock"><td class="mono">' + esc(s.code) + "</td><td>" + esc(s.name) +
+        '</td><td class="mono">' + esc(s.limit_boards) + "板</td><td>" + esc(s.industry) +
+        "</td><td>" + esc(s.first_limit_time) + "</td><td>" + fmtPctVal(s.change_pct) +
+        "</td><td>" + fmtMoney(s.price) + "</td><td>" + fmtMoney(s.sealed_funds) + "</td></tr>";
+    };
+    var stockHead = "<tr><th>代码</th><th>名称</th><th>连板</th><th>板块</th><th>首次封板</th><th>涨跌幅</th><th>最新价</th><th>封板资金（元）</th></tr>";
+    html += '<div class="table-wrap"><table>' + stockHead;
+    stocks.slice(0, 12).forEach(function (s) { html += stockRow(s); });
+    html += "</table></div>";
+    if (stocks.length > 12) {
+      html += '<details><summary>其余涨停股（' + (stocks.length - 12) + ' 只）</summary><div class="table-wrap"><table>' + stockHead;
+      stocks.slice(12).forEach(function (s) { html += stockRow(s); });
+      html += "</table></div></details>";
+    }
+    html += '<p class="note">来源：当日涨停池快照（生产 16:00 收盘后生成）；连板数与封板时间为快照原值，展示用，不构成买入建议。行业名称按东方财富涨停池原始值展示，未进行补全或标准化。</p></div>';
+    return html;
+  }
+
+  function renderSectors(day) {
+    /* G6 行业涨跌（2026-12-03）：同花顺板块线只读展示，上下文口径，不写信号。
+       涨幅前五 + 跌幅前五；board_date 为所用文件的日期（17:30 发布时一般为
+       上一交易日，滞后一天），须标注、不冒充当日；概念与成分股不渲染；
+       纯文本渲染。滞后标注（GPT 2026-12-03 针对性复核修正）：按交易日历算的
+       lag_trading_days 显示——0 当日、1 上一交易日滞后一天、N>1 滞后N个
+       交易日、算不出（null/缺字段）显示“历史数据，滞后交易日数未知”，绝不
+       把未知说成“非上一交易日”；日期相同但 lag 为 null 时显示“数据日期与
+       页面日期相同（滞后交易日数未核验）”。绝不把多日滞后误标成滞后一天。
+       NOT_READY 分两种文案：日历可用时称已检查近 10 个交易日；日历不可用
+       （calendar_available === false）时须明说已按近 10 个自然日保守检查，
+       不能声称已完整检查 10 个交易日。跌幅榜按源文件降序（跌幅最大者在末位），须
+       在页面写明。 */
+    var sc = day.sectors || {};
+    var top5 = sc.top5 || [];
+    var bottom5 = sc.bottom5 || [];
+    var html = '<div class="card"><div class="section-title">行业涨跌 · ' + esc(day.trade_date) + "</div>";
+    if (sc.status !== "READY") {
+      if (sc.calendar_available === false)
+        html += '<p class="empty">行业数据暂不可用（交易日历不可用，已按近 10 个自然日保守检查，未找到完整文件；DATA_NOT_READY；不冒充最新）。</p></div>';
+      else
+        html += '<p class="empty">行业数据暂不可用（近 10 个交易日无完整的同花顺板块文件，DATA_NOT_READY；不冒充最新）。</p></div>';
+      return html;
+    }
+    var lagTxt = "";
+    if (sc.board_date !== day.trade_date) {
+      var lagN = sc.lag_trading_days;
+      if (lagN === 1) lagTxt = "（上一交易日，滞后一天）";
+      else if (typeof lagN === "number" && lagN > 1) lagTxt = "（滞后" + lagN + "个交易日）";
+      else lagTxt = "（历史数据，滞后交易日数未知）";
+    } else if (sc.lag_trading_days === null || sc.lag_trading_days === undefined) {
+      lagTxt = "（数据日期与页面日期相同，滞后交易日数未核验）";
+    }
+    html += '<p class="sub">共 ' + esc(sc.industry_count) + " 个行业板 · 数据日期 " + esc(sc.board_date) + lagTxt + "。</p>";
+    var row = function (r) {
+      var v = Number(r.change_pct);
+      var sign = v > 0 ? "+" : "";
+      return '<tr class="sector-row"><td>' + esc(r.name) + '</td><td class="mono"><span class="' + pctClass(v) + '">' + sign + fmtPctVal(v) + "</span></td></tr>";
+    };
+    html += '<div class="table-wrap"><table><tr><th>涨幅前五</th><th>涨跌幅</th></tr>';
+    top5.forEach(function (r) { html += row(r); });
+    html += "</table></div>";
+    html += '<div class="table-wrap"><table><tr><th>跌幅前五</th><th>涨跌幅</th></tr>';
+    bottom5.forEach(function (r) { html += row(r); });
+    html += "</table></div>";
+    html += '<p class="note">跌幅榜按生产源原始顺序展示，跌幅最大者位于末位。</p>';
+    html += '<p class="note">仅供参考的上下文：行业涨跌不构成选股信号，不影响 Top10 得分与 V2 仓位。概念板块与成分股暂未接入。</p>';
+    html += '<p class="note">来源：同花顺板块日线（每天 07:30 取上一交易日数据）。</p></div>';
+    return html;
+  }
 
   function renderHome(day, summary) {
     var v2 = day.v2 || {};
@@ -410,6 +548,8 @@
       (dc.status === "OK" ? badge("OK", "ok") : badge(dc.status || "DATA_NOT_READY", "warn")) + "</p>";
     html += '<p class="note">数据截至 ' + esc(day.trade_date) + " 收盘 · 生成于 " + esc(day.generated_at) +
       " · 数据版本 " + esc(day.data_version) + " · 基线 " + esc(day.baseline) + "（已冻结）。</p></div>";
+    html += renderLimitUp(day);
+    html += renderSectors(day);
     html += rawToggle(summary, t("raw_json") + " · summary.json");
     return html;
   }
@@ -532,7 +672,10 @@
     var html = '<div class="card"><div class="section-title">每日 Top10 · ' + esc(day.trade_date) + "（" + picks.length + " 只）</div>" +
       '<p class="sub">可入选 ' + esc(top.eligible == null ? "—" : top.eligible) + " 只 · 变化：" + esc(top.change_note || "—") +
       " · 纪律价为参考价 ±3%，止损 -10%，止盈 +15% / +30%</p>" +
-      '<p class="note">' + esc(top.disclaimer || "实验/观察，未经回测验证，不是买入建议") + "</p>";
+      '<p class="note">' + esc(top.disclaimer || "实验/观察，未经回测验证，不是买入建议") + "</p>" +
+      '<div class="search-row"><input id="pick-search" type="text" placeholder="输入代码或名称，如 600345 / 长江通信" aria-label="搜索 Top10 与候补池">' +
+      '<button type="button" id="btn-search">搜索</button></div>' +
+      '<div id="search-result" class="sub"></div>';
     picks.forEach(function (p) {
       var ch = p.change || {};
       var tagCls = ch.status === "new" ? "tag new" : "tag";
@@ -544,7 +687,17 @@
         '<div><div class="k">买入区 ±3%</div><div class="v">' + fmtMoney(p.buy_low) + " – " + fmtMoney(p.buy_high) + " 元</div></div>" +
         '<div><div class="k">止损 -10%</div><div class="v">' + fmtMoney(p.stop_price) + " 元</div></div>" +
         '<div><div class="k">止盈 +15% / +30%</div><div class="v">' + fmtMoney(p.tp1_price) + " / " + fmtMoney(p.tp2_price) + " 元</div></div>" +
-        "</div></div>";
+        "</div>" +
+        /* 第 1 步 A组因子分项：只加解释信息，不重排、不重算。BP 必须写“BP（市净率倒数）”，绝不能写 PB。 */
+        '<div class="factor">质量分 <b>' + fmtNum(p.q_score, 3) + "</b> · 价值分 <b>" + fmtNum(p.v_score, 3) +
+        "</b> · 主导模块 <b>" + esc(p.top_module) + "</b></div>" +
+        '<div class="factor">EP（盈利收益率） <b>' + fmtRatioPct(p.ep) + "</b> · BP（市净率倒数） <b>" + fmtNum(p.bp, 4) +
+        "</b> · ROIC <b>" + fmtPctVal(p.roic) + "</b> · ROE（TTM） <b>" + fmtRatioPct(p.roe_ttm) + "</b></div>" +
+        '<div class="factor sub">财报报告期 ' + esc(p.report_date) + " · 公告日期 " + esc(p.notice_date) + "</div>" +
+        '<details class="factors"><summary>详细指标</summary><div class="factor">资产负债率 <b>' + fmtPctVal(p.lev) +
+        "</b> · 毛利率波动（近12期标准差，百分点） <b>" + fmtNum(p.gm_vol, 2) +
+        "</b> · 20日均成交额 <b>" + fmtMoney(p.amt20_wan) + " 万元</b></div></details>" +
+        "</div>";
     });
     var dropped = top.dropped_out || [];
     if (dropped.length) {
@@ -553,7 +706,147 @@
       }).join("；") + "。单只模拟账户收益 ≠ Top10 整体结果，Top10 整体以等权结算为准。</p>";
     }
     html += "</div>";
+    /* 第 1 步 B组候补池：普通列表，不编未入选原因，明确不是第二份推荐名单。 */
+    var wp = day.watch_pool || {};
+    var items = wp.items || [];
+    html += '<div class="card"><div class="section-title">候补池：原始评分排名第11–30名，仅供研究观察，不构成买入建议</div>';
+    if (!items.length) {
+      html += '<p class="empty">当日候补池未生成（DATA_NOT_READY）。</p>';
+    } else {
+      html += '<div class="table-wrap"><table><tr><th>排名</th><th>代码</th><th>名称</th><th>综合得分</th><th>参考价</th></tr>';
+      items.forEach(function (w) {
+        html += "<tr><td>" + esc(w.rank) + '</td><td class="mono">' + esc(w.code) + "</td><td>" + esc(w.name) +
+          '</td><td class="mono">' + fmtNum(w.score, 3) + '</td><td class="mono">' + fmtMoney(w.ref_price) + " 元</td></tr>";
+      });
+      html += "</table></div>";
+    }
+    html += '<p class="note">候补池为原始评分第 11–30 名，共 ' + esc(wp.count == null ? items.length : wp.count) +
+      " 只；未入选原因不编造，此处留空。</p></div>";
     html += rawToggle(top, t("raw_json") + " · top10");
+    html += rawToggle(wp, t("raw_json") + " · watch_pool");
+    return html;
+  }
+
+  /* 第 1 步搜索框：在已载入的当日 Top10 + 候补池内按代码/名称搜；搜不到写明。 */
+  function doSearch() {
+    var input = document.getElementById("pick-search");
+    var box = document.getElementById("search-result");
+    if (!input || !box) return;
+    var q = (input.value || "").trim();
+    var day = state.currentDay;
+    if (!day) return;
+    if (!q) { box.textContent = "请输入代码或名称。"; return; }
+    var ql = q.toLowerCase();
+    var hits = [];
+    (day.top10 && day.top10.picks || []).forEach(function (p) {
+      if (String(p.code).toLowerCase().indexOf(ql) >= 0 || String(p.name).indexOf(q) >= 0)
+        hits.push({ where: "Top10 第 " + p.rank + " 名", p: p });
+    });
+    (day.watch_pool && day.watch_pool.items || []).forEach(function (w) {
+      if (String(w.code).toLowerCase().indexOf(ql) >= 0 || String(w.name).indexOf(q) >= 0)
+        hits.push({ where: "候补池第 " + w.rank + " 名", p: w });
+    });
+    if (!hits.length) { box.textContent = "未在当日 Top10/候补池中"; return; }
+    box.innerHTML = hits.map(function (h) {
+      return esc(h.where) + " · " + esc(h.p.name) + " " + esc(h.p.code) +
+        " · 得分 " + fmtNum(h.p.score, 3) + " · 参考价 " + fmtMoney(h.p.ref_price) + " 元";
+    }).join("<br>");
+  }
+
+  /* 第 1 步 C组接力账：模拟账，退出状态用结构化字段展示；绝不与真实账户对应，
+     绝不提前写成已卖出。D组风险平价层：目标/实际/偏差同时展示；511010 同时
+     展示交易约束与配置后果；两处 510300 分属两个模拟账户，绝不合并。 */
+  function renderRelay(day) {
+    var r = day.relay_account;
+    if (!r) return "";
+    var ex = r.exit || {};
+    var trades = r.trades || [];
+    var sumFee = function (f) {
+      var s = 0;
+      trades.forEach(function (tr) { s += Number(tr[f]) || 0; });
+      return s;
+    };
+    var html = '<div class="card"><div class="section-title">模拟接力账（510300）· 模拟本金 4000 元（虚拟成交，非真实成交）</div>' +
+      '<div class="kv"><span>持仓</span><b>' + esc(r.total_shares) + " 股</b></div>" +
+      '<div class="kv"><span>累计买入成交金额</span><b>' + fmtMoney(r.total_value) + " 元</b></div>" +
+      '<div class="kv"><span>费用合计</span><b>' + fmtMoney(r.total_fees) + " 元（佣金 " + fmtMoney(sumFee("commission")) +
+      " 元 + 过户费 " + fmtMoney(sumFee("transfer_fee")) + " 元）</b></div>" +
+      '<div class="kv"><span>现金占用</span><b>' + fmtMoney(r.cash_occupied) + " 元</b></div>" +
+      '<div class="kv"><span>剩余现金</span><b>' + fmtMoney(r.cash_remaining) + " 元</b></div>";
+    if (trades.length) {
+      html += '<div class="table-wrap"><table><tr><th>日期</th><th>手数</th><th>股数</th><th>执行价</th><th>成交金额</th><th>佣金</th><th>过户费</th><th>现金占用</th><th>剩余现金</th><th>说明</th></tr>';
+      trades.forEach(function (tr) {
+        html += "<tr><td>" + esc(tr.date) + '</td><td class="mono">' + esc(tr.lots) + '</td><td class="mono">' + esc(tr.shares) +
+          '</td><td class="mono">' + fmtMoney(tr.exec_price) + '</td><td class="mono">' + fmtMoney(tr.value) +
+          '</td><td class="mono">' + fmtMoney(tr.commission) + '</td><td class="mono">' + fmtMoney(tr.transfer_fee) +
+          '</td><td class="mono">' + fmtMoney(tr.cash_use) + '</td><td class="mono">' + fmtMoney(tr.cash_remaining) +
+          "</td><td>" + esc(tr.note) + "</td></tr>";
+      });
+      html += "</table></div>";
+    }
+    if (ex.triggered) {
+      html += '<p>' + badge("已触发退出条件", "warn") + " V2 于 " + esc(ex.trigger_date) + " 翻回 0% 空仓；" +
+        esc(ex.rule) + "；应执行日期 " + esc(ex.due_date) + "；当前状态：<b>" + esc(ex.status) +
+        "</b>（不是已卖出；卖出结果确认前不写卖出价与费用）。</p>";
+    } else {
+      html += "<p>退出条件未触发（V2 未翻回 0% 空仓）。规则：" + esc(ex.rule || "V2 翻回 0% 空仓，按接力账规则于下一交易日卖出") + "。</p>";
+    }
+    html += '<p class="note">本账为模拟账，与主模拟账户分开记；持仓与资金均为模拟，不代表真实成交或真实持仓。</p></div>';
+    html += rawToggle(r, t("raw_json") + " · relay_account");
+    return html;
+  }
+
+  function renderRiskParity(day) {
+    var rp = day.risk_parity;
+    if (!rp) return "";
+    var rows = rp.rows || [];
+    var html = '<div class="card"><div class="section-title">风险平价配置层（模拟账户 · 配置层本金 5000 元）</div>' +
+      '<p class="sub">快照 ' + esc(rp.snapshot_date) + ' 建仓 · 参考价 ' + esc(rp.price_ref_date) + " · " + esc(rp.weight_basis) + "</p>" +
+      '<div class="table-wrap"><table><tr><th>标的</th><th>目标权重</th><th>快照实际权重</th><th>偏差</th><th>手数</th><th>股数</th><th>成本价</th><th>建仓日期</th><th>状态</th></tr>';
+    rows.forEach(function (row) {
+      var dev = row.deviation_pp;
+      var devTxt = fmtDevPP(dev) + (dev > 0 ? "（实际超配）" : dev < 0 ? "（实际低配）" : "");
+      html += "<tr><td>" + esc(row.name) + " " + esc(row.code) + '</td><td class="mono">' + fmtPct(row.weight) +
+        '</td><td class="mono">' + fmtPct(row.actual_weight) + '</td><td class="mono">' + esc(devTxt) +
+        '</td><td class="mono">' + esc(row.lots) + '</td><td class="mono">' + esc(row.shares == null ? "—" : row.shares) +
+        '</td><td class="mono">' + fmtMoney(row.cost_price) + '</td><td>' + esc(row.buy_date || "—") + "</td><td>" +
+        esc(row.status) + "</td></tr>";
+    });
+    html += '<tr><td>现金</td><td class="mono">—（未给定）</td><td class="mono">' + fmtPct(rp.cash_actual_weight) +
+      '</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td><td>—</td><td>现金替代</td></tr>';
+    html += "</table></div>";
+    /* GPT 独立验收 §⑤：快照实际权重须注明快照日与参考价日，不得只写“实际权重”；
+       目标权重合计 100.01% 须如实标注，不归一化、不改数字。 */
+    html += '<p class="note">快照实际权重（' + esc(rp.snapshot_date) + '持仓，按' + esc(rp.price_ref_date) +
+      '参考价估算，非当日实时市值）。</p>';
+    html += '<p>目标权重按来源值逐项展示，合计100.01%；未进行归一化或人为调整。</p>';
+    var bond = null, gold = null;
+    rows.forEach(function (row) {
+      if (row.code === "511010") bond = row;
+      if (row.code === "518880") gold = row;
+    });
+    if (bond) {
+      html += "<p>国债ETF：目标权重 " + fmtPct(bond.weight) + "，实际持有 " + esc(bond.lots) + " 手；" +
+        "最小一手成本 14,130.10 元 &gt; 配置层本金 5,000 元，无法买入（" + esc(bond.status) + "）；" +
+        "配置后果：目标债券权重 " + fmtPct(bond.weight) + "，实际债券权重 " + fmtPct(bond.actual_weight) +
+        "，偏差 " + fmtDevPP(bond.deviation_pp) + "；实际现金占比 " + fmtPct(rp.cash_actual_weight) +
+        "，为无法完成目标配置后的现金替代结果。目标权重不等于实际持仓。</p>";
+      /* GPT 独立验收 §⑤：511010“收益率按 0 计”须标注为本模拟层的收益计算约定，
+         不得让用户误认为真实现金收益率恒等于 0。 */
+      if (bond.note) html += '<p class="note">' + esc(bond.note) +
+        '（“收益率按 0 计”为本模拟层的收益计算约定，不代表真实现金收益率恒等于 0。）</p>';
+    }
+    if (gold) {
+      html += "<p>黄金ETF：目标 " + fmtPct(gold.weight) + "，实际 " + fmtPct(gold.actual_weight) +
+        "，实际超配 " + fmtDevPP(gold.deviation_pp) + "。</p>";
+    }
+    var relay = day.relay_account || {};
+    var rpLots = "";
+    rows.forEach(function (row) { if (row.code === "510300") rpLots = row.lots; });
+    html += '<p class="note">本节 510300（配置层 ' + esc(rpLots) + " 手）与接力账 510300（" +
+      esc(relay.total_shares == null ? "—" : relay.total_shares / 100) +
+      " 手）分属两个模拟账户，持仓不合并、资产不重复计算。实际权重合计 99.99%，为显示四舍五入所致；现金目标权重未给定，不计算偏差。</p></div>";
+    html += rawToggle(rp, t("raw_json") + " · risk_parity");
     return html;
   }
 
@@ -589,6 +882,8 @@
       }
     });
     html += "</div>";
+    html += renderRelay(day);
+    html += renderRiskParity(day);
     html += '<div class="card"><div class="section-title">当日交易 · ' + esc(day.trade_date) + "</div>";
     if (!trades.length) {
       html += '<p class="empty">' + esc(day.trade_date) + " 选股层：当日无交易，持仓不变。</p>";
@@ -647,11 +942,98 @@
     }
     html += "</div>";
     html += '<div class="card"><div class="section-title">Top10 等权结算</div>' +
-      '<p class="empty">Top10 等权次日超额结算尚未接入 site JSON（首批 T+5 结算 12-08 才出），本页暂不展示 Top10 结算曲线与收益数字，不编数。待 P2/P3 接入后再展示。</p></div>';
+      '<p class="empty">Top10 等权次日超额结算尚未接入 site JSON（首批 T+5 结算 12-04 才出），本页暂不展示 Top10 结算曲线与收益数字，不编数。待 P2/P3 接入后再展示。</p></div>';
     var ledgerJson = {};
     dates.forEach(function (d) { ledgerJson[d] = daysMap[d].account || {}; });
     html += rawToggle(ledgerJson, t("raw_json") + " · 账本（模拟账户）");
     return html;
+  }
+
+  /* 第 5 步资讯页：分类筛选 + 时间倒序列表 + 原始来源链接。
+     只出 5 个批准字段（title、source、published_at、url、category），
+     summary 永不复制；标题等一律 esc() 纯文本渲染，永不 innerHTML 注入
+     原始文本；资讯是展示模块，不是交易信号（不影响 Top10 得分与 V2 仓位）。
+     分类筛选：全部 / 宏观 / 行业 / 政策 / 市场数据（生产四分类映射后）；
+     生产没有“公司”类，故无公司筛选项。
+     “只看选股相关”开关 v1：标题关键词口径（展示用筛选，非交易信号；
+     不进模型、不改 Top10/V2；只看标题，不读 summary）。 */
+  var NEWS_CATS = ["全部", "宏观", "行业", "政策", "市场数据"];
+  var STOCK_PICK_KEYWORDS = ["回购", "增持", "减持", "收购", "并购", "重组", "高管", "总经理", "董事长", "套保", "业绩", "年报", "季报", "分红", "派息", "举牌", "退市", "停牌", "解禁", "质押", "增发", "配股", "IPO", "首发"];
+  function isStockPickRelated(title) {
+    for (var i = 0; i < STOCK_PICK_KEYWORDS.length; i++) {
+      if ((title || "").indexOf(STOCK_PICK_KEYWORDS[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function renderNews(day) {
+    var nw = day.news || {};
+    var items = nw.items || [];
+    var f = state.newsFilter || "全部";
+    var only = !!state.newsStockOnly;
+    var shown = f === "全部" ? items : items.filter(function (n) { return n.category === f; });
+    if (only) shown = shown.filter(function (n) { return isStockPickRelated(n.title); });
+    var countText = only ? "（" + shown.length + " 条 / 共 " + items.length + " 条）" : "（" + items.length + " 条）";
+    var html = '<div class="card"><div class="section-title">资讯 · ' + esc(day.trade_date) + countText + "</div>" +
+      '<p class="sub">来源：当日权威资讯（daily_news.py 7 个已验证源）；资讯为信息展示，不是交易信号，不影响 Top10 得分与 V2 仓位。</p>';
+    if (nw.status !== "READY") {
+      html += '<p class="empty">资讯不可用（当日资讯未生成，DATA_NOT_READY；不冒充最新）。</p></div>';
+      html += rawToggle(nw, t("raw_json") + " · news");
+      return html;
+    }
+    html += '<div class="tabs" id="news-filters">';
+    NEWS_CATS.forEach(function (c) {
+      var n = c === "全部" ? items.length : items.filter(function (x) { return x.category === c; }).length;
+      html += '<button type="button" data-filter="' + esc(c) + '"' + (c === f ? ' class="active"' : "") + ">" +
+        esc(c) + "（" + n + "）</button>";
+    });
+    html += '<button type="button" data-stock-only="1"' + (only ? ' class="active"' : "") + ">只看选股相关（标题关键词）</button>";
+    html += "</div>";
+    html += '<p class="note">只看选股相关 v1 按标题关键词筛选，可能存在漏报或误报；仅供研究观察，不构成交易信号。</p>';
+    html += '<div id="news-list">';
+    if (!shown.length) {
+      html += '<p class="empty">该分类当日无资讯。</p>';
+    } else {
+      shown.forEach(function (n) {
+        html += '<div class="stock"><div class="head"><span class="name">' + esc(n.title) + "</span></div>" +
+          '<div class="factor sub">' + esc(n.source) + " · " + esc(n.published_at) + " 北京时间 · " + esc(n.category) + "</div>" +
+          '<p><a href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">查看原始来源</a></p></div>';
+      });
+    }
+    html += "</div>";
+    html += '<p class="note">标题按生产原文照抄（截断带 … 的照原样，不补写）；全文见原始来源链接。资讯不构成买入建议。</p></div>';
+    html += rawToggle(nw, t("raw_json") + " · news");
+    return html;
+  }
+
+  /* 第 8 页「结算」（G1，SETTLEMENT_VIEW_G1_CONTRACT_V1）。
+     实施准备阶段：数据未接线（首批 T+5 结算日 2026-12-04，数据接线待
+     P2 的 BACKTEST_V1 之后），本页只显 NOT_READY 状态与合同规定的两段
+     必显文案，不展示任何结算数字、不编数。接线后再按 day.settlement 段渲染。 */
+  function renderSettlement(day) {
+    var st = day.settlement || {};
+    var html = '<div class="card"><div class="section-title">结算 · ' + esc(day.trade_date) + "</div>" +
+      '<p class="sub">Top10 等权结算视图（G1）。口径沿用生产 DAILY_PICKS_V1 历史结算：等权收益扣除 0.20% 一次。</p>';
+    html += '<p class="note">本页面沿用生产 DAILY_PICKS_V1 历史结算成本口径：等权收益扣除 0.20% 一次。该口径不同于 P0 冻结的回测往返成本 25bp，不与 AlphaSift T+5 评估或 P2 BACKTEST_V1 直接比较。</p>';
+    if (st.status !== "READY" && st.status !== "PARTIAL") {
+      html += '<p class="empty">结算数据尚未接入（NOT_READY）：首批 T+5 结算日 2026-12-04，数据接线待 P2 的 BACKTEST_V1 之后；本页暂不展示任何结算数字。</p>';
+      html += '<p class="note">Top10 等权、T+1 每日轮换假设曲线。样本自 2026-11-27 起。每期名单先出、窗口走完再结。按决策日收盘价作为统一观察基准价，下一交易日收盘价结算；不代表名单生成后仍可按决策日收盘价成交。不是模拟账户收益，不是实盘收益，不代表可执行策略收益。Top10 为实验/观察名单，未经回测验证，不构成买入建议。</p></div>';
+      return html;
+    }
+    html += '<p class="empty">结算数据已接入，但本页渲染尚未实现（接线时补）。</p></div>';
+    return html;
+  }
+
+  function setNewsFilter(cat) {
+    state.newsFilter = cat;
+    var n = document.getElementById("panel-news");
+    if (n && state.currentDay) n.innerHTML = renderNews(state.currentDay);
+  }
+
+  function toggleNewsStockOnly() {
+    state.newsStockOnly = !state.newsStockOnly;
+    var n = document.getElementById("panel-news");
+    if (n && state.currentDay) n.innerHTML = renderNews(state.currentDay);
   }
 
   /* ---------------- 启动与交互 ---------------- */
@@ -663,7 +1045,7 @@
       var on = tabs[i].getAttribute("data-tab") === name;
       if (on) tabs[i].classList.add("active"); else tabs[i].classList.remove("active");
     }
-    ["home", "health", "v2", "top10", "account", "ledger"].forEach(function (k) {
+    ["home", "health", "v2", "top10", "account", "ledger", "news", "settle"].forEach(function (k) {
       var sec = document.getElementById("panel-" + k);
       if (sec) { if (k === name) sec.classList.remove("hidden"); else sec.classList.add("hidden"); }
     });
@@ -674,6 +1056,7 @@
     var meta = document.getElementById("date-meta");
     var hist = document.getElementById("hist-note");
     if (!day) return;
+    state.currentDay = day;
     if (meta) {
       meta.textContent = "数据截至 " + day.trade_date + " 收盘 · 生成于 " + day.generated_at +
         " · 数据版本 " + day.data_version + " · 基线 " + day.baseline + "（已冻结）";
@@ -694,6 +1077,8 @@
     setHtml("panel-top10", renderTop10(day));
     setHtml("panel-account", renderAccount(day));
     setHtml("panel-ledger", renderLedger(state.days));
+    setHtml("panel-news", renderNews(day));
+    setHtml("panel-settle", renderSettlement(day));
     var title = document.querySelector("title");
     if (title) title.textContent = t("title") + " · " + state.currentDate;
   }
@@ -731,6 +1116,32 @@
       state.currentDate = sel.value;
       renderAll();
     });
+    /* 搜索框在 Top10 面板内、随 renderAll 重建 innerHTML：用面板委托绑定，
+       重建后依然有效；不直接绑按钮（重建会丢监听）。 */
+    var p10 = document.getElementById("panel-top10");
+    if (p10) {
+      p10.addEventListener("click", function (ev) {
+        var tg = ev.target || ev.currentTarget;
+        if (tg && tg.id === "btn-search") doSearch();
+      });
+      p10.addEventListener("keydown", function (ev) {
+        var tg = ev.target || ev.currentTarget;
+        if (tg && tg.id === "pick-search" && ev.key === "Enter") doSearch();
+      });
+    }
+
+    /* 资讯筛选按钮在资讯面板内、随 renderAll 重建 innerHTML：用面板委托绑定，
+       重建后依然有效（与 Top10 搜索框同一模式）。 */
+    var pn = document.getElementById("panel-news");
+    if (pn) {
+      pn.addEventListener("click", function (ev) {
+        var tg = ev.target || ev.currentTarget;
+        var so = tg && tg.getAttribute ? tg.getAttribute("data-stock-only") : null;
+        if (so) { toggleNewsStockOnly(); return; }
+        var cat = tg && tg.getAttribute ? tg.getAttribute("data-filter") : null;
+        if (cat) setNewsFilter(cat);
+      });
+    }
 
     fetchJson(SITE_BASE + "status.json").then(function (st) { state.statusDoc = st; return fetchJson(SITE_BASE + "summary.json"); })
       .then(function (summary) {

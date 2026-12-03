@@ -1,7 +1,7 @@
 {
  "trade_date": "2026-12-01",
- "generated_at": "2026-12-02 21:42:21 CST",
- "data_version": "SITE_DATA_V1",
+ "generated_at": "2026-12-02 23:24:35 CST",
+ "data_version": "SITE_DATA_V2",
  "baseline": "BASELINE_V1",
  "baseline_frozen_date": "2026-12-02",
  "source_snapshot": {
@@ -25,6 +25,16 @@
   },
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/trades.jsonl": {
    "sha256": "8478a313502def75"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/relay_ledger.jsonl": {
+   "sha256": "fd3bf190af974c36"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/relay_rules.md": {
+   "sha256": "ac0588f873c8ddb1"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/account_config.json": {
+   "sha256": "76b657149404e7bb",
+   "version": "REAL_RULES_V3.1"
   },
   "data_layer/data_status.json": {
    "sha256": "3aab684122f04d76"
@@ -115,7 +125,19 @@
     "buy_high": 37.68,
     "stop_price": 32.92,
     "tp1_price": 42.07,
-    "tp2_price": 47.55
+    "tp2_price": 47.55,
+    "q_score": 0.645,
+    "v_score": 2.582,
+    "top_module": "价值",
+    "ep": 0.1061,
+    "bp": 0.399,
+    "roic": 24.64,
+    "roe_ttm": 0.2659,
+    "lev": 15.46,
+    "gm_vol": 7.95,
+    "amt20_wan": 41080.2,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-31"
    },
    {
     "rank": 2,
@@ -135,7 +157,19 @@
     "buy_high": 5.95,
     "stop_price": 5.2,
     "tp1_price": 6.65,
-    "tp2_price": 7.51
+    "tp2_price": 7.51,
+    "q_score": -0.311,
+    "v_score": 3.362,
+    "top_module": "价值",
+    "ep": null,
+    "bp": 1.3321,
+    "roic": -4.93,
+    "roe_ttm": -0.0189,
+    "lev": 17.01,
+    "gm_vol": 4.11,
+    "amt20_wan": 31471.0,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-29"
    },
    {
     "rank": 3,
@@ -155,7 +189,19 @@
     "buy_high": 11.17,
     "stop_price": 9.76,
     "tp1_price": 12.47,
-    "tp2_price": 14.09
+    "tp2_price": 14.09,
+    "q_score": 0.585,
+    "v_score": 2.243,
+    "top_module": "价值",
+    "ep": 0.0795,
+    "bp": 0.4736,
+    "roic": 12.75,
+    "roe_ttm": 0.1679,
+    "lev": 55.65,
+    "gm_vol": 2.7,
+    "amt20_wan": 6213.6,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-22"
    },
    {
     "rank": 4,
@@ -175,7 +221,19 @@
     "buy_high": 26.04,
     "stop_price": 22.75,
     "tp1_price": 29.07,
-    "tp2_price": 32.86
+    "tp2_price": 32.86,
+    "q_score": 0.377,
+    "v_score": 2.391,
+    "top_module": "价值",
+    "ep": 0.0948,
+    "bp": 0.4177,
+    "roic": 20.48,
+    "roe_ttm": 0.2269,
+    "lev": 24.93,
+    "gm_vol": 10.9,
+    "amt20_wan": 70453.3,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-29"
    },
    {
     "rank": 5,
@@ -195,7 +253,19 @@
     "buy_high": 9.51,
     "stop_price": 8.31,
     "tp1_price": 10.61,
-    "tp2_price": 12.0
+    "tp2_price": 12.0,
+    "q_score": 1.051,
+    "v_score": 1.456,
+    "top_module": "价值",
+    "ep": 0.0939,
+    "bp": 0.6386,
+    "roic": 10.0,
+    "roe_ttm": 0.1471,
+    "lev": 67.06,
+    "gm_vol": 2.14,
+    "amt20_wan": 6985.4,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-28"
    },
    {
     "rank": 6,
@@ -215,7 +285,19 @@
     "buy_high": 14.16,
     "stop_price": 12.38,
     "tp1_price": 15.81,
-    "tp2_price": 17.88
+    "tp2_price": 17.88,
+    "q_score": 0.688,
+    "v_score": 1.837,
+    "top_module": "价值",
+    "ep": 0.0656,
+    "bp": 0.4951,
+    "roic": 8.71,
+    "roe_ttm": 0.1324,
+    "lev": 38.76,
+    "gm_vol": 1.44,
+    "amt20_wan": 27027.8,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-28"
    },
    {
     "rank": 7,
@@ -235,7 +317,19 @@
     "buy_high": 7.14,
     "stop_price": 6.24,
     "tp1_price": 7.97,
-    "tp2_price": 9.01
+    "tp2_price": 9.01,
+    "q_score": 0.807,
+    "v_score": 1.673,
+    "top_module": "价值",
+    "ep": 0.0736,
+    "bp": 1.1101,
+    "roic": 6.61,
+    "roe_ttm": 0.0663,
+    "lev": 32.56,
+    "gm_vol": 1.74,
+    "amt20_wan": 12820.1,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-31"
    },
    {
     "rank": 8,
@@ -255,7 +349,19 @@
     "buy_high": 98.7,
     "stop_price": 86.25,
     "tp1_price": 110.2,
-    "tp2_price": 124.58
+    "tp2_price": 124.58,
+    "q_score": 0.64,
+    "v_score": 1.87,
+    "top_module": "价值",
+    "ep": 0.1236,
+    "bp": 0.1951,
+    "roic": 48.13,
+    "roe_ttm": 0.6333,
+    "lev": 79.23,
+    "gm_vol": 3.01,
+    "amt20_wan": 229013.3,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-27"
    },
    {
     "rank": 9,
@@ -275,7 +381,19 @@
     "buy_high": 13.48,
     "stop_price": 11.78,
     "tp1_price": 15.05,
-    "tp2_price": 17.02
+    "tp2_price": 17.02,
+    "q_score": 0.792,
+    "v_score": 1.649,
+    "top_module": "价值",
+    "ep": 0.11,
+    "bp": 0.6272,
+    "roic": 10.72,
+    "roe_ttm": 0.1754,
+    "lev": 64.36,
+    "gm_vol": 1.27,
+    "amt20_wan": 5370.9,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-30"
    },
    {
     "rank": 10,
@@ -295,7 +413,261 @@
     "buy_high": 9.6,
     "stop_price": 8.39,
     "tp1_price": 10.72,
-    "tp2_price": 12.12
+    "tp2_price": 12.12,
+    "q_score": -0.122,
+    "v_score": 2.746,
+    "top_module": "价值",
+    "ep": null,
+    "bp": 0.708,
+    "roic": 0.95,
+    "roe_ttm": -0.0712,
+    "lev": 38.91,
+    "gm_vol": 1.56,
+    "amt20_wan": 38463.9,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-29"
+   }
+  ]
+ },
+ "watch_pool": {
+  "count": 20,
+  "items": [
+   {
+    "rank": 11,
+    "code": "000930",
+    "name": "中粮科技",
+    "score": 1.168,
+    "ref_price": 4.59
+   },
+   {
+    "rank": 12,
+    "code": "600761",
+    "name": "安徽合力",
+    "score": 1.163,
+    "ref_price": 15.1
+   },
+   {
+    "rank": 13,
+    "code": "600862",
+    "name": "中航高科",
+    "score": 1.16,
+    "ref_price": 17.55
+   },
+   {
+    "rank": 14,
+    "code": "002322",
+    "name": "理工能科",
+    "score": 1.156,
+    "ref_price": 12.92
+   },
+   {
+    "rank": 15,
+    "code": "601890",
+    "name": "亚星锚链",
+    "score": 1.13,
+    "ref_price": 7.74
+   },
+   {
+    "rank": 16,
+    "code": "002611",
+    "name": "东方精工",
+    "score": 1.11,
+    "ref_price": 13.78
+   },
+   {
+    "rank": 17,
+    "code": "601311",
+    "name": "骆驼股份",
+    "score": 1.106,
+    "ref_price": 6.97
+   },
+   {
+    "rank": 18,
+    "code": "603444",
+    "name": "吉比特",
+    "score": 1.1,
+    "ref_price": 323.13
+   },
+   {
+    "rank": 19,
+    "code": "300674",
+    "name": "宇信科技",
+    "score": 1.093,
+    "ref_price": 13.77
+   },
+   {
+    "rank": 20,
+    "code": "002517",
+    "name": "恺英网络",
+    "score": 1.085,
+    "ref_price": 14.17
+   },
+   {
+    "rank": 21,
+    "code": "002452",
+    "name": "长高电气",
+    "score": 1.062,
+    "ref_price": 11.39
+   },
+   {
+    "rank": 22,
+    "code": "002479",
+    "name": "富春环保",
+    "score": 1.058,
+    "ref_price": 4.99
+   },
+   {
+    "rank": 23,
+    "code": "601038",
+    "name": "一拖股份",
+    "score": 1.057,
+    "ref_price": 13.32
+   },
+   {
+    "rank": 24,
+    "code": "000526",
+    "name": "学大教育",
+    "score": 1.045,
+    "ref_price": 27.6
+   },
+   {
+    "rank": 25,
+    "code": "300551",
+    "name": "古鳌科技",
+    "score": 1.036,
+    "ref_price": 8.42
+   },
+   {
+    "rank": 26,
+    "code": "603726",
+    "name": "朗迪集团",
+    "score": 1.034,
+    "ref_price": 19.97
+   },
+   {
+    "rank": 27,
+    "code": "600251",
+    "name": "新疆冠农",
+    "score": 1.034,
+    "ref_price": 8.77
+   },
+   {
+    "rank": 28,
+    "code": "601717",
+    "name": "中创智领",
+    "score": 1.029,
+    "ref_price": 15.71
+   },
+   {
+    "rank": 29,
+    "code": "300770",
+    "name": "新媒股份",
+    "score": 1.026,
+    "ref_price": 38.9
+   },
+   {
+    "rank": 30,
+    "code": "600685",
+    "name": "中船防务",
+    "score": 1.017,
+    "ref_price": 23.87
+   }
+  ]
+ },
+ "relay_account": {
+  "account": "模拟接力账（510300）",
+  "principal": 4000.0,
+  "capital_note": "模拟本金 4000 元 · 虚拟成交，非真实成交",
+  "total_shares": 900,
+  "total_value": 3756.88,
+  "total_fees": 10.04,
+  "cash_occupied": 3766.92,
+  "cash_remaining": 233.08,
+  "trades": [
+   {
+    "date": "2026-11-30",
+    "code": "510300",
+    "name": "沪深300ETF",
+    "lots": 4,
+    "shares": 400,
+    "exec_price": 4.1582,
+    "value": 1663.28,
+    "commission": 5.0,
+    "transfer_fee": 0.02,
+    "cash_use": 1668.3,
+    "cash_remaining": 2331.7,
+    "note": "模拟买入第1批"
+   },
+   {
+    "date": "2026-11-30",
+    "code": "510300",
+    "name": "沪深300ETF",
+    "lots": 5,
+    "shares": 500,
+    "exec_price": 4.1872,
+    "value": 2093.6,
+    "commission": 5.0,
+    "transfer_fee": 0.02,
+    "cash_use": 2098.62,
+    "cash_remaining": 233.08,
+    "note": "模拟买入第2批，累计9手"
+   }
+  ],
+  "exit": {
+   "triggered": false,
+   "trigger_date": null,
+   "due_date": null,
+   "status": "未触发",
+   "rule": "V2 翻回 0% 空仓，按接力账规则于下一交易日卖出",
+   "sell_date": null
+  }
+ },
+ "risk_parity": {
+  "account": "风险平价配置层",
+  "principal": 5000.0,
+  "snapshot_date": "2026-11-30",
+  "price_ref_date": "2026-11-27",
+  "weight_basis": "实际权重 = 持有市值（参考价）/ 配置层本金；现金实际权重为残差",
+  "cash_actual_weight": 0.7679,
+  "rows": [
+   {
+    "code": "510300",
+    "name": "沪深300ETF",
+    "weight": 0.0584,
+    "lots": 1,
+    "shares": 100,
+    "cost_price": 4.1872,
+    "buy_date": "2026-11-30",
+    "status": "HELD",
+    "note": "",
+    "actual_weight": 0.0832,
+    "deviation_pp": 2.48
+   },
+   {
+    "code": "518880",
+    "name": "黄金ETF",
+    "weight": 0.0405,
+    "lots": 1,
+    "shares": 100,
+    "cost_price": 7.4494,
+    "buy_date": "2026-11-30",
+    "status": "HELD",
+    "note": "",
+    "actual_weight": 0.1488,
+    "deviation_pp": 10.83
+   },
+   {
+    "code": "511010",
+    "name": "国债ETF",
+    "weight": 0.9012,
+    "lots": 0,
+    "shares": null,
+    "cost_price": null,
+    "buy_date": null,
+    "status": "NOT_BUYABLE_LOT",
+    "note": "一手 14130.10 元 > 配置层本金 5000 元，买不起；目标权重由现金替代，收益率按 0 计",
+    "actual_weight": 0.0,
+    "deviation_pp": -90.12
    }
   ]
  },

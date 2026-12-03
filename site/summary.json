@@ -1,13 +1,16 @@
 {
  "trade_date": "2026-12-02",
- "generated_at": "2026-12-02 23:09:20 CST",
- "data_version": "SITE_DATA_V1",
+ "generated_at": "2026-12-03 14:59:24 CST",
+ "data_version": "SITE_DATA_V6",
  "baseline": "BASELINE_V1",
  "baseline_frozen_date": "2026-12-02",
  "source_snapshot": {
   "/home/hatch/workspace/goals/a/hidden_files/monitor/monitor_ledger.jsonl": {
    "sha256": "d15294fd36439af3",
    "version": "MONITOR_V1"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_picks_ledger.jsonl": {
+   "sha256": "c95b96faf49da797"
   },
   "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_picks_2026-12-02.json": {
    "sha256": "831584b897b522d5",
@@ -26,12 +29,31 @@
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/trades.jsonl": {
    "sha256": "8478a313502def75"
   },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/relay_ledger.jsonl": {
+   "sha256": "fd3bf190af974c36"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/relay_rules.md": {
+   "sha256": "ac0588f873c8ddb1"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/account_config.json": {
+   "sha256": "76b657149404e7bb",
+   "version": "REAL_RULES_V3.1"
+  },
   "data_layer/data_status.json": {
    "sha256": "3aab684122f04d76"
   },
   "baseline/BASELINE_V1/cost_policy_v1.json": {
    "sha256": "f536cb7ae8736478",
    "version": "cost_policy_v1"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_news_2026-12-02.json": {
+   "sha256": "92e211acf7272e46"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/zt_pool_2026-12-02.csv": {
+   "sha256": "1f51e53e9f9a0178"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_boards_2026-12-02.json": {
+   "sha256": "9b6d548cd83aa093"
   }
  },
  "status": "OK",
@@ -137,6 +159,206 @@
    },
    "coverage_note": "当日统一表实际为 TDX 单源，交叉核对覆盖 0/33"
   }
+ },
+ "settlement": {
+  "status": "PARTIAL",
+  "as_of": "2026-12-02",
+  "generated_at": "2026-12-03 14:59:24 CST",
+  "strategy": "我方 Top10（质量+价值）",
+  "windows": [
+   {
+    "window": 1,
+    "settled_n": 2,
+    "win_rate_excess": 1.0,
+    "win_rate_abs": 0.5,
+    "mean_excess": 1.6723
+   },
+   {
+    "window": 5,
+    "settled_n": 0,
+    "win_rate_excess": null,
+    "win_rate_abs": null,
+    "mean_excess": null
+   },
+   {
+    "window": 10,
+    "settled_n": 0,
+    "win_rate_excess": null,
+    "win_rate_abs": null,
+    "mean_excess": null
+   },
+   {
+    "window": 20,
+    "settled_n": 0,
+    "win_rate_excess": null,
+    "win_rate_abs": null,
+    "mean_excess": null
+   }
+  ],
+  "curve": [
+   {
+    "date": "2026-11-30",
+    "window": 1,
+    "top10_cum": 4.0632,
+    "hs300_cum": 1.2614,
+    "excess_cum": 2.7669,
+    "n": 10
+   },
+   {
+    "date": "2026-12-01",
+    "window": 1,
+    "top10_cum": 3.8174,
+    "hs300_cum": 0.4726,
+    "excess_cum": 3.3291,
+    "n": 10
+   }
+  ],
+  "per_list": [
+   {
+    "pick_date": "2026-11-27",
+    "window": 1,
+    "settle_date": "2026-11-30",
+    "status": "settled",
+    "top10_ret": 4.0632,
+    "hs300_ret": 1.2614,
+    "excess_ret": 2.8018
+   },
+   {
+    "pick_date": "2026-11-27",
+    "window": 5,
+    "settle_date": "2026-12-04",
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-11-27",
+    "window": 10,
+    "settle_date": "2026-12-11",
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-11-27",
+    "window": 20,
+    "settle_date": "2026-12-25",
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-11-30",
+    "window": 1,
+    "settle_date": "2026-12-01",
+    "status": "settled",
+    "top10_ret": -0.2362,
+    "hs300_ret": -0.779,
+    "excess_ret": 0.5427
+   },
+   {
+    "pick_date": "2026-11-30",
+    "window": 5,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-11-30",
+    "window": 10,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-11-30",
+    "window": 20,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-12-01",
+    "window": 1,
+    "settle_date": "2026-12-02",
+    "status": "evidence_missing",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-12-01",
+    "window": 5,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-12-01",
+    "window": 10,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-12-01",
+    "window": 20,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-12-02",
+    "window": 1,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-12-02",
+    "window": 5,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-12-02",
+    "window": 10,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-12-02",
+    "window": 20,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   }
+  ]
  },
  "available_trade_dates": [
   "2026-12-01",
