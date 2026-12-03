@@ -1,12 +1,12 @@
 {
  "trade_date": "2026-12-02",
- "generated_at": "2026-12-03 15:37:15 CST",
+ "generated_at": "2026-12-03 16:11:36 CST",
  "data_version": "SITE_DATA_V6",
  "baseline": "BASELINE_V1",
  "baseline_frozen_date": "2026-12-02",
  "source_snapshot": {
   "/home/hatch/workspace/goals/a/hidden_files/monitor/monitor_ledger.jsonl": {
-   "sha256": "d15294fd36439af3",
+   "sha256": "29f5609780f48562",
    "version": "MONITOR_V1"
   },
   "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_picks_ledger.jsonl": {
@@ -30,10 +30,10 @@
    "sha256": "8478a313502def75"
   },
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/relay_ledger.jsonl": {
-   "sha256": "fd3bf190af974c36"
+   "sha256": "5775856d9f8cd024"
   },
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/relay_rules.md": {
-   "sha256": "ac0588f873c8ddb1"
+   "sha256": "73a56bbbed471361"
   },
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/account_config.json": {
    "sha256": "76b657149404e7bb",
@@ -163,7 +163,7 @@
  "settlement": {
   "status": "PARTIAL",
   "as_of": "2026-12-02",
-  "generated_at": "2026-12-03 15:37:15 CST",
+  "generated_at": "2026-12-03 16:11:36 CST",
   "strategy": "我方 Top10（质量+价值）",
   "windows": [
    {
@@ -325,7 +325,7 @@
    {
     "pick_date": "2026-12-02",
     "window": 1,
-    "settle_date": null,
+    "settle_date": "2026-12-03",
     "status": "pending",
     "top10_ret": null,
     "hs300_ret": null,
