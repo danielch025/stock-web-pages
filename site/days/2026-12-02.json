@@ -1,7 +1,7 @@
 {
  "trade_date": "2026-12-02",
- "generated_at": "2026-12-03 16:11:36 CST",
- "data_version": "SITE_DATA_V6",
+ "generated_at": "2026-12-03 18:22:15 CST",
+ "data_version": "SITE_DATA_V8",
  "baseline": "BASELINE_V1",
  "baseline_frozen_date": "2026-12-02",
  "source_snapshot": {
@@ -10,24 +10,24 @@
    "version": "MONITOR_V1"
   },
   "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_picks_ledger.jsonl": {
-   "sha256": "c95b96faf49da797"
+   "sha256": "b91f089691077bd6"
   },
   "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_picks_2026-12-02.json": {
    "sha256": "831584b897b522d5",
    "version": "DAILY_PICKS_V1"
   },
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/account_ledger.jsonl": {
-   "sha256": "5e78210a0fc9077e",
+   "sha256": "2202a0f50c866f5c",
    "version": "REAL_RULES_V3.1"
   },
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/holdings.csv": {
-   "sha256": "2aff5634768bb4fb"
+   "sha256": "ea6ef6a182166e8a"
   },
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/etf_holdings.csv": {
    "sha256": "2f8124b92ceb2b1b"
   },
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/trades.jsonl": {
-   "sha256": "8478a313502def75"
+   "sha256": "890285a2a43d0c43"
   },
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/relay_ledger.jsonl": {
    "sha256": "5775856d9f8cd024"
@@ -40,7 +40,7 @@
    "version": "REAL_RULES_V3.1"
   },
   "data_layer/data_status.json": {
-   "sha256": "3aab684122f04d76"
+   "sha256": "942c114e3ad49d7b"
   },
   "baseline/BASELINE_V1/cost_policy_v1.json": {
    "sha256": "f536cb7ae8736478",
@@ -51,6 +51,12 @@
   },
   "/home/hatch/workspace/goals/a/hidden_files/monitor/zt_pool_2026-12-02.csv": {
    "sha256": "1f51e53e9f9a0178"
+  },
+  "data/limit_up_concept_map.json": {
+   "sha256": "91b6f3634afa3815"
+  },
+  "data/limit_up_reasons.json": {
+   "sha256": "b686b1262a6d34f4"
   },
   "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_boards_2026-12-02.json": {
    "sha256": "9b6d548cd83aa093"
@@ -610,6 +616,7 @@
     "commission": 5.0,
     "transfer_fee": 0.02,
     "cash_use": 1668.3,
+    "proceeds": null,
     "cash_remaining": 2331.7,
     "note": "模拟买入第1批"
    },
@@ -624,6 +631,7 @@
     "commission": 5.0,
     "transfer_fee": 0.02,
     "cash_use": 2098.62,
+    "proceeds": null,
     "cash_remaining": 233.08,
     "note": "模拟买入第2批，累计9手"
    }
@@ -689,7 +697,7 @@
  "news": {
   "status": "READY",
   "trade_date": "2026-12-02",
-  "generated_at": "2026-12-03 16:11:36 CST",
+  "generated_at": "2026-12-03 18:22:15 CST",
   "count": 34,
   "items": [
    {
@@ -935,7 +943,7 @@
  "limit_up": {
   "status": "READY",
   "trade_date": "2026-12-02",
-  "generated_at": "2026-12-03 16:11:36 CST",
+  "generated_at": "2026-12-03 18:22:15 CST",
   "count": 85,
   "boards": [
    {
@@ -2160,7 +2168,7 @@
   "status": "READY",
   "trade_date": "2026-12-02",
   "board_date": "2026-12-02",
-  "generated_at": "2026-12-03 16:11:36 CST",
+  "generated_at": "2026-12-03 18:22:15 CST",
   "industry_count": 90,
   "lag_trading_days": 0,
   "calendar_available": true,
@@ -2219,21 +2227,7 @@
   "stock_value": 3829.0,
   "alloc_value": 1149.9,
   "holdings": {
-   "stock": [
-    {
-     "code": "600345",
-     "name": "长江通信",
-     "shares": 100,
-     "cost_price": 36.5865,
-     "buy_date": "2026-12-01",
-     "status": "HELD",
-     "buy_low": 35.89,
-     "buy_high": 38.11,
-     "stop_price": 33.3,
-     "tp1_price": 42.55,
-     "tp2_price": 48.1
-    }
-   ],
+   "stock": [],
    "etf": [
     {
      "code": "510300",
@@ -2290,7 +2284,7 @@
    "review": "中期复验部分通过（B1 合并环境待 10 日窗口验证）；10 日采集中（12-02～12-15），P2 未启动",
    "ten_day_test": {
     "status": "进行中",
-    "done": 1,
+    "done": 2,
     "window": "2026-12-02..2026-12-15"
    },
    "reconciliation_first_edition": {

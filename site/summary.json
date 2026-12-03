@@ -1,7 +1,7 @@
 {
- "trade_date": "2026-12-02",
- "generated_at": "2026-12-03 16:11:36 CST",
- "data_version": "SITE_DATA_V6",
+ "trade_date": "2026-12-03",
+ "generated_at": "2026-12-03 20:02:42 CST",
+ "data_version": "SITE_DATA_V8",
  "baseline": "BASELINE_V1",
  "baseline_frozen_date": "2026-12-02",
  "source_snapshot": {
@@ -10,24 +10,24 @@
    "version": "MONITOR_V1"
   },
   "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_picks_ledger.jsonl": {
-   "sha256": "c95b96faf49da797"
+   "sha256": "b91f089691077bd6"
   },
-  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_picks_2026-12-02.json": {
-   "sha256": "831584b897b522d5",
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_picks_2026-12-03.json": {
+   "sha256": "4c15c428e81b36e7",
    "version": "DAILY_PICKS_V1"
   },
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/account_ledger.jsonl": {
-   "sha256": "5e78210a0fc9077e",
+   "sha256": "2202a0f50c866f5c",
    "version": "REAL_RULES_V3.1"
   },
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/holdings.csv": {
-   "sha256": "2aff5634768bb4fb"
+   "sha256": "ea6ef6a182166e8a"
   },
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/etf_holdings.csv": {
    "sha256": "2f8124b92ceb2b1b"
   },
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/trades.jsonl": {
-   "sha256": "8478a313502def75"
+   "sha256": "890285a2a43d0c43"
   },
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/relay_ledger.jsonl": {
    "sha256": "5775856d9f8cd024"
@@ -40,17 +40,23 @@
    "version": "REAL_RULES_V3.1"
   },
   "data_layer/data_status.json": {
-   "sha256": "3aab684122f04d76"
+   "sha256": "942c114e3ad49d7b"
   },
   "baseline/BASELINE_V1/cost_policy_v1.json": {
    "sha256": "f536cb7ae8736478",
    "version": "cost_policy_v1"
   },
-  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_news_2026-12-02.json": {
-   "sha256": "92e211acf7272e46"
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_news_2026-12-03.json": {
+   "sha256": "279808507ce7853f"
   },
-  "/home/hatch/workspace/goals/a/hidden_files/monitor/zt_pool_2026-12-02.csv": {
-   "sha256": "1f51e53e9f9a0178"
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/zt_pool_2026-12-03.csv": {
+   "sha256": "a20a997bf539890e"
+  },
+  "data/limit_up_concept_map.json": {
+   "sha256": "91b6f3634afa3815"
+  },
+  "data/limit_up_reasons.json": {
+   "sha256": "b686b1262a6d34f4"
   },
   "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_boards_2026-12-02.json": {
    "sha256": "9b6d548cd83aa093"
@@ -58,44 +64,44 @@
  },
  "status": "OK",
  "v2": {
-  "date": "2026-12-02",
-  "close": 4076.09,
-  "mom20": -0.0062,
-  "vol20_ann": 0.1899,
+  "date": "2026-12-03",
+  "close": 4058.42,
+  "mom20": -0.0134,
+  "vol20_ann": 0.19,
   "position_next_day": 0.0,
   "position_next_day_pct": "0%",
   "position_word": "空仓"
  },
  "top10_summary": {
   "count": 10,
-  "eligible": 2171,
+  "eligible": 2156,
   "head_code": "600345",
   "head_name": "长江通信",
-  "head_score": 1.528,
-  "head_ref_price": 38.29,
+  "head_score": 1.529,
+  "head_ref_price": 37.55,
   "change_summary": {
-   "new": 1,
-   "returning": 0,
+   "new": 0,
+   "returning": 1,
    "continuing": 9
   },
-  "change_note": "新加入 1 只、回归 0 只、延续 9 只（与上一期 Top10 对比）",
+  "change_note": "新加入 0 只、回归 1 只、延续 9 只（与上一期 Top10 对比）",
   "dropped_out": [
    {
-    "name": "光环新网",
-    "code": "300383",
+    "name": "北方股份",
+    "code": "600262",
     "rank": 10,
-    "hard_filtered": false
+    "hard_filtered": true
    }
   ]
  },
  "account_summary": {
   "version": "REAL_RULES_V3.1",
-  "total_value": 10141.54,
-  "daily_pnl": 163.9,
-  "cum_return": 0.0142,
-  "cash": 5162.64,
-  "stock_value": 3829.0,
-  "alloc_value": 1149.9
+  "total_value": 10069.77,
+  "daily_pnl": -71.77,
+  "cum_return": 0.007,
+  "cash": 8906.97,
+  "stock_value": 0.0,
+  "alloc_value": 1162.8
  },
  "cost_policy": {
   "policy_id": "cost_policy_v1",
@@ -121,7 +127,7 @@
    "review": "中期复验部分通过（B1 合并环境待 10 日窗口验证）；10 日采集中（12-02～12-15），P2 未启动",
    "ten_day_test": {
     "status": "进行中",
-    "done": 1,
+    "done": 2,
     "window": "2026-12-02..2026-12-15"
    },
    "reconciliation_first_edition": {
@@ -133,7 +139,7 @@
    }
   },
   "daily_collection": {
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "status": "DATA_NOT_READY",
    "sources": {
     "tdx": {
@@ -161,17 +167,17 @@
   }
  },
  "settlement": {
-  "status": "PARTIAL",
-  "as_of": "2026-12-02",
-  "generated_at": "2026-12-03 16:11:36 CST",
+  "status": "READY",
+  "as_of": "2026-12-03",
+  "generated_at": "2026-12-03 20:02:42 CST",
   "strategy": "我方 Top10（质量+价值）",
   "windows": [
    {
     "window": 1,
-    "settled_n": 2,
+    "settled_n": 4,
     "win_rate_excess": 1.0,
-    "win_rate_abs": 0.5,
-    "mean_excess": 1.6723
+    "win_rate_abs": 0.75,
+    "mean_excess": 1.7848
    },
    {
     "window": 5,
@@ -210,6 +216,22 @@
     "top10_cum": 3.8174,
     "hs300_cum": 0.4726,
     "excess_cum": 3.3291,
+    "n": 10
+   },
+   {
+    "date": "2026-12-02",
+    "window": 1,
+    "top10_cum": 6.1572,
+    "hs300_cum": 0.3206,
+    "excess_cum": 5.818,
+    "n": 10
+   },
+   {
+    "date": "2026-12-03",
+    "window": 1,
+    "top10_cum": 7.1722,
+    "hs300_cum": -0.1142,
+    "excess_cum": 7.2948,
     "n": 10
    }
   ],
@@ -290,10 +312,10 @@
     "pick_date": "2026-12-01",
     "window": 1,
     "settle_date": "2026-12-02",
-    "status": "evidence_missing",
-    "top10_ret": null,
-    "hs300_ret": null,
-    "excess_ret": null
+    "status": "settled",
+    "top10_ret": 2.2538,
+    "hs300_ret": -0.1513,
+    "excess_ret": 2.4051
    },
    {
     "pick_date": "2026-12-01",
@@ -326,10 +348,10 @@
     "pick_date": "2026-12-02",
     "window": 1,
     "settle_date": "2026-12-03",
-    "status": "pending",
-    "top10_ret": null,
-    "hs300_ret": null,
-    "excess_ret": null
+    "status": "settled",
+    "top10_ret": 0.9561,
+    "hs300_ret": -0.4334,
+    "excess_ret": 1.3896
    },
    {
     "pick_date": "2026-12-02",
@@ -357,11 +379,48 @@
     "top10_ret": null,
     "hs300_ret": null,
     "excess_ret": null
+   },
+   {
+    "pick_date": "2026-12-03",
+    "window": 1,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-12-03",
+    "window": 5,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-12-03",
+    "window": 10,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-12-03",
+    "window": 20,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
    }
   ]
  },
  "available_trade_dates": [
   "2026-12-01",
-  "2026-12-02"
+  "2026-12-02",
+  "2026-12-03"
  ]
 }

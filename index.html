@@ -822,7 +822,7 @@ details.our-more summary:hover { color: var(--ink); }
     <div class="small dim" style="margin-top:8px;line-height:1.7;">
       成本口径：本页面沿用生产DAILY_PICKS_V1历史结算成本口径：等权收益扣除0.20%一次。该口径不同于P0冻结的回测往返成本25bp，不与AlphaSift T+5评估或P2 BACKTEST_V1直接比较。<br>
       Top10等权、T+1每日轮换假设曲线。样本自2026-11-27起。每期名单先出、窗口走完再结。按决策日收盘价作为统一观察基准价，下一交易日收盘价结算；不代表名单生成后仍可按决策日收盘价成交。不是模拟账户收益，不是实盘收益，不代表可执行策略收益。Top10为实验/观察名单，未经回测验证，不构成买入建议。<br>
-      样本仅 2 期（n&lt;10），仅供观察。12-01 名单 T+1 对账证据缺失（生产账本无该期结算行），未计入、不补算；曲线在 11-30 处截断。首批 T+5 结算日 2026-12-04，T+10 12-11、T+20 12-25。
+      样本仅 4 期（n&lt;10），仅供观察。曲线在 12-03 处截断。首批 T+5 结算日 2026-12-04，T+10 12-11、T+20 12-25。
     </div>
   </section>
 
@@ -853,7 +853,7 @@ details.our-more summary:hover { color: var(--ink); }
         <div class="chart-tip" id="chart-tip"></div>
       </div>
       <div class="legend" id="legend"></div>
-      <div class="small dim" style="margin-top:8px;line-height:1.7;">样本仅 2 期（n&lt;10），仅供观察。曲线为 T+1 每日轮换累计几何超额，在 11-30 处截断（12-01 对账证据缺失，不跳期连接）。累计值按生产账本结算值计算（G1 合同 §4，2026-12-03 修正：累计几何超额 +3.3291%）。</div>
+      <div class="small dim" style="margin-top:8px;line-height:1.7;">样本仅 4 期（n&lt;10），仅供观察。曲线为 T+1 每日轮换累计几何超额，在 12-03 处截断。累计值按生产账本结算值计算（G1 合同 §4，2026-12-03 修正：累计几何超额 +7.2948%）。</div>
     </div>
   </section>
 
@@ -935,7 +935,7 @@ details.our-more summary:hover { color: var(--ink); }
     <div class="sec-head">
       <div>
         <h2><span class="sec-num">07</span><span data-i18n="sec7_title">今日涨停</span></h2>
-        <p class="sec-hint" data-i18n="sec7_hint">当日收盘涨停池快照：板块分布、连板梯队与涨停股表；展示用，不构成买入建议。</p>
+        <p class="sec-hint" data-i18n="sec7_hint">当日收盘涨停池快照：板块分布、连板梯队、涨停股表；展示用，不构成买入建议。</p>
       </div>
     </div>
     <div id="our-limitup-body"><div class="empty" data-i18n="loading">加载中</div></div>
@@ -1079,7 +1079,7 @@ const I18N = {
     sec6_title: "当日资讯",
     sec6_hint: "当日权威资讯列表；资讯是信息展示，不是交易信号，不影响 Top10 得分与 V2 仓位。",
     sec7_title: "今日涨停",
-    sec7_hint: "当日收盘涨停池快照：板块分布、连板梯队与涨停股表；展示用，不构成买入建议。",
+    sec7_hint: "当日收盘涨停池快照：板块分布、连板梯队、涨停股表；展示用，不构成买入建议。",
     sec8_title: "行业涨跌",
     sec8_hint: "同花顺板块日线（滞后一天），仅供参考的上下文；不构成选股信号，不影响 Top10 得分与 V2 仓位。",
     sec9_title: "V2 风控总闸",
@@ -1398,7 +1398,7 @@ const I18N = {
     sec6_title: "Daily News",
     sec6_hint: "Daily authoritative news list. News is information only — not a trading signal; it never changes Top10 scores or the V2 position.",
     sec7_title: "Limit-up Today",
-    sec7_hint: "Snapshot of today's close limit-up pool: board distribution, ladder and the stock list. Display only — not investment advice.",
+    sec7_hint: "Snapshot of today's close limit-up pool: board distribution, ladder, the stock list. Display only — not investment advice.",
     sec8_title: "Sector Moves",
     sec8_hint: "THS sector daily lines (one-day lag), context only; not a stock-picking signal and never changes Top10 scores or the V2 position.",
     sec9_title: "V2 Risk Switch",
@@ -4321,6 +4321,10 @@ function renderOurLimitUp() {
   const boards = lu.boards || [];
   const ladder = lu.ladder || [];
   const stocks = lu.stocks || [];
+  const ml = lu.main_line || null;
+  const mainLineHtml = ml
+    ? `<div class="small" style="margin-bottom:8px;">当日主线：<b>${esc(ml.name)}</b> · ${esc(ml.count)} 只涨停 · 龙头 ${esc(ml.leader_name)}（${esc(ml.leader_code)}，${esc(ml.leader_boards)}板）</div>`
+    : `<div class="small dim" style="margin-bottom:8px;">当日主线暂未核实（概念映射未就绪）。</div>`;
   const maxCnt = boards.reduce((m, b) => Math.max(m, finiteNum(b.count) ?? 0), 0);
   const boardList = (list) => ourBarList(list.map((b) => ({ name: b.industry, value: b.count })), maxCnt, (v) => `${finiteNum(v) ?? 0}`);
   const maxLad = ladder.reduce((m, l) => Math.max(m, finiteNum(l.count) ?? 0), 0);
@@ -4330,17 +4334,31 @@ function renderOurLimitUp() {
   }).join("")}</div>`;
   const stockHead = `<tr><th class="l">代码</th><th class="l">名称</th><th>连板</th><th class="l">板块</th><th class="col-sec">首次封板</th><th>涨跌幅</th><th>最新价</th><th class="col-sec">封板资金（元）</th></tr>`;
   const stockRow = (s) => `<tr><td class="mono">${esc(s.code)}</td><td class="l">${esc(s.name)}</td><td class="mono">${esc(s.limit_boards)}板</td><td class="l">${esc(s.industry)}</td><td class="mono col-sec">${esc(s.first_limit_time)}</td><td>${ourPctNum(s.change_pct)}</td><td class="mono">${num(s.price, 2)}</td><td class="mono col-sec">${ourMoney(s.sealed_funds)}</td></tr>`;
-  const stocksTbl = (list) => `<div class="panel scroll"><table class="compact-tbl">${stockHead}${list.map(stockRow).join("")}</table></div>`;
+  const stockDetail = (s) => {
+    // B 组已 gated（SITE_DATA_V8）：公开 JSON 里无 concepts/reason 键时
+    // 不渲染明细行；授权闭合、字段恢复后自动恢复显示。
+    if (!("concepts" in s) && !("reason" in s)) return "";
+    const chips = (s.concepts || []).map((c) => `<span class="badge">${esc(c)}</span>`).join(" ");
+    const leaderBadge = (ml && s.code === ml.leader_code) ? `<span class="badge warn">龙头</span> ` : "";
+    const reason = s.reason_verified ? esc(s.reason) : "未核实";
+    const src = s.reason_verified ? `（来源：${esc(s.reason_source)}）` : "";
+    return `<tr class="lu-detail"><td colspan="8" class="l"><div>${leaderBadge}${chips}</div><div class="small">入选理由：${reason}${src}</div></td></tr>`;
+  };
+  const stocksTbl = (list) => `<div class="panel scroll"><table class="compact-tbl">${stockHead}${list.map((s) => stockRow(s) + stockDetail(s)).join("")}</table></div>`;
   const restBoards = boards.length > 10
     ? `<details class="our-more"><summary>${esc(t("our_rest_boards", { n: boards.length - 10 }))}</summary>${boardList(boards.slice(10))}</details>` : "";
   const restStocks = stocks.length > 12
     ? `<details class="our-more"><summary>${esc(t("our_rest_stocks", { n: stocks.length - 12 }))}</summary>${stocksTbl(stocks.slice(12))}</details>` : "";
+  // B 组已 gated（SITE_DATA_V8）：有概念/理由字段时才在注脚里提及。
+  const hasB = stocks.some((s) => ("concepts" in s) || ("reason" in s));
+  const luNoteB = hasB ? "概念标签为概念板块成分归属；入选理由逐只核实，未核实的写“未核实”，不构成选股信号。" : "";
   el.innerHTML = `<div class="panel our-panel">
     <div class="small dim">共 ${esc(lu.count)} 只 · ${esc(lu.trade_date)} 收盘涨停池。</div>
+    ${mainLineHtml}
     <div class="our-sub">${esc(t("our_ladder"))}</div>${ladderHtml}
     <div class="our-sub">${esc(t("our_lu_boards"))}</div>${boardList(boards.slice(0, 10))}${restBoards}
     <div class="our-sub">${esc(t("our_lu_stocks"))}</div>${stocksTbl(stocks.slice(0, 12))}${restStocks}
-    <div class="our-note">来源：当日涨停池快照（生产 16:00 收盘后生成）；连板数与封板时间为快照原值，展示用，不构成买入建议。行业名称按东方财富涨停池原始值展示，未进行补全或标准化。</div></div>`;
+    <div class="our-note">来源：当日涨停池快照（生产 16:00 收盘后生成）；连板数与封板时间为快照原值，展示用，不构成买入建议。行业名称按东方财富涨停池原始值展示，未进行补全或标准化。${luNoteB}</div></div>`;
 }
 
 function renderOurSectors() {
@@ -4464,7 +4482,11 @@ function renderOurAccount() {
         + trades.map((tr) => `<tr><td class="mono">${esc(tr.date)}</td><td class="mono">${esc(tr.lots)}</td><td class="mono">${esc(tr.shares)}</td><td class="mono">${ourMoney(tr.exec_price)}</td><td class="mono">${ourMoney(tr.value)}</td><td class="mono col-sec">${ourMoney(tr.commission)}</td><td class="mono col-sec">${ourMoney(tr.transfer_fee)}</td><td class="mono col-sec">${ourMoney(tr.cash_use)}</td><td class="mono col-sec">${ourMoney(tr.cash_remaining)}</td><td class="l col-sec">${esc(tr.note)}</td></tr>`).join("") + `</table></div>`;
     }
     if (ex.triggered) {
-      html += `<div style="margin-top:8px;"><span class="badge warn">已触发退出条件</span> V2 于 ${esc(ex.trigger_date)} 翻回 0% 空仓；${esc(ex.rule)}；应执行日期 ${esc(ex.due_date)}；当前状态：<b>${esc(ex.status)}</b>（不是已卖出；卖出结果确认前不写卖出价与费用）。</div>`;
+      const sellTr = trades.find((tr) => tr.proceeds != null);
+      const soldTxt = (ex.status === "已执行" && sellTr)
+        ? `；模拟接力账已于 ${esc(ex.sell_date || sellTr.date)} 卖出，净得 ${ourMoney(sellTr.proceeds)} 元（已扣实际发生的交易费用及适用税费）。`
+        : `（不是已卖出；卖出结果确认前不写卖出价与费用）。`;
+      html += `<div style="margin-top:8px;"><span class="badge warn">已触发退出条件</span> V2 于 ${esc(ex.trigger_date)} 翻回 0% 空仓；${esc(ex.rule)}；应执行日期 ${esc(ex.due_date)}；当前状态：<b>${esc(ex.status)}</b>${soldTxt}</div>`;
     } else {
       html += `<div style="margin-top:8px;">退出条件未触发（V2 未翻回 0% 空仓）。规则：${esc(ex.rule || "V2 翻回 0% 空仓，按接力账规则于下一交易日卖出")}。</div>`;
     }
@@ -4505,10 +4527,10 @@ function renderOurAccount() {
   if (!trades.length) {
     html += `<div class="empty">${esc(day.trade_date)} 选股层：当日无交易，持仓不变。</div>`;
   } else {
-    html += `<div class="panel scroll"><table class="compact-tbl"><tr><th class="l">方向</th><th class="l">标的</th><th>股数</th><th>执行价</th><th>佣金</th><th>过户费</th><th>总成本</th></tr>`
-      + trades.map((tr) => `<tr><td>${esc(tr.action)} · ${esc(tr.layer)}</td><td class="l">${esc(tr.name)} ${esc(tr.code)}</td><td class="mono">${esc(tr.shares)}</td><td class="mono">${ourMoney(tr.exec_price)}</td><td class="mono">${ourMoney(tr.commission)}</td><td class="mono">${ourMoney(tr.transfer)}</td><td class="mono">${ourMoney(tr.total_cost)}</td></tr>`).join("") + `</table></div>`;
+    html += `<div class="panel scroll"><table class="compact-tbl"><tr><th class="l">方向</th><th class="l">标的</th><th>股数</th><th>执行价</th><th>佣金</th><th>过户费</th><th>金额</th></tr>`
+      + trades.map((tr) => `<tr><td>${esc(tr.action)} · ${esc(tr.layer)}</td><td class="l">${esc(tr.name)} ${esc(tr.code)}</td><td class="mono">${esc(tr.shares)}</td><td class="mono">${ourMoney(tr.exec_price)}</td><td class="mono">${ourMoney(tr.commission)}</td><td class="mono">${ourMoney(tr.transfer)}</td><td class="mono">${ourMoney(tr.proceeds != null ? tr.proceeds : tr.total_cost)}</td></tr>`).join("") + `</table></div>`;
   }
-  html += `<div class="our-note">纪律价：选股层只买当日 Top10 第一名，买入区内才买；V2 翻回 0% 则次日清仓。单只样本收益 ≠ Top10 整体结果。来源：paper_account 账本（account_ledger.jsonl / trades.jsonl / holdings.csv）。</div></div>`;
+  html += `<div class="our-note">纪律价：选股层只买当日 Top10 第一名，买入区内才买；V2 翻回 0% 则次日清仓。单只样本收益 ≠ Top10 整体结果。金额列：买入为总成本（含佣金、过户费），卖出为净得（已扣实际发生的佣金、过户费及适用税费）。来源：paper_account 账本（account_ledger.jsonl / trades.jsonl / holdings.csv）。</div></div>`;
   el.innerHTML = html;
 }
 
@@ -4548,13 +4570,14 @@ async function renderOurLedger() {
   });
   const tradesHtml = !allTrades.length
     ? `<div class="empty">所载日期内无交易记录。</div>`
-    : `<div class="panel scroll"><table class="compact-tbl"><tr><th class="l">日期</th><th class="l">方向</th><th class="l">标的</th><th>股数</th><th class="col-sec">开盘价</th><th>执行价</th><th class="col-sec">佣金</th><th class="col-sec">过户费</th><th>总成本</th></tr>`
-      + allTrades.map(([d, tr]) => `<tr><td class="mono">${esc(d)}</td><td>${esc(tr.action)} · ${esc(tr.layer)}</td><td class="l">${esc(tr.name)} ${esc(tr.code)}</td><td class="mono">${esc(tr.shares)}</td><td class="mono col-sec">${ourMoney(tr.open)}</td><td class="mono">${ourMoney(tr.exec_price)}</td><td class="mono col-sec">${ourMoney(tr.commission)}</td><td class="mono col-sec">${ourMoney(tr.transfer)}</td><td class="mono">${ourMoney(tr.total_cost)}</td></tr>`).join("") + `</table></div>`;
+    : `<div class="panel scroll"><table class="compact-tbl"><tr><th class="l">日期</th><th class="l">方向</th><th class="l">标的</th><th>股数</th><th class="col-sec">开盘价</th><th>执行价</th><th class="col-sec">佣金</th><th class="col-sec">过户费</th><th>金额</th></tr>`
+      + allTrades.map(([d, tr]) => `<tr><td class="mono">${esc(d)}</td><td>${esc(tr.action)} · ${esc(tr.layer)}</td><td class="l">${esc(tr.name)} ${esc(tr.code)}</td><td class="mono">${esc(tr.shares)}</td><td class="mono col-sec">${ourMoney(tr.open)}</td><td class="mono">${ourMoney(tr.exec_price)}</td><td class="mono col-sec">${ourMoney(tr.commission)}</td><td class="mono col-sec">${ourMoney(tr.transfer)}</td><td class="mono">${ourMoney(tr.proceeds != null ? tr.proceeds : tr.total_cost)}</td></tr>`).join("") + `</table></div>`;
   el.innerHTML = `<div class="panel our-panel">
     <div class="our-sub" style="margin-top:0;">模拟账户估值账本</div>
     <div class="panel scroll"><table class="compact-tbl"><tr><th class="l">日期</th><th>账户总值</th><th>当日盈亏</th><th>累计收益</th><th class="col-sec">现金</th><th class="col-sec">选股层市值</th><th class="col-sec">配置层市值</th></tr>${rows}</table></div>
     <div class="our-note">每行对应 paper_account 账本当日 daily_valuation 行；成本口径往返 25bp（买入 10bp、卖出 15bp，最低佣金 5 元/边）；T+1。历史随每日 days 文件累积，当前 ${days.length} 日。</div>
     <div class="our-sub">交易流水</div>${tradesHtml}
+    <div class="our-note">金额列：买入为总成本（含佣金、过户费），卖出为净得（已扣实际发生的佣金、过户费及适用税费）。</div>
     <div class="our-sub">Top10 等权结算</div>
     <div class="our-note">Top10 等权结算见 02 策略排行榜与 03 累计超额曲线（summary.settlement，首批 T+5 结算日 2026-12-04）。本节只记模拟账户估值与流水，不重复结算数字。</div></div>`;
 }
