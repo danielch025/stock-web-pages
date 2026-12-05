@@ -1,13 +1,16 @@
 {
  "trade_date": "2026-12-01",
- "generated_at": "2026-12-04 00:06:29 CST",
- "data_version": "SITE_DATA_V10",
+ "generated_at": "2026-12-04 14:44:53 CST",
+ "data_version": "SITE_DATA_V11",
  "baseline": "BASELINE_V1",
  "baseline_frozen_date": "2026-12-02",
  "source_snapshot": {
   "/home/hatch/workspace/goals/a/hidden_files/monitor/monitor_ledger.jsonl": {
    "sha256": "29f5609780f48562",
    "version": "MONITOR_V1"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/v3/data/daily_hs300.csv": {
+   "sha256": "0ea04be28784154d"
   },
   "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_picks_ledger.jsonl": {
    "sha256": "b91f089691077bd6"
@@ -694,7 +697,7 @@
  "news": {
   "status": "READY",
   "trade_date": "2026-12-01",
-  "generated_at": "2026-12-04 00:06:29 CST",
+  "generated_at": "2026-12-04 14:44:53 CST",
   "count": 2,
   "items": [
    {
@@ -716,7 +719,7 @@
  "limit_up": {
   "status": "READY",
   "trade_date": "2026-12-01",
-  "generated_at": "2026-12-04 00:06:29 CST",
+  "generated_at": "2026-12-04 14:44:53 CST",
   "count": 65,
   "boards": [
    {
@@ -909,7 +912,15 @@
     "break_count": 0,
     "change_pct": 9.953161239624023,
     "price": 9.39,
-    "sealed_funds": 507641776.0
+    "sealed_funds": 507641776.0,
+    "concepts": [
+     "机器人概念",
+     "芯片概念",
+     "乡村振兴"
+    ],
+    "reason": "华为昇腾算力链：11-30 华为云灵衢昇腾950智算集群面向海外商用，算力链走强，5 连板。",
+    "reason_verified": true,
+    "reason_source": "凤凰网 2026-11-30"
    },
    {
     "code": "000158",
@@ -921,7 +932,15 @@
     "break_count": 0,
     "change_pct": 10.0,
     "price": 18.48,
-    "sealed_funds": 2220768839.0
+    "sealed_funds": 2220768839.0,
+    "concepts": [
+     "国资改革",
+     "IDC概念（数据中心）",
+     "华为概念"
+    ],
+    "reason": "华为昇腾算力链：11-30 华为云灵衢昇腾950智算集群面向海外商用，算力链走强。",
+    "reason_verified": true,
+    "reason_source": "凤凰网 2026-11-30"
    },
    {
     "code": "002261",
@@ -933,7 +952,15 @@
     "break_count": 1,
     "change_pct": 10.011824607849121,
     "price": 27.91,
-    "sealed_funds": 414390878.0
+    "sealed_funds": 414390878.0,
+    "concepts": [
+     "机器人概念",
+     "IDC概念（数据中心）",
+     "华为概念"
+    ],
+    "reason": "华为昇腾算力链：11-30 华为云灵衢昇腾950智算集群面向海外商用，算力链走强。",
+    "reason_verified": true,
+    "reason_source": "凤凰网 2026-11-30"
    },
    {
     "code": "603373",
@@ -945,7 +972,15 @@
     "break_count": 0,
     "change_pct": 10.005040168762207,
     "price": 43.65,
-    "sealed_funds": 46621255.0
+    "sealed_funds": 46621255.0,
+    "concepts": [
+     "国资改革",
+     "无人机",
+     "送转填权"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000766",
@@ -957,7 +992,15 @@
     "break_count": 0,
     "change_pct": 10.034602165222168,
     "price": 12.72,
-    "sealed_funds": 121109409.0
+    "sealed_funds": 121109409.0,
+    "concepts": [
+     "抗流感",
+     "生物医药",
+     "DeepSeek概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603608",
@@ -969,7 +1012,15 @@
     "break_count": 0,
     "change_pct": 10.012284278869629,
     "price": 17.91,
-    "sealed_funds": 205524414.0
+    "sealed_funds": 205524414.0,
+    "concepts": [
+     "机器人概念",
+     "并购重组",
+     "人形机器人"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603739",
@@ -981,7 +1032,15 @@
     "break_count": 0,
     "change_pct": 10.023677825927734,
     "price": 13.94,
-    "sealed_funds": 38055084.0
+    "sealed_funds": 38055084.0,
+    "concepts": [
+     "抗流感",
+     "合成生物",
+     "人工智能"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "605178",
@@ -993,7 +1052,15 @@
     "break_count": 2,
     "change_pct": 10.001893997192383,
     "price": 58.07,
-    "sealed_funds": 16346705.0
+    "sealed_funds": 16346705.0,
+    "concepts": [
+     "芯片概念",
+     "并购重组",
+     "智慧城市"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "600641",
@@ -1005,7 +1072,15 @@
     "break_count": 0,
     "change_pct": 9.986903190612793,
     "price": 33.59,
-    "sealed_funds": 524444297.0
+    "sealed_funds": 524444297.0,
+    "concepts": [
+     "芯片概念",
+     "小金属",
+     "光伏玻璃"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000026",
@@ -1017,7 +1092,15 @@
     "break_count": 0,
     "change_pct": 10.020790100097656,
     "price": 26.46,
-    "sealed_funds": 81205210.0
+    "sealed_funds": 81205210.0,
+    "concepts": [
+     "机器人概念",
+     "国资改革",
+     "并购重组"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603009",
@@ -1029,7 +1112,15 @@
     "break_count": 52,
     "change_pct": 10.00402545928955,
     "price": 54.65,
-    "sealed_funds": 5391222.0
+    "sealed_funds": 5391222.0,
+    "concepts": [
+     "机器人概念",
+     "新能源车",
+     "比亚迪概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603061",
@@ -1041,7 +1132,15 @@
     "break_count": 10,
     "change_pct": 9.998092651367188,
     "price": 230.71,
-    "sealed_funds": 92284.0
+    "sealed_funds": 92284.0,
+    "concepts": [
+     "芯片概念",
+     "送转填权",
+     "半导体"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603306",
@@ -1053,7 +1152,15 @@
     "break_count": 4,
     "change_pct": 10.006885528564453,
     "price": 47.93,
-    "sealed_funds": 29520087.0
+    "sealed_funds": 29520087.0,
+    "concepts": [
+     "机器人概念",
+     "芯片概念",
+     "新材料"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002281",
@@ -1065,7 +1172,15 @@
     "break_count": 6,
     "change_pct": 10.00417709350586,
     "price": 105.34,
-    "sealed_funds": 157388283.0
+    "sealed_funds": 157388283.0,
+    "concepts": [
+     "芯片概念",
+     "IDC概念（数据中心）",
+     "华为概念"
+    ],
+    "reason": "光模块：三季报前三季度营收 +37%、净利 +79%，1.6T 产品批量交付，叠加算力链走强。",
+    "reason_verified": true,
+    "reason_source": "公司 2026 年三季报（东方财富）"
    },
    {
     "code": "603186",
@@ -1077,7 +1192,15 @@
     "break_count": 6,
     "change_pct": 10.00145149230957,
     "price": 151.56,
-    "sealed_funds": 151916620.0
+    "sealed_funds": 151916620.0,
+    "concepts": [
+     "芯片概念",
+     "新材料",
+     "消费电子"
+    ],
+    "reason": "华为昇腾算力链：11-30 华为云灵衢昇腾950智算集群面向海外商用，算力链走强。",
+    "reason_verified": true,
+    "reason_source": "凤凰网 2026-11-30"
    },
    {
     "code": "600165",
@@ -1089,7 +1212,15 @@
     "break_count": 0,
     "change_pct": 10.10830307006836,
     "price": 3.05,
-    "sealed_funds": 45249037.0
+    "sealed_funds": 45249037.0,
+    "concepts": [
+     "新材料",
+     "送转填权",
+     "节能环保"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "600381",
@@ -1101,7 +1232,14 @@
     "break_count": 0,
     "change_pct": 9.952607154846191,
     "price": 4.64,
-    "sealed_funds": 23402884.0
+    "sealed_funds": 23402884.0,
+    "concepts": [
+     "中药",
+     "白酒"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "003029",
@@ -1113,7 +1251,15 @@
     "break_count": 2,
     "change_pct": 9.975961685180664,
     "price": 18.3,
-    "sealed_funds": 40518030.0
+    "sealed_funds": 40518030.0,
+    "concepts": [
+     "芯片概念",
+     "华为概念",
+     "智慧城市"
+    ],
+    "reason": "华为昇腾算力链：11-30 华为云灵衢昇腾950智算集群面向海外商用，算力链走强。",
+    "reason_verified": true,
+    "reason_source": "凤凰网 2026-11-30"
    },
    {
     "code": "603500",
@@ -1125,7 +1271,15 @@
     "break_count": 1,
     "change_pct": 10.019083976745605,
     "price": 11.53,
-    "sealed_funds": 25530602.0
+    "sealed_funds": 25530602.0,
+    "concepts": [
+     "无人机",
+     "家用电器",
+     "超级电容"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "300984",
@@ -1137,7 +1291,15 @@
     "break_count": 20,
     "change_pct": 19.987207412719727,
     "price": 37.52,
-    "sealed_funds": 23302096.0
+    "sealed_funds": 23302096.0,
+    "concepts": [
+     "机器人概念",
+     "送转填权",
+     "人形机器人"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000716",
@@ -1149,7 +1311,15 @@
     "break_count": 2,
     "change_pct": 10.0,
     "price": 6.05,
-    "sealed_funds": 52064152.0
+    "sealed_funds": 52064152.0,
+    "concepts": [
+     "国资改革",
+     "乡村振兴",
+     "锂电池"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "600743",
@@ -1161,7 +1331,15 @@
     "break_count": 1,
     "change_pct": 10.055866241455078,
     "price": 1.97,
-    "sealed_funds": 22280217.0
+    "sealed_funds": 22280217.0,
+    "concepts": [
+     "国资改革",
+     "并购重组",
+     "REITs概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "600738",
@@ -1173,7 +1351,15 @@
     "break_count": 0,
     "change_pct": 9.944750785827637,
     "price": 3.98,
-    "sealed_funds": 46048600.0
+    "sealed_funds": 46048600.0,
+    "concepts": [
+     "一带一路",
+     "跨境电商",
+     "字节跳动概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603067",
@@ -1185,7 +1371,15 @@
     "break_count": 0,
     "change_pct": 10.024937629699707,
     "price": 22.06,
-    "sealed_funds": 166899342.0
+    "sealed_funds": 166899342.0,
+    "concepts": [
+     "小金属",
+     "锂电池",
+     "航天军工"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002076",
@@ -1197,7 +1391,15 @@
     "break_count": 4,
     "change_pct": 9.950248718261719,
     "price": 2.21,
-    "sealed_funds": 18187637.0
+    "sealed_funds": 18187637.0,
+    "concepts": [
+     "芯片概念",
+     "新能源车",
+     "IDC概念（数据中心）"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002265",
@@ -1209,7 +1411,15 @@
     "break_count": 0,
     "change_pct": 10.00485610961914,
     "price": 22.65,
-    "sealed_funds": 94017885.0
+    "sealed_funds": 94017885.0,
+    "concepts": [
+     "机器人概念",
+     "新能源车",
+     "无人机"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002457",
@@ -1221,7 +1431,15 @@
     "break_count": 0,
     "change_pct": 10.032715797424316,
     "price": 10.09,
-    "sealed_funds": 60622738.0
+    "sealed_funds": 60622738.0,
+    "concepts": [
+     "乡村振兴",
+     "海上风电",
+     "新型城镇化"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000504",
@@ -1233,7 +1451,15 @@
     "break_count": 0,
     "change_pct": 9.985734939575195,
     "price": 7.71,
-    "sealed_funds": 70912725.0
+    "sealed_funds": 70912725.0,
+    "concepts": [
+     "国资改革",
+     "锂电池",
+     "智慧城市"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002868",
@@ -1245,7 +1471,15 @@
     "break_count": 0,
     "change_pct": 10.01220989227295,
     "price": 18.02,
-    "sealed_funds": 29208437.0
+    "sealed_funds": 29208437.0,
+    "concepts": [
+     "光伏玻璃",
+     "合成生物",
+     "宠物经济"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "605378",
@@ -1257,7 +1491,15 @@
     "break_count": 0,
     "change_pct": 10.02031135559082,
     "price": 16.25,
-    "sealed_funds": 61633195.0
+    "sealed_funds": 61633195.0,
+    "concepts": [
+     "消费电子",
+     "锂电池",
+     "工业互联网"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002900",
@@ -1269,7 +1511,15 @@
     "break_count": 0,
     "change_pct": 9.989593505859375,
     "price": 10.57,
-    "sealed_funds": 74841942.0
+    "sealed_funds": 74841942.0,
+    "concepts": [
+     "抗流感",
+     "生物医药",
+     "医疗器械"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002742",
@@ -1281,7 +1531,15 @@
     "break_count": 0,
     "change_pct": 10.091742515563965,
     "price": 3.6,
-    "sealed_funds": 50456880.0
+    "sealed_funds": 50456880.0,
+    "concepts": [
+     "送转填权",
+     "抗流感",
+     "生物医药"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000518",
@@ -1293,7 +1551,15 @@
     "break_count": 0,
     "change_pct": 10.071942329406738,
     "price": 3.06,
-    "sealed_funds": 7474031.0
+    "sealed_funds": 7474031.0,
+    "concepts": [
+     "抗流感",
+     "生物医药",
+     "医疗器械"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002166",
@@ -1305,7 +1571,15 @@
     "break_count": 7,
     "change_pct": 9.931507110595703,
     "price": 6.42,
-    "sealed_funds": 3718187.0
+    "sealed_funds": 3718187.0,
+    "concepts": [
+     "乡村振兴",
+     "并购重组",
+     "抗流感"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "600505",
@@ -1317,7 +1591,15 @@
     "break_count": 0,
     "change_pct": 10.046189308166504,
     "price": 9.53,
-    "sealed_funds": 55805469.0
+    "sealed_funds": 55805469.0,
+    "concepts": [
+     "光伏玻璃",
+     "太阳能（光伏）",
+     "央企改革"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "600130",
@@ -1329,7 +1611,15 @@
     "break_count": 2,
     "change_pct": 10.0,
     "price": 3.96,
-    "sealed_funds": 23410126.0
+    "sealed_funds": 23410126.0,
+    "concepts": [
+     "芯片概念",
+     "消费电子",
+     "汽车电子"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000823",
@@ -1341,7 +1631,15 @@
     "break_count": 3,
     "change_pct": 9.981851577758789,
     "price": 24.24,
-    "sealed_funds": 70919695.0
+    "sealed_funds": 70919695.0,
+    "concepts": [
+     "国资改革",
+     "消费电子",
+     "IDC概念（数据中心）"
+    ],
+    "reason": "华为昇腾算力链：11-30 华为云灵衢昇腾950智算集群面向海外商用，算力链走强。",
+    "reason_verified": true,
+    "reason_source": "凤凰网 2026-11-30"
    },
    {
     "code": "002585",
@@ -1353,7 +1651,15 @@
     "break_count": 0,
     "change_pct": 10.02538013458252,
     "price": 8.67,
-    "sealed_funds": 103949832.0
+    "sealed_funds": 103949832.0,
+    "concepts": [
+     "新材料",
+     "新能源车",
+     "消费电子"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "300563",
@@ -1365,7 +1671,15 @@
     "break_count": 3,
     "change_pct": 20.0,
     "price": 24.6,
-    "sealed_funds": 65966917.0
+    "sealed_funds": 65966917.0,
+    "concepts": [
+     "芯片概念",
+     "新能源车",
+     "消费电子"
+    ],
+    "reason": "华为昇腾算力链：11-30 华为云灵衢昇腾950智算集群面向海外商用，算力链走强。",
+    "reason_verified": true,
+    "reason_source": "凤凰网 2026-11-30"
    },
    {
     "code": "002105",
@@ -1377,7 +1691,15 @@
     "break_count": 0,
     "change_pct": 10.085836410522461,
     "price": 5.13,
-    "sealed_funds": 42651999.0
+    "sealed_funds": 42651999.0,
+    "concepts": [
+     "微盘股",
+     "医疗器械",
+     "小米概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002943",
@@ -1389,7 +1711,15 @@
     "break_count": 0,
     "change_pct": 10.0,
     "price": 26.95,
-    "sealed_funds": 63296845.0
+    "sealed_funds": 63296845.0,
+    "concepts": [
+     "机器人概念",
+     "芯片概念",
+     "新材料"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603711",
@@ -1401,7 +1731,15 @@
     "break_count": 0,
     "change_pct": 9.990205764770508,
     "price": 11.23,
-    "sealed_funds": 16017349.0
+    "sealed_funds": 16017349.0,
+    "concepts": [
+     "创投",
+     "休闲食品",
+     "社区团购"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "001318",
@@ -1413,7 +1751,15 @@
     "break_count": 1,
     "change_pct": 10.0,
     "price": 13.2,
-    "sealed_funds": 28497480.0
+    "sealed_funds": 28497480.0,
+    "concepts": [
+     "乡村振兴",
+     "冷链物流",
+     "国产乳业"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002992",
@@ -1425,7 +1771,15 @@
     "break_count": 0,
     "change_pct": 9.988518714904785,
     "price": 28.74,
-    "sealed_funds": 49961616.0
+    "sealed_funds": 49961616.0,
+    "concepts": [
+     "新能源车",
+     "消费电子",
+     "华为概念"
+    ],
+    "reason": "华为概念：11-30 华为云灵衢昇腾950智算集群面向海外商用，华为算力链走强，概念股跟涨。",
+    "reason_verified": true,
+    "reason_source": "凤凰网 2026-11-30"
    },
    {
     "code": "002968",
@@ -1437,7 +1791,15 @@
     "break_count": 1,
     "change_pct": 9.948320388793945,
     "price": 8.51,
-    "sealed_funds": 12231763.0
+    "sealed_funds": 12231763.0,
+    "concepts": [
+     "无人机",
+     "并购重组",
+     "智慧城市"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002165",
@@ -1449,7 +1811,15 @@
     "break_count": 1,
     "change_pct": 9.941520690917969,
     "price": 7.52,
-    "sealed_funds": 60398384.0
+    "sealed_funds": 60398384.0,
+    "concepts": [
+     "新材料",
+     "乡村振兴",
+     "一带一路"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "605033",
@@ -1461,7 +1831,15 @@
     "break_count": 1,
     "change_pct": 10.032573699951172,
     "price": 16.89,
-    "sealed_funds": 15640140.0
+    "sealed_funds": 15640140.0,
+    "concepts": [
+     "乡村振兴",
+     "微盘股",
+     "生物农药"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000002",
@@ -1473,7 +1851,15 @@
     "break_count": 0,
     "change_pct": 10.139860153198242,
     "price": 3.15,
-    "sealed_funds": 66659547.0
+    "sealed_funds": 66659547.0,
+    "concepts": [
+     "机器人概念",
+     "MSCI中国",
+     "冷链物流"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000544",
@@ -1485,7 +1871,15 @@
     "break_count": 0,
     "change_pct": 9.954751014709473,
     "price": 7.29,
-    "sealed_funds": 117151080.0
+    "sealed_funds": 117151080.0,
+    "concepts": [
+     "机器人概念",
+     "国资改革",
+     "光伏玻璃"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000525",
@@ -1497,7 +1891,15 @@
     "break_count": 0,
     "change_pct": 10.04672908782959,
     "price": 4.71,
-    "sealed_funds": 55992682.0
+    "sealed_funds": 55992682.0,
+    "concepts": [
+     "乡村振兴",
+     "合成生物",
+     "生物农药"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000995",
@@ -1509,7 +1911,15 @@
     "break_count": 0,
     "change_pct": 9.993202209472656,
     "price": 16.18,
-    "sealed_funds": 39230028.0
+    "sealed_funds": 39230028.0,
+    "concepts": [
+     "乡村振兴",
+     "白酒",
+     "葡萄酒"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "688592",
@@ -1521,7 +1931,15 @@
     "break_count": 0,
     "change_pct": 19.988706588745117,
     "price": 21.25,
-    "sealed_funds": 25186605.0
+    "sealed_funds": 25186605.0,
+    "concepts": [
+     "机器人概念",
+     "芯片概念",
+     "乡村振兴"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "605003",
@@ -1533,7 +1951,15 @@
     "break_count": 1,
     "change_pct": 9.980430603027344,
     "price": 22.48,
-    "sealed_funds": 20020688.0
+    "sealed_funds": 20020688.0,
+    "concepts": [
+     "微盘股",
+     "高派息",
+     "定制家居"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "001233",
@@ -1545,7 +1971,15 @@
     "break_count": 0,
     "change_pct": 9.992634773254395,
     "price": 44.8,
-    "sealed_funds": 55377280.0
+    "sealed_funds": 55377280.0,
+    "concepts": [
+     "高派息",
+     "次新股",
+     "轮胎"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000831",
@@ -1557,7 +1991,15 @@
     "break_count": 0,
     "change_pct": 9.989883422851562,
     "price": 43.49,
-    "sealed_funds": 411219651.0
+    "sealed_funds": 411219651.0,
+    "concepts": [
+     "国资改革",
+     "小金属",
+     "稀土永磁"
+    ],
+    "reason": "稀土永磁：高盛上调 2027 年氧化镨钕缺口预测至 6900 吨、预计 2026–2030 年连续五年供不应求，工信部当日发布实施细则收紧总量控制，午后封板；另 11-14 披露重组预案，拟收购中稀凉山 51% 股权。",
+    "reason_verified": true,
+    "reason_source": "21世纪经济报道 2026-12-01；公司公告 2026-11-14"
    },
    {
     "code": "600259",
@@ -1569,7 +2011,15 @@
     "break_count": 0,
     "change_pct": 10.0,
     "price": 58.52,
-    "sealed_funds": 153351074.0
+    "sealed_funds": 153351074.0,
+    "concepts": [
+     "国资改革",
+     "新材料",
+     "小金属"
+    ],
+    "reason": "稀土永磁：高盛上调 2027 年氧化镨钕缺口预测至 6900 吨、预计 2026–2030 年连续五年供不应求，工信部当日发布实施细则收紧总量控制，午后 14 分钟内多只封板。",
+    "reason_verified": true,
+    "reason_source": "21世纪经济报道 2026-12-01"
    },
    {
     "code": "301141",
@@ -1581,7 +2031,15 @@
     "break_count": 0,
     "change_pct": 20.0,
     "price": 38.1,
-    "sealed_funds": 40713660.0
+    "sealed_funds": 40713660.0,
+    "concepts": [
+     "机器人概念",
+     "新材料",
+     "新能源车"
+    ],
+    "reason": "稀土永磁：高盛上调 2027 年氧化镨钕缺口预测至 6900 吨、预计 2026–2030 年连续五年供不应求，工信部当日发布实施细则收紧总量控制，午后 14 分钟内多只封板。",
+    "reason_verified": true,
+    "reason_source": "21世纪经济报道 2026-12-01"
    },
    {
     "code": "600392",
@@ -1593,7 +2051,15 @@
     "break_count": 0,
     "change_pct": 10.0,
     "price": 15.51,
-    "sealed_funds": 132528638.0
+    "sealed_funds": 132528638.0,
+    "concepts": [
+     "小金属",
+     "稀土永磁",
+     "并购重组"
+    ],
+    "reason": "稀土永磁：高盛上调 2027 年氧化镨钕缺口预测至 6900 吨、预计 2026–2030 年连续五年供不应求，工信部当日发布实施细则收紧总量控制，午后 14 分钟内多只封板。",
+    "reason_verified": true,
+    "reason_source": "21世纪经济报道 2026-12-01"
    },
    {
     "code": "920505",
@@ -1605,7 +2071,15 @@
     "break_count": 0,
     "change_pct": 29.963233947753906,
     "price": 28.28,
-    "sealed_funds": 17687952.0
+    "sealed_funds": 17687952.0,
+    "concepts": [
+     "新材料",
+     "稀土永磁",
+     "微盘股"
+    ],
+    "reason": "稀土永磁：高盛上调 2027 年氧化镨钕缺口预测至 6900 吨、预计 2026–2030 年连续五年供不应求，工信部当日发布实施细则收紧总量控制，午后 14 分钟内多只封板。",
+    "reason_verified": true,
+    "reason_source": "21世纪经济报道 2026-12-01"
    },
    {
     "code": "600111",
@@ -1617,7 +2091,15 @@
     "break_count": 0,
     "change_pct": 10.009211540222168,
     "price": 35.83,
-    "sealed_funds": 375775867.0
+    "sealed_funds": 375775867.0,
+    "concepts": [
+     "国资改革",
+     "新材料",
+     "小金属"
+    ],
+    "reason": "稀土永磁：高盛上调 2027 年氧化镨钕缺口预测至 6900 吨、预计 2026–2030 年连续五年供不应求，工信部当日发布实施细则收紧总量控制，午后 14 分钟内多只封板。",
+    "reason_verified": true,
+    "reason_source": "21世纪经济报道 2026-12-01"
    },
    {
     "code": "600980",
@@ -1629,7 +2111,15 @@
     "break_count": 1,
     "change_pct": 10.018214225769043,
     "price": 18.12,
-    "sealed_funds": 36587904.0
+    "sealed_funds": 36587904.0,
+    "concepts": [
+     "机器人概念",
+     "新材料",
+     "小金属"
+    ],
+    "reason": "稀土永磁：高盛上调 2027 年氧化镨钕缺口预测至 6900 吨、预计 2026–2030 年连续五年供不应求，工信部当日发布实施细则收紧总量控制，午后 14 分钟内多只封板。",
+    "reason_verified": true,
+    "reason_source": "21世纪经济报道 2026-12-01"
    },
    {
     "code": "000711",
@@ -1641,7 +2131,15 @@
     "break_count": 0,
     "change_pct": 9.954751014709473,
     "price": 4.86,
-    "sealed_funds": 73082736.0
+    "sealed_funds": 73082736.0,
+    "concepts": [
+     "小金属",
+     "稀缺资源",
+     "节能环保"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603072",
@@ -1653,7 +2151,15 @@
     "break_count": 0,
     "change_pct": 9.992223739624023,
     "price": 28.29,
-    "sealed_funds": 8665227.0
+    "sealed_funds": 8665227.0,
+    "concepts": [
+     "机器人概念",
+     "小金属",
+     "新能源车"
+    ],
+    "reason": "稀土永磁：高盛上调 2027 年氧化镨钕缺口预测至 6900 吨、预计 2026–2030 年连续五年供不应求，工信部当日发布实施细则收紧总量控制，午后 14 分钟内多只封板。",
+    "reason_verified": true,
+    "reason_source": "21世纪经济报道 2026-12-01"
    },
    {
     "code": "600366",
@@ -1665,7 +2171,15 @@
     "break_count": 2,
     "change_pct": 10.0,
     "price": 10.23,
-    "sealed_funds": 45641145.0
+    "sealed_funds": 45641145.0,
+    "concepts": [
+     "机器人概念",
+     "新材料",
+     "小金属"
+    ],
+    "reason": "稀土永磁：高盛上调 2027 年氧化镨钕缺口预测至 6900 吨、预计 2026–2030 年连续五年供不应求，工信部当日发布实施细则收紧总量控制，午后 14 分钟内多只封板。",
+    "reason_verified": true,
+    "reason_source": "21世纪经济报道 2026-12-01"
    },
    {
     "code": "000993",
@@ -1677,7 +2191,44 @@
     "break_count": 0,
     "change_pct": 9.982638359069824,
     "price": 12.67,
-    "sealed_funds": 62199564.0
+    "sealed_funds": 62199564.0,
+    "concepts": [
+     "国资改革",
+     "光伏玻璃",
+     "锂电池"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   }
+  ],
+  "main_line": {
+   "name": "机器人概念",
+   "count": 16,
+   "leader_code": "002197",
+   "leader_name": "证通电子",
+   "leader_boards": 5
+  },
+  "top_concepts": [
+   {
+    "name": "机器人概念",
+    "count": 16
+   },
+   {
+    "name": "芯片概念",
+    "count": 13
+   },
+   {
+    "name": "国资改革",
+    "count": 12
+   },
+   {
+    "name": "新材料",
+    "count": 12
+   },
+   {
+    "name": "乡村振兴",
+    "count": 10
    }
   ]
  },
@@ -1685,7 +2236,7 @@
   "status": "READY",
   "trade_date": "2026-12-01",
   "board_date": "2026-12-01",
-  "generated_at": "2026-12-04 00:06:29 CST",
+  "generated_at": "2026-12-04 14:44:53 CST",
   "industry_count": 90,
   "lag_trading_days": 0,
   "calendar_available": true,

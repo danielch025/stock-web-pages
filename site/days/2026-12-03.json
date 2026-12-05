@@ -1,13 +1,16 @@
 {
  "trade_date": "2026-12-03",
- "generated_at": "2026-12-04 00:06:36 CST",
- "data_version": "SITE_DATA_V10",
+ "generated_at": "2026-12-04 14:56:35 CST",
+ "data_version": "SITE_DATA_V11",
  "baseline": "BASELINE_V1",
  "baseline_frozen_date": "2026-12-02",
  "source_snapshot": {
   "/home/hatch/workspace/goals/a/hidden_files/monitor/monitor_ledger.jsonl": {
    "sha256": "29f5609780f48562",
    "version": "MONITOR_V1"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/v3/data/daily_hs300.csv": {
+   "sha256": "0ea04be28784154d"
   },
   "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_picks_ledger.jsonl": {
    "sha256": "b91f089691077bd6"
@@ -53,20 +56,20 @@
    "sha256": "a20a997bf539890e"
   },
   "data/limit_up_concept_map.json": {
-   "sha256": "91b6f3634afa3815"
+   "sha256": "c448f385c0b64ecb"
   },
   "data/limit_up_reasons.json": {
    "sha256": "b686b1262a6d34f4"
   },
-  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_boards_2026-12-02.json": {
-   "sha256": "9b6d548cd83aa093"
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_boards_2026-12-03.json": {
+   "sha256": "78d5b79a7a673150"
   }
  },
  "status": "OK",
  "v2": {
   "date": "2026-12-03",
-  "close": 4058.42,
-  "mom20": -0.0134,
+  "close": 4059.93,
+  "mom20": -0.013,
   "vol20_ann": 0.19,
   "position_next_day": 0.0,
   "position_next_day_pct": "0%",
@@ -111,8 +114,8 @@
   },
   {
    "date": "2026-12-03",
-   "close": 4058.42,
-   "mom20": -0.0134,
+   "close": 4059.93,
+   "mom20": -0.013,
    "vol20_ann": 0.19,
    "position_next_day": 0.0,
    "position_next_day_pct": "0%",
@@ -721,7 +724,7 @@
  "news": {
   "status": "READY",
   "trade_date": "2026-12-03",
-  "generated_at": "2026-12-04 00:06:36 CST",
+  "generated_at": "2026-12-04 14:56:35 CST",
   "count": 32,
   "items": [
    {
@@ -953,7 +956,7 @@
  "limit_up": {
   "status": "READY",
   "trade_date": "2026-12-03",
-  "generated_at": "2026-12-04 00:06:36 CST",
+  "generated_at": "2026-12-04 14:56:35 CST",
   "count": 88,
   "boards": [
    {
@@ -1110,7 +1113,15 @@
     "break_count": 1,
     "change_pct": 9.985243797302246,
     "price": 22.36,
-    "sealed_funds": 668181062.0
+    "sealed_funds": 668181062.0,
+    "concepts": [
+     "华为概念",
+     "人工智能",
+     "网络安全"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000525",
@@ -1122,7 +1133,15 @@
     "break_count": 0,
     "change_pct": 10.038609504699707,
     "price": 5.7,
-    "sealed_funds": 80005855.0
+    "sealed_funds": 80005855.0,
+    "concepts": [
+     "乡村振兴",
+     "生物农药",
+     "合成生物"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603206",
@@ -1134,7 +1153,15 @@
     "break_count": 0,
     "change_pct": 10.005955696105957,
     "price": 18.47,
-    "sealed_funds": 126899982.0
+    "sealed_funds": 126899982.0,
+    "concepts": [
+     "华为概念",
+     "人工智能",
+     "DeepSeek概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000536",
@@ -1146,7 +1173,15 @@
     "break_count": 0,
     "change_pct": 10.060976028442383,
     "price": 3.61,
-    "sealed_funds": 177395710.0
+    "sealed_funds": 177395710.0,
+    "concepts": [
+     "华为概念",
+     "国资改革",
+     "半导体材料"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603232",
@@ -1158,7 +1193,15 @@
     "break_count": 0,
     "change_pct": 9.993753433227539,
     "price": 17.61,
-    "sealed_funds": 72322509.0
+    "sealed_funds": 72322509.0,
+    "concepts": [
+     "华为概念",
+     "芯片概念",
+     "人工智能"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002065",
@@ -1170,7 +1213,15 @@
     "break_count": 0,
     "change_pct": 9.98509693145752,
     "price": 7.38,
-    "sealed_funds": 175445478.0
+    "sealed_funds": 175445478.0,
+    "concepts": [
+     "华为概念",
+     "芯片概念",
+     "人工智能"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002767",
@@ -1182,7 +1233,15 @@
     "break_count": 3,
     "change_pct": 9.97990608215332,
     "price": 16.42,
-    "sealed_funds": 335266844.0
+    "sealed_funds": 335266844.0,
+    "concepts": [
+     "华为概念",
+     "芯片概念",
+     "DeepSeek概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002642",
@@ -1194,7 +1253,15 @@
     "break_count": 0,
     "change_pct": 10.043667793273926,
     "price": 12.6,
-    "sealed_funds": 245931210.0
+    "sealed_funds": 245931210.0,
+    "concepts": [
+     "华为概念",
+     "芯片概念",
+     "人工智能"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603583",
@@ -1206,7 +1273,15 @@
     "break_count": 0,
     "change_pct": 10.017952919006348,
     "price": 30.64,
-    "sealed_funds": 91570704.0
+    "sealed_funds": 91570704.0,
+    "concepts": [
+     "机器人概念",
+     "一带一路",
+     "光伏玻璃"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "003007",
@@ -1218,7 +1293,15 @@
     "break_count": 3,
     "change_pct": 10.0,
     "price": 40.7,
-    "sealed_funds": 14127946.0
+    "sealed_funds": 14127946.0,
+    "concepts": [
+     "华为概念",
+     "人工智能",
+     "DeepSeek概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000062",
@@ -1230,7 +1313,15 @@
     "break_count": 2,
     "change_pct": 9.991568565368652,
     "price": 26.09,
-    "sealed_funds": 177653097.0
+    "sealed_funds": 177653097.0,
+    "concepts": [
+     "华为概念",
+     "芯片概念",
+     "智慧城市"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "688030",
@@ -1242,7 +1333,15 @@
     "break_count": 0,
     "change_pct": 20.0,
     "price": 20.4,
-    "sealed_funds": 14922518.0
+    "sealed_funds": 14922518.0,
+    "concepts": [
+     "华为概念",
+     "芯片概念",
+     "网络安全"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "600198",
@@ -1254,7 +1353,15 @@
     "break_count": 0,
     "change_pct": 9.969788551330566,
     "price": 7.28,
-    "sealed_funds": 74605440.0
+    "sealed_funds": 74605440.0,
+    "concepts": [
+     "芯片概念",
+     "网络安全",
+     "智慧政务"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002388",
@@ -1266,7 +1373,15 @@
     "break_count": 0,
     "change_pct": 9.964412689208984,
     "price": 6.18,
-    "sealed_funds": 28260491.0
+    "sealed_funds": 28260491.0,
+    "concepts": [
+     "华为概念",
+     "锂电池",
+     "新能源车"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002037",
@@ -1278,7 +1393,15 @@
     "break_count": 0,
     "change_pct": 10.013350486755371,
     "price": 8.24,
-    "sealed_funds": 133739114.0
+    "sealed_funds": 133739114.0,
+    "concepts": [
+     "芯片概念",
+     "一带一路",
+     "央企改革"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002226",
@@ -1290,7 +1413,15 @@
     "break_count": 0,
     "change_pct": 10.064934730529785,
     "price": 6.78,
-    "sealed_funds": 893209865.0
+    "sealed_funds": 893209865.0,
+    "concepts": [
+     "人工智能",
+     "航天军工",
+     "机器人概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002246",
@@ -1302,7 +1433,15 @@
     "break_count": 0,
     "change_pct": 10.004446983337402,
     "price": 24.74,
-    "sealed_funds": 588136598.0
+    "sealed_funds": 588136598.0,
+    "concepts": [
+     "航天军工",
+     "一带一路",
+     "央企改革"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "600378",
@@ -1314,7 +1453,15 @@
     "break_count": 0,
     "change_pct": 9.993753433227539,
     "price": 35.22,
-    "sealed_funds": 465917631.0
+    "sealed_funds": 465917631.0,
+    "concepts": [
+     "芯片概念",
+     "航天军工",
+     "锂电池"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002096",
@@ -1326,7 +1473,15 @@
     "break_count": 0,
     "change_pct": 10.058479309082031,
     "price": 9.41,
-    "sealed_funds": 39937677.0
+    "sealed_funds": 39937677.0,
+    "concepts": [
+     "航天军工",
+     "机器人概念",
+     "一带一路"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "600500",
@@ -1338,7 +1493,15 @@
     "break_count": 0,
     "change_pct": 9.923664093017578,
     "price": 4.32,
-    "sealed_funds": 107210520.0
+    "sealed_funds": 107210520.0,
+    "concepts": [
+     "锂电池",
+     "一带一路",
+     "国资改革"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "605289",
@@ -1350,7 +1513,15 @@
     "break_count": 0,
     "change_pct": 10.009082794189453,
     "price": 60.56,
-    "sealed_funds": 116390264.0
+    "sealed_funds": 116390264.0,
+    "concepts": [
+     "人工智能",
+     "智慧城市",
+     "新能源车"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "600579",
@@ -1362,7 +1533,15 @@
     "break_count": 1,
     "change_pct": 9.935897827148438,
     "price": 6.86,
-    "sealed_funds": 12118190.0
+    "sealed_funds": 12118190.0,
+    "concepts": [
+     "新能源车",
+     "机器人概念",
+     "国资改革"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "301212",
@@ -1374,7 +1553,15 @@
     "break_count": 0,
     "change_pct": 19.978744506835938,
     "price": 22.58,
-    "sealed_funds": 21225200.0
+    "sealed_funds": 21225200.0,
+    "concepts": [
+     "锂电池",
+     "微盘股",
+     "新材料"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "600470",
@@ -1386,7 +1573,15 @@
     "break_count": 0,
     "change_pct": 9.930715560913086,
     "price": 4.76,
-    "sealed_funds": 23274367.0
+    "sealed_funds": 23274367.0,
+    "concepts": [
+     "锂电池",
+     "微盘股",
+     "乡村振兴"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002232",
@@ -1398,7 +1593,15 @@
     "break_count": 1,
     "change_pct": 9.969088554382324,
     "price": 14.23,
-    "sealed_funds": 34462683.0
+    "sealed_funds": 34462683.0,
+    "concepts": [
+     "华为概念",
+     "人工智能",
+     "网络安全"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603169",
@@ -1410,7 +1613,15 @@
     "break_count": 0,
     "change_pct": 9.978768348693848,
     "price": 5.18,
-    "sealed_funds": 54378894.0
+    "sealed_funds": 54378894.0,
+    "concepts": [
+     "航天军工",
+     "锂电池",
+     "机器人概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "001223",
@@ -1422,7 +1633,15 @@
     "break_count": 1,
     "change_pct": 10.006562232971191,
     "price": 33.53,
-    "sealed_funds": 30381533.0
+    "sealed_funds": 30381533.0,
+    "concepts": [
+     "锂电池",
+     "机器人概念",
+     "无人机"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "600560",
@@ -1434,7 +1653,15 @@
     "break_count": 0,
     "change_pct": 10.029790878295898,
     "price": 11.08,
-    "sealed_funds": 40044671.0
+    "sealed_funds": 40044671.0,
+    "concepts": [
+     "机器人概念",
+     "一带一路",
+     "央企改革"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "300641",
@@ -1446,7 +1673,15 @@
     "break_count": 0,
     "change_pct": 20.035778045654297,
     "price": 13.42,
-    "sealed_funds": 97835436.0
+    "sealed_funds": 97835436.0,
+    "concepts": [
+     "锂电池",
+     "新材料",
+     "高派息"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002131",
@@ -1458,7 +1693,15 @@
     "break_count": 1,
     "change_pct": 10.0,
     "price": 4.4,
-    "sealed_funds": 320161600.0
+    "sealed_funds": 320161600.0,
+    "concepts": [
+     "华为概念",
+     "芯片概念",
+     "人工智能"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002383",
@@ -1470,7 +1713,15 @@
     "break_count": 0,
     "change_pct": 10.064934730529785,
     "price": 6.78,
-    "sealed_funds": 28815935.0
+    "sealed_funds": 28815935.0,
+    "concepts": [
+     "华为概念",
+     "芯片概念",
+     "数字经济"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002265",
@@ -1482,7 +1733,15 @@
     "break_count": 2,
     "change_pct": 9.981600761413574,
     "price": 23.91,
-    "sealed_funds": 30690732.0
+    "sealed_funds": 30690732.0,
+    "concepts": [
+     "航天军工",
+     "新能源车",
+     "机器人概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002046",
@@ -1494,7 +1753,15 @@
     "break_count": 0,
     "change_pct": 10.0,
     "price": 38.94,
-    "sealed_funds": 80790103.0
+    "sealed_funds": 80790103.0,
+    "concepts": [
+     "芯片概念",
+     "航天军工",
+     "新能源车"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603977",
@@ -1506,7 +1773,15 @@
     "break_count": 4,
     "change_pct": 9.978768348693848,
     "price": 10.36,
-    "sealed_funds": 11742024.0
+    "sealed_funds": 11742024.0,
+    "concepts": [
+     "芯片概念",
+     "航天军工",
+     "DeepSeek概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002058",
@@ -1518,7 +1793,15 @@
     "break_count": 1,
     "change_pct": 10.0,
     "price": 21.45,
-    "sealed_funds": 84416432.0
+    "sealed_funds": 84416432.0,
+    "concepts": [
+     "锂电池",
+     "新能源车",
+     "创投"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603738",
@@ -1530,7 +1813,15 @@
     "break_count": 1,
     "change_pct": 9.991532325744629,
     "price": 25.98,
-    "sealed_funds": 73353828.0
+    "sealed_funds": 73353828.0,
+    "concepts": [
+     "华为概念",
+     "芯片概念",
+     "航天军工"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "600212",
@@ -1542,7 +1833,15 @@
     "break_count": 0,
     "change_pct": 10.10362720489502,
     "price": 4.25,
-    "sealed_funds": 36640100.0
+    "sealed_funds": 36640100.0,
+    "concepts": [
+     "人工智能",
+     "新能源车",
+     "机器人概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000668",
@@ -1554,7 +1853,14 @@
     "break_count": 0,
     "change_pct": 10.0,
     "price": 14.08,
-    "sealed_funds": 56641024.0
+    "sealed_funds": 56641024.0,
+    "concepts": [
+     "微盘股",
+     "跨境电商"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "920304",
@@ -1566,7 +1872,15 @@
     "break_count": 1,
     "change_pct": 29.89690589904785,
     "price": 10.08,
-    "sealed_funds": 18550969.0
+    "sealed_funds": 18550969.0,
+    "concepts": [
+     "微盘股",
+     "储能",
+     "化肥"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "001322",
@@ -1578,7 +1892,15 @@
     "break_count": 0,
     "change_pct": 9.981515884399414,
     "price": 5.95,
-    "sealed_funds": 17826200.0
+    "sealed_funds": 17826200.0,
+    "concepts": [
+     "华为概念",
+     "华为鸿蒙",
+     "节能环保"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000564",
@@ -1590,7 +1912,15 @@
     "break_count": 2,
     "change_pct": 10.077519416809082,
     "price": 1.42,
-    "sealed_funds": 58090274.0
+    "sealed_funds": 58090274.0,
+    "concepts": [
+     "乡村振兴",
+     "军民融合",
+     "新疆振兴"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002152",
@@ -1602,7 +1932,15 @@
     "break_count": 2,
     "change_pct": 9.955751419067383,
     "price": 9.94,
-    "sealed_funds": 26535068.0
+    "sealed_funds": 26535068.0,
+    "concepts": [
+     "华为概念",
+     "人工智能",
+     "网络安全"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002783",
@@ -1614,7 +1952,15 @@
     "break_count": 0,
     "change_pct": 10.029498100280762,
     "price": 7.46,
-    "sealed_funds": 46535853.0
+    "sealed_funds": 46535853.0,
+    "concepts": [
+     "航天军工",
+     "新能源车",
+     "国资改革"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603227",
@@ -1626,7 +1972,15 @@
     "break_count": 0,
     "change_pct": 10.030863761901855,
     "price": 7.13,
-    "sealed_funds": 40700892.0
+    "sealed_funds": 40700892.0,
+    "concepts": [
+     "华为概念",
+     "人工智能",
+     "国资改革"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "003042",
@@ -1638,7 +1992,15 @@
     "break_count": 2,
     "change_pct": 9.973980903625488,
     "price": 12.68,
-    "sealed_funds": 14293149.0
+    "sealed_funds": 14293149.0,
+    "concepts": [
+     "微盘股",
+     "乡村振兴",
+     "生物农药"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "600328",
@@ -1650,7 +2012,15 @@
     "break_count": 2,
     "change_pct": 9.979633331298828,
     "price": 5.4,
-    "sealed_funds": 16480800.0
+    "sealed_funds": 16480800.0,
+    "concepts": [
+     "DeepSeek概念",
+     "锂电池",
+     "国资改革"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "600722",
@@ -1662,7 +2032,15 @@
     "break_count": 0,
     "change_pct": 10.034843444824219,
     "price": 15.79,
-    "sealed_funds": 112994819.0
+    "sealed_funds": 112994819.0,
+    "concepts": [
+     "国资改革",
+     "煤化工",
+     "海上风电"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "301518",
@@ -1674,7 +2052,15 @@
     "break_count": 0,
     "change_pct": 20.0,
     "price": 22.44,
-    "sealed_funds": 50599956.0
+    "sealed_funds": 50599956.0,
+    "concepts": [
+     "新能源车",
+     "新材料",
+     "碳中和"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "601678",
@@ -1686,7 +2072,15 @@
     "break_count": 0,
     "change_pct": 9.952607154846191,
     "price": 4.64,
-    "sealed_funds": 67188995.0
+    "sealed_funds": 67188995.0,
+    "concepts": [
+     "锂电池",
+     "军民融合",
+     "氟化工"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002069",
@@ -1698,7 +2092,15 @@
     "break_count": 0,
     "change_pct": 10.0,
     "price": 3.74,
-    "sealed_funds": 33096681.0
+    "sealed_funds": 33096681.0,
+    "concepts": [
+     "国资改革",
+     "乡村振兴",
+     "碳中和"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000691",
@@ -1710,7 +2112,15 @@
     "break_count": 1,
     "change_pct": 10.066006660461426,
     "price": 6.67,
-    "sealed_funds": 26479900.0
+    "sealed_funds": 26479900.0,
+    "concepts": [
+     "锂电池",
+     "生物农药",
+     "送转填权"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002909",
@@ -1722,7 +2132,15 @@
     "break_count": 0,
     "change_pct": 10.018903732299805,
     "price": 5.82,
-    "sealed_funds": 80369544.0
+    "sealed_funds": 80369544.0,
+    "concepts": [
+     "新能源车",
+     "一带一路",
+     "微盘股"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "605198",
@@ -1734,7 +2152,15 @@
     "break_count": 0,
     "change_pct": 10.006854057312012,
     "price": 48.15,
-    "sealed_funds": 73529961.0
+    "sealed_funds": 73529961.0,
+    "concepts": [
+     "一带一路",
+     "乡村振兴",
+     "H股"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "001308",
@@ -1746,7 +2172,15 @@
     "break_count": 0,
     "change_pct": 9.98471736907959,
     "price": 21.59,
-    "sealed_funds": 4261866.0
+    "sealed_funds": 4261866.0,
+    "concepts": [
+     "人工智能",
+     "一带一路",
+     "华为鸿蒙"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "003017",
@@ -1758,7 +2192,15 @@
     "break_count": 1,
     "change_pct": 10.021668434143066,
     "price": 20.31,
-    "sealed_funds": 13075984.0
+    "sealed_funds": 13075984.0,
+    "concepts": [
+     "芯片概念",
+     "微盘股",
+     "半导体材料"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002549",
@@ -1770,7 +2212,15 @@
     "break_count": 0,
     "change_pct": 10.043667793273926,
     "price": 12.6,
-    "sealed_funds": 97898484.0
+    "sealed_funds": 97898484.0,
+    "concepts": [
+     "芯片概念",
+     "半导体材料",
+     "碳中和"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002971",
@@ -1782,7 +2232,15 @@
     "break_count": 0,
     "change_pct": 10.005903244018555,
     "price": 37.27,
-    "sealed_funds": 33422617.0
+    "sealed_funds": 33422617.0,
+    "concepts": [
+     "芯片概念",
+     "半导体材料",
+     "节能环保"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "688146",
@@ -1794,7 +2252,15 @@
     "break_count": 0,
     "change_pct": 20.0,
     "price": 179.76,
-    "sealed_funds": 106882240.0
+    "sealed_funds": 106882240.0,
+    "concepts": [
+     "芯片概念",
+     "航天军工",
+     "锂电池"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002407",
@@ -1806,7 +2272,15 @@
     "break_count": 0,
     "change_pct": 10.009267807006836,
     "price": 23.74,
-    "sealed_funds": 224108662.0
+    "sealed_funds": 224108662.0,
+    "concepts": [
+     "芯片概念",
+     "锂电池",
+     "新能源车"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002915",
@@ -1818,7 +2292,15 @@
     "break_count": 2,
     "change_pct": 10.029498100280762,
     "price": 14.92,
-    "sealed_funds": 23155869.0
+    "sealed_funds": 23155869.0,
+    "concepts": [
+     "锂电池",
+     "新材料",
+     "光伏玻璃"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002809",
@@ -1830,7 +2312,15 @@
     "break_count": 1,
     "change_pct": 9.954058647155762,
     "price": 7.18,
-    "sealed_funds": 14752889.0
+    "sealed_funds": 14752889.0,
+    "concepts": [
+     "微盘股",
+     "水利建设",
+     "雄安新区"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "003002",
@@ -1842,7 +2332,15 @@
     "break_count": 1,
     "change_pct": 10.031347274780273,
     "price": 14.04,
-    "sealed_funds": 27231913.0
+    "sealed_funds": 27231913.0,
+    "concepts": [
+     "芯片概念",
+     "航天军工",
+     "机器人概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "001255",
@@ -1854,7 +2352,15 @@
     "break_count": 1,
     "change_pct": 10.009488105773926,
     "price": 23.19,
-    "sealed_funds": 30290082.0
+    "sealed_funds": 30290082.0,
+    "concepts": [
+     "航天军工",
+     "新能源车",
+     "微盘股"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603823",
@@ -1866,7 +2372,15 @@
     "break_count": 3,
     "change_pct": 9.996678352355957,
     "price": 33.12,
-    "sealed_funds": 23782478.0
+    "sealed_funds": 23782478.0,
+    "concepts": [
+     "锂电池",
+     "PEEK概念",
+     "染料涂料"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "001358",
@@ -1878,7 +2392,15 @@
     "break_count": 0,
     "change_pct": 10.01663875579834,
     "price": 33.06,
-    "sealed_funds": 109433691.0
+    "sealed_funds": 109433691.0,
+    "concepts": [
+     "新材料",
+     "半导体材料",
+     "碳中和"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "301311",
@@ -1890,7 +2412,15 @@
     "break_count": 0,
     "change_pct": 20.0,
     "price": 18.48,
-    "sealed_funds": 56001810.0
+    "sealed_funds": 56001810.0,
+    "concepts": [
+     "华为概念",
+     "人工智能",
+     "航天军工"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002316",
@@ -1902,7 +2432,15 @@
     "break_count": 0,
     "change_pct": 9.895833969116211,
     "price": 4.22,
-    "sealed_funds": 6961312.0
+    "sealed_funds": 6961312.0,
+    "concepts": [
+     "华为概念",
+     "人工智能",
+     "网络安全"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "301208",
@@ -1914,7 +2452,15 @@
     "break_count": 0,
     "change_pct": 19.992525100708008,
     "price": 32.11,
-    "sealed_funds": 4623197.0
+    "sealed_funds": 4623197.0,
+    "concepts": [
+     "华为概念",
+     "人工智能",
+     "网络安全"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000555",
@@ -1926,7 +2472,15 @@
     "break_count": 0,
     "change_pct": 10.051281929016113,
     "price": 10.73,
-    "sealed_funds": 104702159.0
+    "sealed_funds": 104702159.0,
+    "concepts": [
+     "华为概念",
+     "人工智能",
+     "网络安全"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000788",
@@ -1938,7 +2492,15 @@
     "break_count": 0,
     "change_pct": 10.085836410522461,
     "price": 5.13,
-    "sealed_funds": 8222379.0
+    "sealed_funds": 8222379.0,
+    "concepts": [
+     "冷链物流",
+     "医疗器械",
+     "高校系"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002268",
@@ -1950,7 +2512,15 @@
     "break_count": 0,
     "change_pct": 10.021474838256836,
     "price": 15.37,
-    "sealed_funds": 26133611.0
+    "sealed_funds": 26133611.0,
+    "concepts": [
+     "华为概念",
+     "芯片概念",
+     "人工智能"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "003029",
@@ -1962,7 +2532,15 @@
     "break_count": 0,
     "change_pct": 9.98389720916748,
     "price": 20.49,
-    "sealed_funds": 30413450.0
+    "sealed_funds": 30413450.0,
+    "concepts": [
+     "华为概念",
+     "芯片概念",
+     "网络安全"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002076",
@@ -1974,7 +2552,15 @@
     "break_count": 2,
     "change_pct": 9.85915470123291,
     "price": 2.34,
-    "sealed_funds": 23896782.0
+    "sealed_funds": 23896782.0,
+    "concepts": [
+     "芯片概念",
+     "网络安全",
+     "智慧城市"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "688489",
@@ -1986,7 +2572,15 @@
     "break_count": 1,
     "change_pct": 20.0,
     "price": 41.34,
-    "sealed_funds": 22249684.0
+    "sealed_funds": 22249684.0,
+    "concepts": [
+     "华为概念",
+     "芯片概念",
+     "网络安全"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "300520",
@@ -1998,7 +2592,15 @@
     "break_count": 1,
     "change_pct": 20.009305953979492,
     "price": 25.79,
-    "sealed_funds": 148383512.0
+    "sealed_funds": 148383512.0,
+    "concepts": [
+     "华为概念",
+     "人工智能",
+     "网络安全"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "603029",
@@ -2010,7 +2612,15 @@
     "break_count": 1,
     "change_pct": 10.033222198486328,
     "price": 16.56,
-    "sealed_funds": 9162648.0
+    "sealed_funds": 9162648.0,
+    "concepts": [
+     "网络安全",
+     "一带一路",
+     "微盘股"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "000545",
@@ -2022,7 +2632,15 @@
     "break_count": 1,
     "change_pct": 9.89011001586914,
     "price": 2.0,
-    "sealed_funds": 9038800.0
+    "sealed_funds": 9038800.0,
+    "concepts": [
+     "锂电池",
+     "微盘股",
+     "并购重组"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002093",
@@ -2034,7 +2652,15 @@
     "break_count": 0,
     "change_pct": 10.029498100280762,
     "price": 7.46,
-    "sealed_funds": 57138378.0
+    "sealed_funds": 57138378.0,
+    "concepts": [
+     "华为概念",
+     "人工智能",
+     "数字经济"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002054",
@@ -2046,7 +2672,15 @@
     "break_count": 1,
     "change_pct": 9.95106029510498,
     "price": 6.74,
-    "sealed_funds": 21199996.0
+    "sealed_funds": 21199996.0,
+    "concepts": [
+     "量子技术",
+     "创投",
+     "半导体材料"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "600810",
@@ -2058,7 +2692,15 @@
     "break_count": 0,
     "change_pct": 9.911893844604492,
     "price": 4.99,
-    "sealed_funds": 7288299.0
+    "sealed_funds": 7288299.0,
+    "concepts": [
+     "航天军工",
+     "国资改革",
+     "新材料"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "301153",
@@ -2070,7 +2712,15 @@
     "break_count": 0,
     "change_pct": 19.988412857055664,
     "price": 20.71,
-    "sealed_funds": 30592584.0
+    "sealed_funds": 30592584.0,
+    "concepts": [
+     "华为概念",
+     "人工智能",
+     "DeepSeek概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002104",
@@ -2082,7 +2732,15 @@
     "break_count": 1,
     "change_pct": 9.988385200500488,
     "price": 9.47,
-    "sealed_funds": 99428541.0
+    "sealed_funds": 99428541.0,
+    "concepts": [
+     "华为概念",
+     "芯片概念",
+     "人工智能"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "003040",
@@ -2094,7 +2752,15 @@
     "break_count": 0,
     "change_pct": 9.98389720916748,
     "price": 13.66,
-    "sealed_funds": 45718654.0
+    "sealed_funds": 45718654.0,
+    "concepts": [
+     "华为概念",
+     "人工智能",
+     "DeepSeek概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "688651",
@@ -2106,7 +2772,15 @@
     "break_count": 0,
     "change_pct": 19.9808349609375,
     "price": 25.04,
-    "sealed_funds": 56217003.0
+    "sealed_funds": 56217003.0,
+    "concepts": [
+     "华为概念",
+     "芯片概念",
+     "人工智能"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002017",
@@ -2118,7 +2792,15 @@
     "break_count": 2,
     "change_pct": 9.974640846252441,
     "price": 13.01,
-    "sealed_funds": 61169767.0
+    "sealed_funds": 61169767.0,
+    "concepts": [
+     "华为概念",
+     "网络安全",
+     "信创概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "688027",
@@ -2130,7 +2812,15 @@
     "break_count": 0,
     "change_pct": 19.998838424682617,
     "price": 413.06,
-    "sealed_funds": 143109180.0
+    "sealed_funds": 143109180.0,
+    "concepts": [
+     "芯片概念",
+     "航天军工",
+     "智慧政务"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "688171",
@@ -2142,7 +2832,15 @@
     "break_count": 1,
     "change_pct": 20.01915740966797,
     "price": 25.06,
-    "sealed_funds": 19486956.0
+    "sealed_funds": 19486956.0,
+    "concepts": [
+     "网络安全",
+     "信创概念",
+     "物联网"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
    },
    {
     "code": "002274",
@@ -2154,60 +2852,97 @@
     "break_count": 0,
     "change_pct": 10.089685440063477,
     "price": 4.91,
-    "sealed_funds": 7558699.0
+    "sealed_funds": 7558699.0,
+    "concepts": [
+     "创投",
+     "氢能源",
+     "化肥"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   }
+  ],
+  "main_line": {
+   "name": "华为概念",
+   "count": 32,
+   "leader_code": "000158",
+   "leader_name": "常山北明",
+   "leader_boards": 6
+  },
+  "top_concepts": [
+   {
+    "name": "华为概念",
+    "count": 32
+   },
+   {
+    "name": "芯片概念",
+    "count": 27
+   },
+   {
+    "name": "人工智能",
+    "count": 25
+   },
+   {
+    "name": "网络安全",
+    "count": 21
+   },
+   {
+    "name": "航天军工",
+    "count": 21
    }
   ]
  },
  "sectors": {
   "status": "READY",
   "trade_date": "2026-12-03",
-  "board_date": "2026-12-02",
-  "generated_at": "2026-12-04 00:06:36 CST",
+  "board_date": "2026-12-03",
+  "generated_at": "2026-12-04 14:56:35 CST",
   "industry_count": 90,
-  "lag_trading_days": 1,
+  "lag_trading_days": 0,
   "calendar_available": true,
   "top5": [
    {
-    "name": "IT服务",
-    "change_pct": 4.95
+    "name": "化学原料",
+    "change_pct": 3.51
    },
    {
-    "name": "黑色家电",
-    "change_pct": 4.34
-   },
-   {
-    "name": "通信服务",
-    "change_pct": 4.16
+    "name": "化学制品",
+    "change_pct": 3.06
    },
    {
     "name": "软件开发",
-    "change_pct": 4.04
+    "change_pct": 3.04
    },
    {
-    "name": "通信设备",
-    "change_pct": 3.43
+    "name": "贵金属",
+    "change_pct": 2.75
+   },
+   {
+    "name": "电子化学品",
+    "change_pct": 2.59
    }
   ],
   "bottom5": [
    {
-    "name": "贵金属",
-    "change_pct": -0.41
+    "name": "游戏",
+    "change_pct": -0.72
    },
    {
-    "name": "机场航运",
-    "change_pct": -0.54
+    "name": "厨卫电器",
+    "change_pct": -0.81
    },
    {
-    "name": "煤炭开采加工",
-    "change_pct": -0.84
+    "name": "金属新材料",
+    "change_pct": -0.87
    },
    {
-    "name": "保险",
-    "change_pct": -1.1
+    "name": "元件",
+    "change_pct": -1.12
    },
    {
-    "name": "汽车整车",
-    "change_pct": -1.74
+    "name": "影视院线",
+    "change_pct": -2.2
    }
   ],
   "source": "同花顺（akshare 板块清单 + d.10jqka.com.cn 板块 K 线）"

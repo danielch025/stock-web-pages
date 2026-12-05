@@ -726,6 +726,7 @@ details.our-more summary:hover { color: var(--ink); }
       <a href="#account-section" data-i18n="nav_account">模拟账户</a>
       <a href="#ledger-section" data-i18n="nav_our_ledger">自有账本</a>
       <a href="#health-section" data-i18n="nav_health">数据健康</a>
+      <a href="#intraday-section" data-i18n="nav_intraday">15:05行情快照</a>
     </div>
 
     <div class="top-actions">
@@ -778,6 +779,7 @@ details.our-more summary:hover { color: var(--ink); }
     <a href="#account-section" data-i18n="nav_account">模拟账户</a>
     <a href="#ledger-section" data-i18n="nav_our_ledger">自有账本</a>
     <a href="#health-section" data-i18n="nav_health">数据健康</a>
+    <a href="#intraday-section" data-i18n="nav_intraday">15:05行情快照</a>
   </nav>
 
   <div class="stale-banner" id="stale-banner"></div>
@@ -810,7 +812,7 @@ details.our-more summary:hover { color: var(--ink); }
     <div class="sec-head">
       <div>
         <h2><span class="sec-num">02</span><span data-i18n="sec2_title">策略 T+N 超额排行榜</span></h2>
-        <p class="sec-hint" data-i18n-html="sec2_hint">看挑出来的股票比大盘多赚还是少赚，正数就是跑赢、负数就是跑输；现在只有 1 天后的成绩算出来了，已结算期数（4 期），5 天、10 天、20 天后的还没到日子。</p>
+        <p class="sec-hint" data-i18n-html="sec2_hint">看挑出来的股票比大盘多赚还是少赚，正数就是跑赢、负数就是跑输；现在只有 1 天后的成绩算出来了，已结算期数（{n1} 期），5 天、10 天、20 天后的还没到日子。</p>
       </div>
       <div class="controls" style="margin-bottom:0;">
         <div class="seg" id="win-score"></div>
@@ -1005,6 +1007,17 @@ details.our-more summary:hover { color: var(--ink); }
     <div id="our-health-body"><div class="empty" data-i18n="loading">加载中</div></div>
   </section>
 
+  <!-- 13 · 15:05行情快照 -->
+  <section id="intraday-section" class="our-sec">
+    <div class="sec-head">
+      <div>
+        <h2><span class="sec-num">13</span><span data-i18n="sec13_title">15:05行情快照</span> <span class="badge warn" data-i18n="sec13_badge">非日终冻结数据</span></h2>
+        <p class="sec-hint" data-i18n="sec13_hint">下午 3 点 05 分收盘后拍的一张行情快照：那会儿涨停的有几只、当天 Top10 名单的股票当时多少钱；只是看看，不会因为它改名单、改仓位，也不会改收盘后的正式数据。</p>
+      </div>
+    </div>
+    <div id="our-intraday-body"><div class="empty" data-i18n="loading">加载中</div></div>
+  </section>
+
   <footer>
     <div data-i18n-html="footer_note">
       <strong>A股工作台</strong> · 质量+价值 Top10 观察与回测基准 · 实验/观察，未经回测验证，不是买入建议；低于样本门槛（成绩单 &lt; 20、AI 配对 &lt; 10 日、切片 &lt; 100、形态毕业 &lt; 200）统一置灰或隐藏差值。
@@ -1032,6 +1045,7 @@ const I18N = {
     nav_account: "模拟账户",
     nav_our_ledger: "自有账本",
     nav_health: "数据健康",
+    nav_intraday: "15:05行情快照",
     nav_report: "今日研报",
     nav_report_title: "可打印盘后投研日报",
     nav_rss: "RSS",
@@ -1062,7 +1076,7 @@ const I18N = {
     sec1_title: "今日高共识精选与盘面快照",
     sec1_hint: "今天挑出来的 10 只股票、现在满仓还是空仓都在这一节；“共识”是好几套办法同时看中同一只股票才算，现在只有一套办法在跑，所以这里是空的。",
     sec2_title: "策略 T+N 超额排行榜",
-    sec2_hint: "看挑出来的股票比大盘多赚还是少赚，正数就是跑赢、负数就是跑输；现在只有 1 天后的成绩算出来了，已结算期数（4 期），5 天、10 天、20 天后的还没到日子。",
+    sec2_hint: "看挑出来的股票比大盘多赚还是少赚，正数就是跑赢、负数就是跑输；现在只有 1 天后的成绩算出来了，已结算期数（{n1} 期），5 天、10 天、20 天后的还没到日子。",
     sort_aria: "排序维度",
     sort_excess: "按超额收益",
     sort_beat: "按跑赢基准率",
@@ -1099,6 +1113,9 @@ const I18N = {
     sec11_hint: "模拟账户的流水账：每天值多少钱、买了什么卖了什么都记在这里，买卖一次来回的成本按 0.25% 算。",
     sec12_title: "数据健康",
     sec12_hint: "检查我们的数据靠不靠谱：今天的数据都取到了没有、几家来源对没对上、哪里缺数都写在这里。",
+    sec13_title: "15:05行情快照",
+    sec13_badge: "非日终冻结数据",
+    sec13_hint: "下午 3 点 05 分收盘后拍的一张行情快照：那会儿涨停的有几只、当天 Top10 名单是哪些；Top10 当时多少钱暂不展示（数据来源的公开使用权限待确认）。只是看看，不会因为它改名单、改仓位，也不会改收盘后的正式数据。",
     details_pat_title: "A 股无状态形态雷达命中（20 日迷你 K 线）",
     details_pat_hint: "未通过 250 日 <code>next_open</code> 严苛门槛（N ≥ 200、扣 25bp 净超额 > 0%、同日跑赢全A等权、H1/H2 各 ≥15d 且 ≥30 样本同号正超额、Newey-West t ≥ 1.96 且 BH-FDR q ≤ 0.05）的形态一律置灰标 <code>experimental</code>，仅作研究观察。",
     details_replay_title: "250 日 next_open 形态回放、聚日稳定性与切片验证",
@@ -1293,8 +1310,17 @@ const I18N = {
     our_ladder: "连板梯队",
     our_lu_boards: "涨停板块",
     our_lu_stocks: "涨停股",
+    our_top_concepts: "概念前五",
     our_sec_top: "涨幅前五",
     our_sec_bottom: "跌幅前五",
+    our_intraday_not_ready: "所选日期暂无行情快照（DATA_NOT_READY），不使用其他日期的数据替代。",
+    our_intraday_top10: "Top10观察名单快照行情",
+    our_intraday_lu_title: "快照涨停池",
+    our_intraday_disclaimer: "本节为15:05行情快照，非正式日终冻结数据，亦非持续更新的实时行情。仅供信息展示，不产生交易信号，不影响Top10排名、V2仓位及任何日终冻结记录。",
+    our_intraday_list_date: "名单日期：{d}。仅更新该期观察名单的快照行情，不重新选股、不重新排名。",
+    our_intraday_list_date_missing: "名单日期：未记录（本快照未记录所用名单日期，不以当日名单名义展示）。",
+    our_intraday_top10_empty: "Top10观察名单快照行情暂不可用（DATA_NOT_READY）。",
+    our_intraday_live_blocked: "快照行情暂未开放展示，数据来源的公开使用权限待确认。",
     st_untradable: "不可成交",
     st_untradable_title: "次日一字涨停无法成交",
     st_nodata: "无数据",
@@ -1351,6 +1377,7 @@ const I18N = {
     nav_account: "Paper Account",
     nav_our_ledger: "Ledger",
     nav_health: "Data Health",
+    nav_intraday: "15:05 Market Snapshot",
     nav_report: "Daily Report",
     nav_report_title: "Printable post-close quantitative brief",
     nav_rss: "RSS",
@@ -1381,7 +1408,7 @@ const I18N = {
     sec1_title: "Today's Consensus Signals & Market Pulse",
     sec1_hint: "Today's 10 picks and whether we're fully invested or empty; “consensus” means several methods picking the same stock at once — only one method runs now, so this is empty.",
     sec2_title: "Strategy T+N Excess Return Leaderboard",
-    sec2_hint: "Did our picks beat the market or lag it — a plus means ahead, a minus means behind; only the 1-day results are in so far (4 settled periods), the 5/10/20-day results aren't due yet.",
+    sec2_hint: "Did our picks beat the market or lag it — a plus means ahead, a minus means behind; only the 1-day results are in so far ({n1} settled periods), the 5/10/20-day results aren't due yet.",
     sort_aria: "Sort metric",
     sort_excess: "Sort by Excess Return",
     sort_beat: "Sort by Beat Rate",
@@ -1418,6 +1445,9 @@ const I18N = {
     sec11_hint: "The paper account's ledger: what it's worth each day and every buy and sell, with a 0.25% round-trip cost on each trade.",
     sec12_title: "Data Health",
     sec12_hint: "A check on whether our data is trustworthy: did today's data all arrive, do the sources agree, and where are the gaps.",
+    sec13_title: "15:05 Market Snapshot",
+    sec13_badge: "Not end-of-day frozen data",
+    sec13_hint: "A snapshot taken after the 3:05 pm close: how many stocks were at their daily limit then, and which stocks were on the day's Top10 list. The Top10 snapshot prices are not shown yet (the public-use permission for the data source is pending confirmation). Just for looking — it never changes the pick list, the position, or the official close data.",
     details_pat_title: "CN Stateless Pattern Radar Hits (20-Day Mini K-Line)",
     details_pat_hint: "Patterns below the strict 250-day <code>next_open</code> graduation gate (matched N ≥ 200, net excess > 0% after 25bp, matched-day alpha over All-A EW, H1/H2 ≥15d and ≥30 samples positive, Newey-West t ≥ 1.96, and BH-FDR q ≤ 0.05) stay muted as <code>experimental</code>.",
     details_replay_title: "250-Day next_open Replay, Clustered Stability & Regime Slices",
@@ -1612,8 +1642,17 @@ const I18N = {
     our_ladder: "Limit-up ladder",
     our_lu_boards: "Limit-up boards",
     our_lu_stocks: "Limit-up stocks",
+    our_top_concepts: "Top concepts",
     our_sec_top: "Top 5 gainers",
     our_sec_bottom: "Top 5 losers",
+    our_intraday_not_ready: "No market snapshot for the selected date (DATA_NOT_READY). No other date's data is used as a substitute.",
+    our_intraday_top10: "Top10 watchlist snapshot prices",
+    our_intraday_lu_title: "Snapshot limit-up pool",
+    our_intraday_disclaimer: "This section is a 15:05 market snapshot, not official end-of-day frozen data, nor continuously updated live prices. For information only; it generates no trading signals and does not affect the Top10 ranking, the V2 position, or any end-of-day frozen record.",
+    our_intraday_list_date: "List date: {d}. Only the snapshot prices for that frozen watchlist are updated; no re-picking, no re-ranking.",
+    our_intraday_list_date_missing: "List date: not recorded (this snapshot does not record which list date it used; it is not presented as the current day's list).",
+    our_intraday_top10_empty: "Top10 watchlist snapshot prices unavailable (DATA_NOT_READY).",
+    our_intraday_live_blocked: "Snapshot prices are not yet available for public display; the public-use permission for the data source is pending confirmation.",
     st_untradable: "Blocked",
     st_untradable_title: "Next-open one-price limit-up untradable",
     st_nodata: "N/A",
@@ -1670,6 +1709,7 @@ const I18N = {
     nav_account: "模擬口座",
     nav_our_ledger: "元帳",
     nav_health: "データ健全性",
+    nav_intraday: "15時05分相場スナップショット",
     nav_report: "日次レポート",
     nav_report_title: "印刷対応の引け後リサーチレポート",
     nav_rss: "RSS",
@@ -1700,7 +1740,7 @@ const I18N = {
     sec1_title: "本日のコンセンサス銘柄・市場サマリー",
     sec1_hint: "今日の 10 銘柄と、現在フルポジションか空っぽか。「コンセンサス」は複数の方法が同じ銘柄を選んだ場合のみで、現在は 1 つの方法しか稼働していないため空欄です。",
     sec2_title: "戦略別 T+N 超過リターンランキング",
-    sec2_hint: "選んだ銘柄が市場を上回ったか下回ったか。プラスは上回り、マイナスは下回り。決済済みは 1 日後の結果のみ（4 期）、5 日・10 日・20 日後はまだ期日が来ていません。",
+    sec2_hint: "選んだ銘柄が市場を上回ったか下回ったか。プラスは上回り、マイナスは下回り。決済済みは 1 日後の結果のみ（{n1} 期）、5 日・10 日・20 日後はまだ期日が来ていません。",
     sort_aria: "並び順",
     sort_excess: "超過リターン順",
     sort_beat: "ベンチマーク勝率順",
@@ -1737,6 +1777,9 @@ const I18N = {
     sec11_hint: "模擬口座の元帳。毎日の評価額とすべての売買を記録しています。売買 1 回あたりの往復コストは 0.25% です。",
     sec12_title: "データ健全性",
     sec12_hint: "データが信頼できるかの確認。当日のデータがすべて届いたか、各ソースが一致しているか、どこが欠けているかを示します。",
+    sec13_title: "15時05分相場スナップショット",
+    sec13_badge: "日次確定データではありません",
+    sec13_hint: "15時05分の引け後に撮った相場スナップショット。その時点でストップ高だった銘柄の数と、当日のTop10リストの銘柄。Top10のそのときの価格はまだ表示できません（データソースの公開利用許諾は確認中です）。見るためのもので、選定リストやポジション、引け後の正式データを変えることはありません。",
     details_pat_title: "中国 A 株 ステートレスパターン検出（20日ミニローソク足）",
     details_pat_hint: "250日 <code>next_open</code> 厳格基準（一致標本 ≥ 200、25bp 控除後純超過 > 0%、同日全A等重超過、H1/H2 各 ≥15日かつ ≥30標本同符号正超過、Newey-West t ≥ 1.96 かつ BH-FDR q ≤ 0.05）未達のパターンは <code>experimental</code> としてグレー表示されます。",
     details_replay_title: "250日 next_open リプレイ・日別安定性・局面別スライス検証",
@@ -1931,8 +1974,17 @@ const I18N = {
     our_ladder: "連板分布",
     our_lu_boards: "ストップ高セクター",
     our_lu_stocks: "ストップ高銘柄",
+    our_top_concepts: "上位コンセプト",
     our_sec_top: "上昇上位5",
     our_sec_bottom: "下落上位5",
+    our_intraday_not_ready: "選択した日付の相場スナップショットがありません（DATA_NOT_READY）。他の日付のデータで代替しません。",
+    our_intraday_top10: "Top10観察リストのスナップショット相場",
+    our_intraday_lu_title: "スナップショット・ストップ高プール",
+    our_intraday_disclaimer: "本節は15時05分の相場スナップショットであり、正式な日次確定データではなく、継続更新されるリアルタイム相場でもありません。情報表示のみであり、取引シグナルを生まず、Top10の順位、V2ポジション、日次確定記録のいずれにも影響しません。",
+    our_intraday_list_date: "リスト日付：{d}。当該期の観察リストのスナップショット相場のみを更新し、再選定・再順位付けはしません。",
+    our_intraday_list_date_missing: "リスト日付：未記録（本スナップショットは使用したリストの日付を記録していません。当日リストとして表示しません）。",
+    our_intraday_top10_empty: "Top10観察リストのスナップショット相場は利用できません（DATA_NOT_READY）。",
+    our_intraday_live_blocked: "スナップショット相場はまだ公開表示できません。データソースの公開利用許諾は確認中です。",
     st_untradable: "取引不可",
     st_untradable_title: "翌寄付ストップ高のため約定不可",
     st_nodata: "データなし",
@@ -4254,6 +4306,21 @@ async function loadLatestRun() {
   }
 }
 
+/* 13 · 15:05行情快照（ADAPT_OUR_SECTIONS_V1）：只读 site/intraday.json；文件缺失/
+   取数失败时 state.intraday 为 null，渲染走 NOT_READY，不冒充、不阻塞其余节。
+   文案按 ChatGPT 2026-12-04 裁定 §3 冻结：不称「盘中」「实时」，只标快照生成
+   时间，不声称全部价格均为该时刻实际成交价；Top10 表须明示所用名单日期。 */
+async function loadIntraday() {
+  try {
+    const res = await fetch(`${SITE_BASE}intraday.json`, { cache: "no-cache" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    state.intraday = (data && data.kind === "intraday") ? data : null;
+  } catch (_) {
+    state.intraday = null;
+  }
+}
+
 /* ============ 结算窗口表 + 多窗口曲线（PRD 1.1 / 1.2）============
    全部数字现场取 state.summary.settlement 与 trade_date，不写死期数、日期与数值；
    settlement 缺失时窗口表留空、曲线说明与不足提示留空，不崩。 */
@@ -4288,7 +4355,18 @@ function fmtMeanExcess(v) {
   return n === null ? null : `${n > 0 ? "+" : ""}${n.toFixed(2)}%`;
 }
 
+/* 02 提示里的 T+1 已结算期数：运行时按账本现场取（settlement.windows 的
+   T+1 settled_n），与 #settle-sample-note、#trend-note 同口径；不得写死。
+   字典里的 {n1} 占位由这里填，语言切换后 refreshAllViews 会重跑本函数。 */
+function renderSec2Hint() {
+  const el = document.querySelector('[data-i18n-html="sec2_hint"]');
+  if (!el) return;
+  const n1 = finiteNum(settleWinMeta(1).settled_n);
+  el.innerHTML = t("sec2_hint", { n1: n1 === null ? "–" : n1 });
+}
+
 function renderSettlementWindows() {
+  renderSec2Hint();
   const el = $("settle-windows");
   if (!el) return;
   const st = state.summary && state.summary.settlement;
@@ -4397,6 +4475,10 @@ function renderOurLegend(legendWindows, lines) {
     const col = drawn[id] || `var(--s${(i % 12) + 1})`;
     const focused = state.trendFocus === id;
     if (lw.pts.length < 2) return `<button type="button" class="legend-btn" disabled title="已结算样本不足（当前 ${lw.pts.length} 期，至少 2 期后绘线）"><i style="background:${col};color:${col}"></i><span>T+${lw.w}（已结算样本不足）</span></button>`;
+    // 仅一条线可画时禁用聚焦开关：聚焦是“单独看一条线”，只有一条线时
+    // 点击无任何可见变化（线上自查 2026-12-04 误以为开关失灵）；至少两条
+    // 线后自动恢复可用。窗口表已结算期数不受影响。
+    if (lines.length === 1) return `<button type="button" class="legend-btn" disabled title="当前只有 T+${lw.w} 一条线可画，至少两条线后可点击图例单独看一条线"><i style="background:${col};color:${col}"></i><span>T+${lw.w}（仅一条线）</span></button>`;
     return `<button type="button" class="legend-btn${focused ? " focused" : ""}" data-id="${esc(id)}"><i style="background:${col};color:${col}"></i><span>T+${lw.w}</span></button>`;
   }).join("");
   lg.querySelectorAll("button.legend-btn[data-id]").forEach((btn) => {
@@ -4528,7 +4610,13 @@ function renderOurLimitUp() {
   const ml = lu.main_line || null;
   const mainLineHtml = ml
     ? `<div class="small" style="margin-bottom:8px;">当日主线：<b>${esc(ml.name)}</b> · ${esc(ml.count)} 只涨停 · 龙头 ${esc(ml.leader_name)}（${esc(ml.leader_code)}，${esc(ml.leader_boards)}板）</div>`
-    : `<div class="small dim" style="margin-bottom:8px;">当日主线暂未核实（概念映射未就绪）。</div>`;
+    : `<div class="small dim" style="margin-bottom:8px;">当日主线暂未核实。</div>`;
+  // 概念前五（B 组，SITE_DATA_V11 起公开）：题材概念按当日涨停家数取前五。
+  const topConcepts = lu.top_concepts || [];
+  const topMax = topConcepts.reduce((m, c) => Math.max(m, finiteNum(c.count) ?? 0), 0);
+  const topHtml = topConcepts.length
+    ? `<div class="our-sub">${esc(t("our_top_concepts"))}</div>${ourBarList(topConcepts.map((c) => ({ name: c.name, value: c.count })), topMax, (v) => `${finiteNum(v) ?? 0}只`)}`
+    : "";
   const maxCnt = boards.reduce((m, b) => Math.max(m, finiteNum(b.count) ?? 0), 0);
   const boardList = (list) => ourBarList(list.map((b) => ({ name: b.industry, value: b.count })), maxCnt, (v) => `${finiteNum(v) ?? 0}`);
   const maxLad = ladder.reduce((m, l) => Math.max(m, finiteNum(l.count) ?? 0), 0);
@@ -4539,8 +4627,7 @@ function renderOurLimitUp() {
   const stockHead = `<tr><th class="l">代码</th><th class="l">名称</th><th>连板</th><th class="l">板块</th><th class="col-sec">首次封板</th><th>涨跌幅</th><th>最新价</th><th class="col-sec">封板资金（元）</th></tr>`;
   const stockRow = (s) => `<tr><td class="mono">${esc(s.code)}</td><td class="l">${esc(s.name)}</td><td class="mono">${esc(s.limit_boards)}板</td><td class="l">${esc(s.industry)}</td><td class="mono col-sec">${esc(s.first_limit_time)}</td><td>${ourPctNum(s.change_pct)}</td><td class="mono">${num(s.price, 2)}</td><td class="mono col-sec">${ourMoney(s.sealed_funds)}</td></tr>`;
   const stockDetail = (s) => {
-    // B 组已 gated（SITE_DATA_V8）：公开 JSON 里无 concepts/reason 键时
-    // 不渲染明细行；授权闭合、字段恢复后自动恢复显示。
+    // B 组（SITE_DATA_V11 起公开）：无 concepts/reason 键时不渲染明细行。
     if (!("concepts" in s) && !("reason" in s)) return "";
     const chips = (s.concepts || []).map((c) => `<span class="badge">${esc(c)}</span>`).join(" ");
     const leaderBadge = (ml && s.code === ml.leader_code) ? `<span class="badge warn">龙头</span> ` : "";
@@ -4553,12 +4640,13 @@ function renderOurLimitUp() {
     ? `<details class="our-more"><summary>${esc(t("our_rest_boards", { n: boards.length - 10 }))}</summary>${boardList(boards.slice(10))}</details>` : "";
   const restStocks = stocks.length > 12
     ? `<details class="our-more"><summary>${esc(t("our_rest_stocks", { n: stocks.length - 12 }))}</summary>${stocksTbl(stocks.slice(12))}</details>` : "";
-  // B 组已 gated（SITE_DATA_V8）：有概念/理由字段时才在注脚里提及。
+  // B 组（SITE_DATA_V11 起公开）：有概念/理由字段时在注脚里提及口径。
   const hasB = stocks.some((s) => ("concepts" in s) || ("reason" in s));
   const luNoteB = hasB ? "概念标签为概念板块成分归属；入选理由逐只核实，未核实的写“未核实”，不构成选股信号。" : "";
   el.innerHTML = `<div class="panel our-panel">
     <div class="small dim">共 ${esc(lu.count)} 只 · ${esc(lu.trade_date)} 收盘涨停池。</div>
     ${mainLineHtml}
+    ${topHtml}
     <div class="our-sub">${esc(t("our_ladder"))}</div>${ladderHtml}
     <div class="our-sub">${esc(t("our_lu_boards"))}</div>${boardList(boards.slice(0, 10))}${restBoards}
     <div class="our-sub">${esc(t("our_lu_stocks"))}</div>${stocksTbl(stocks.slice(0, 12))}${restStocks}
@@ -4599,7 +4687,7 @@ function renderOurSectors() {
     <div class="our-sub">${esc(t("our_sec_top"))}</div>${list(top5)}
     <div class="our-sub">${esc(t("our_sec_bottom"))}</div>${list(bottom5)}
     <div class="our-note">跌幅榜按生产源原始顺序展示，跌幅最大者位于末位。</div>
-    <div class="our-note">仅供参考的上下文：行业涨跌不构成选股信号，不影响 Top10 得分与 V2 仓位。概念板块与成分股暂未接入。</div>
+    <div class="our-note">仅供参考的上下文：行业涨跌不构成选股信号，不影响 Top10 得分与 V2 仓位。概念归属见「今日涨停」：每只涨停股带概念标签，另有当日主线与概念前五。</div>
     <div class="our-note">来源：同花顺板块日线（每天 07:30 取上一交易日数据）。</div></div>`;
 }
 
@@ -4820,6 +4908,53 @@ function renderOurHealth() {
   el.innerHTML = html;
 }
 
+function renderOurIntraday() {
+  const el = $("our-intraday-body");
+  if (!el) return;
+  const day = state.ourDay;
+  if (!day) { el.innerHTML = `<div class="empty">${esc(t("our_loading"))}</div>`; return; }
+  const intra = state.intraday || null;
+  /* 只展示与当前查看日同一交易日的快照；日期对不上（回看历史日、快照未生成）
+     一律 NOT_READY，不拿旧快照冒充当日。 */
+  if (!intra || intra.status !== "READY" || intra.kind !== "intraday" || intra.trade_date !== day.trade_date) {
+    el.innerHTML = `<div class="panel our-panel"><div class="empty">${esc(t("our_intraday_not_ready", { d: day.trade_date }))}</div></div>`;
+    return;
+  }
+  const stocks = intra.limit_up_stocks || [];
+  const top10 = intra.top10_live || [];
+  const stockHead = `<tr><th class="l">代码</th><th class="l">名称</th><th>连板</th><th class="l">板块</th><th class="col-sec">首次封板</th><th>涨跌幅</th><th>快照价格</th><th class="col-sec">封板资金（元）</th></tr>`;
+  const stockRow = (s) => `<tr class="intra-lu-row"><td class="mono">${esc(s.code)}</td><td class="l">${esc(s.name)}</td><td class="mono">${esc(s.limit_boards)}板</td><td class="l">${esc(s.industry)}</td><td class="mono col-sec">${esc(s.first_limit_time)}</td><td>${ourPctNum(s.change_pct)}</td><td class="mono">${num(s.price, 2)}</td><td class="mono col-sec">${ourMoney(s.sealed_funds)}</td></tr>`;
+  const stocksTbl = (list) => `<div class="panel scroll"><table class="compact-tbl">${stockHead}${list.map(stockRow).join("")}</table></div>`;
+  const restStocks = stocks.length > 12
+    ? `<details class="our-more"><summary>${esc(t("our_rest_stocks", { n: stocks.length - 12 }))}</summary>${stocksTbl(stocks.slice(12))}</details>` : "";
+  /* 快照价格/涨跌幅不展示：live_price 及派生 change_pct 的公开使用权限未闭合
+     （ChatGPT 2026-12-04 22:26 裁定，BLOCKED _ PUBLIC）；Top10 表只列
+     代码/名称/参考价（已批准字段），价格列位置改放裁定空态文案。授权闭合
+     前不得恢复价格列，哪怕本地 intraday.json 里有值。 */
+  const top10Rows = top10.map((r) => `<tr class="intra-top10-row"><td class="mono">${esc(r.code)}</td><td class="l">${esc(r.name)}</td><td class="mono">${ourMoney(r.ref_price)}</td></tr>`).join("");
+  /* 名单日期：只认快照文件自带的 top10_list_date；缺失时明示未记录，
+     绝不拿快照交易日冒充名单日期（2026-12-04 份快照用的就是 12-03 名单）。 */
+  const listDate = intra.top10_list_date || null;
+  const listDateHtml = listDate
+    ? `<div class="small">${esc(t("our_intraday_list_date", { d: listDate }))}</div>`
+    : `<div class="small">${esc(t("our_intraday_list_date_missing"))}</div>`;
+  const top10Html = `<div class="our-sub">${esc(t("our_intraday_top10"))}（${top10.length}/10 · ${esc(intra.top10_status || "—")}）</div>`
+    + listDateHtml
+    + (top10.length
+      ? `<div class="panel scroll"><table class="compact-tbl"><tr><th class="l">代码</th><th class="l">名称</th><th>参考价</th></tr>${top10Rows}</table></div>`
+        + `<div class="empty">${esc(t("our_intraday_live_blocked"))}</div>`
+      : `<div class="empty">${esc(t("our_intraday_top10_empty"))}</div>`);
+  /* 快照生成时间：只标文件生成时间（去 CST 后缀、补北京时间），不声称
+     全部价格均为该时刻实际成交价。 */
+  const genTime = String(intra.generated_at || "").replace(/\s*CST\s*$/, "");
+  el.innerHTML = `<div class="panel our-panel">
+    <div class="small dim">共 ${esc(intra.count)} 只涨停 · 快照生成时间：${esc(genTime)}（北京时间）。</div>
+    <div class="our-note">${esc(t("our_intraday_disclaimer"))}</div>
+    <div class="our-sub">${esc(t("our_intraday_lu_title"))}</div>${stocksTbl(stocks.slice(0, 12))}${restStocks}
+    ${top10Html}
+    <div class="our-note">来源：${esc(intra.source || "")}。</div></div>`;
+}
+
 function renderOurSections() {
   initOurSectionsEvents();
   renderOurNews();
@@ -4829,6 +4964,7 @@ function renderOurSections() {
   renderOurAccount();
   renderOurLedger();
   renderOurHealth();
+  renderOurIntraday();
 }
 
 function initOurSectionsEvents() {
@@ -4895,6 +5031,7 @@ async function init() {
   });
   syncReportLinks();
   await loadLatestRun();
+  await loadIntraday();
   renderOurSections();
 
   renderMetaAndKpis();
