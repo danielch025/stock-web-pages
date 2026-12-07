@@ -894,6 +894,17 @@ details.our-more summary:hover { color: var(--ink); }
     </div>
   </section>
 
+  <!-- G3 · 排名历史（ChatGPT 2026-12-04 裁定 E 修订版） -->
+  <section id="rankhistory-section" class="our-sec">
+    <div class="sec-head">
+      <div>
+        <h2><span data-i18n="sec_rankhistory_title">排名历史</span></h2>
+        <p class="sec-hint" data-i18n="sec_rankhistory_hint">每天的 10 只名单里，每只股票最近几期排第几名、是升了还是降了、从候补池进来的还是掉出去的。</p>
+      </div>
+    </div>
+    <div id="our-rankhistory-body"><div class="empty" data-i18n="loading">加载中</div></div>
+  </section>
+
   <!-- 05 · AI Attribution & Pattern Radar -->
   <section id="track-comparison-section">
     <div class="sec-head">
@@ -1116,6 +1127,8 @@ const I18N = {
     sec13_title: "15:05行情快照",
     sec13_badge: "非日终冻结数据",
     sec13_hint: "下午 3 点 05 分收盘后拍的一张行情快照：那会儿涨停的有几只、当天 Top10 名单是哪些；Top10 当时多少钱暂不展示（数据来源的公开使用权限待确认）。只是看看，不会因为它改名单、改仓位，也不会改收盘后的正式数据。",
+    sec_rankhistory_title: "排名历史",
+    sec_rankhistory_hint: "每天的 10 只名单里，每只股票最近几期排第几名、是升了还是降了、从候补池进来的还是掉出去的。",
     details_pat_title: "A 股无状态形态雷达命中（20 日迷你 K 线）",
     details_pat_hint: "未通过 250 日 <code>next_open</code> 严苛门槛（N ≥ 200、扣 25bp 净超额 > 0%、同日跑赢全A等权、H1/H2 各 ≥15d 且 ≥30 样本同号正超额、Newey-West t ≥ 1.96 且 BH-FDR q ≤ 0.05）的形态一律置灰标 <code>experimental</code>，仅作研究观察。",
     details_replay_title: "250 日 next_open 形态回放、聚日稳定性与切片验证",
@@ -1321,6 +1334,12 @@ const I18N = {
     our_intraday_list_date_missing: "名单日期：未记录（本快照未记录所用名单日期，不以当日名单名义展示）。",
     our_intraday_top10_empty: "Top10观察名单快照行情暂不可用（DATA_NOT_READY）。",
     our_intraday_live_blocked: "快照行情暂未开放展示，数据来源的公开使用权限待确认。",
+    our_rankhistory_title_fmt: "排名历史（最近{n}期：{a}～{b}）",
+    our_rankhistory_sub: "名次取自当日原始评分排名。1–10为Top10名次，11–30为候补池名次。同池比较显示排名升降，跨池比较显示入选状态变化。历史不倒填、不编造。",
+    our_rankhistory_note: "本表仅展示所选日期Top10的10只股票，最多回看最近10期。未列入前30仅表示未出现在当日Top10与候补池中，不代表其实际排名或硬过滤状态。",
+    our_rankhistory_few: "排名历史需至少2期days数据，当前仅{n}期，不展示。",
+    our_rankhistory_change: "窗口首期→本期",
+    our_rankhistory_no_top10: "当日 Top10 未生成（DATA_NOT_READY）。",
     st_untradable: "不可成交",
     st_untradable_title: "次日一字涨停无法成交",
     st_nodata: "无数据",
@@ -1448,6 +1467,8 @@ const I18N = {
     sec13_title: "15:05 Market Snapshot",
     sec13_badge: "Not end-of-day frozen data",
     sec13_hint: "A snapshot taken after the 3:05 pm close: how many stocks were at their daily limit then, and which stocks were on the day's Top10 list. The Top10 snapshot prices are not shown yet (the public-use permission for the data source is pending confirmation). Just for looking — it never changes the pick list, the position, or the official close data.",
+    sec_rankhistory_title: "Rank History",
+    sec_rankhistory_hint: "For each of the day's 10 picks: where it ranked over the last few periods — up or down, promoted from the watch pool or dropped out of the Top10.",
     details_pat_title: "CN Stateless Pattern Radar Hits (20-Day Mini K-Line)",
     details_pat_hint: "Patterns below the strict 250-day <code>next_open</code> graduation gate (matched N ≥ 200, net excess > 0% after 25bp, matched-day alpha over All-A EW, H1/H2 ≥15d and ≥30 samples positive, Newey-West t ≥ 1.96, and BH-FDR q ≤ 0.05) stay muted as <code>experimental</code>.",
     details_replay_title: "250-Day next_open Replay, Clustered Stability & Regime Slices",
@@ -1653,6 +1674,12 @@ const I18N = {
     our_intraday_list_date_missing: "List date: not recorded (this snapshot does not record which list date it used; it is not presented as the current day's list).",
     our_intraday_top10_empty: "Top10 watchlist snapshot prices unavailable (DATA_NOT_READY).",
     our_intraday_live_blocked: "Snapshot prices are not yet available for public display; the public-use permission for the data source is pending confirmation.",
+    our_rankhistory_title_fmt: "Rank History (last {n} periods: {a}–{b})",
+    our_rankhistory_sub: "Ranks come from each day's original score ranking. 1–10 are Top10 ranks, 11–30 are watch-pool ranks. Same-pool comparisons show rank moves; cross-pool comparisons show changes in selection status. History is never backfilled or invented.",
+    our_rankhistory_note: "This table shows only the 10 stocks in the selected date's Top10, looking back at most 10 periods. “Not in the top 30” only means the stock appeared in neither that day's Top10 nor its watch pool; it is not its actual rank or a hard-filter status.",
+    our_rankhistory_few: "Rank history needs at least 2 periods of days data; only {n} available, not shown.",
+    our_rankhistory_change: "First → latest in window",
+    our_rankhistory_no_top10: "Today's Top10 was not generated (DATA_NOT_READY).",
     st_untradable: "Blocked",
     st_untradable_title: "Next-open one-price limit-up untradable",
     st_nodata: "N/A",
@@ -1780,6 +1807,8 @@ const I18N = {
     sec13_title: "15時05分相場スナップショット",
     sec13_badge: "日次確定データではありません",
     sec13_hint: "15時05分の引け後に撮った相場スナップショット。その時点でストップ高だった銘柄の数と、当日のTop10リストの銘柄。Top10のそのときの価格はまだ表示できません（データソースの公開利用許諾は確認中です）。見るためのもので、選定リストやポジション、引け後の正式データを変えることはありません。",
+    sec_rankhistory_title: "順位履歴",
+    sec_rankhistory_hint: "当日の10銘柄それぞれについて、直近数期で何位だったか、上がったか下がったか、候補プールから入ったか、Top10から外れたかを示します。",
     details_pat_title: "中国 A 株 ステートレスパターン検出（20日ミニローソク足）",
     details_pat_hint: "250日 <code>next_open</code> 厳格基準（一致標本 ≥ 200、25bp 控除後純超過 > 0%、同日全A等重超過、H1/H2 各 ≥15日かつ ≥30標本同符号正超過、Newey-West t ≥ 1.96 かつ BH-FDR q ≤ 0.05）未達のパターンは <code>experimental</code> としてグレー表示されます。",
     details_replay_title: "250日 next_open リプレイ・日別安定性・局面別スライス検証",
@@ -1985,6 +2014,12 @@ const I18N = {
     our_intraday_list_date_missing: "リスト日付：未記録（本スナップショットは使用したリストの日付を記録していません。当日リストとして表示しません）。",
     our_intraday_top10_empty: "Top10観察リストのスナップショット相場は利用できません（DATA_NOT_READY）。",
     our_intraday_live_blocked: "スナップショット相場はまだ公開表示できません。データソースの公開利用許諾は確認中です。",
+    our_rankhistory_title_fmt: "順位履歴（直近{n}期：{a}～{b}）",
+    our_rankhistory_sub: "順位は当日の元のスコア順位です。1～10位はTop10の順位、11～30位は候補プールの順位です。同じプール内の比較は順位の変動、プールをまたぐ比較は選定ステータスの変化を示します。履歴の補填や捏造はしません。",
+    our_rankhistory_note: "この表は選択した日付のTop10の10銘柄のみを示し、最大で直近10期までさかのぼります。「上位30位に入っていない」は、当日のTop10にも候補プールにも現れなかったことのみを意味し、実際の順位やハードフィルターの状態を表すものではありません。",
+    our_rankhistory_few: "順位履歴には最低2期分のdaysデータが必要です。現在は{n}期しかないため表示しません。",
+    our_rankhistory_change: "ウィンドウ初回→当期",
+    our_rankhistory_no_top10: "当日のTop10は生成されませんでした（DATA_NOT_READY）。",
     st_untradable: "取引不可",
     st_untradable_title: "翌寄付ストップ高のため約定不可",
     st_nodata: "データなし",
@@ -2146,6 +2181,7 @@ const state = {
   dayCache: {},
   currentDay: null,
   dayReqId: 0,
+  rankHistoryReqId: 0,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -4955,6 +4991,125 @@ function renderOurIntraday() {
     <div class="our-note">来源：${esc(intra.source || "")}。</div></div>`;
 }
 
+
+/* G3 排名历史（2026-12-04，ChatGPT 裁定 E 修订版；自 workbench/staging 移植，
+   逻辑与 workbench/index.html 的 renderRankHistory 一致，只改挂载方式）：
+   只读已载入的 state.ourDayCache（各日 days JSON）与 summary.available_trade_dates；
+   名次取当日 Top10 名次，未进 Top10 取候补池名次（11–30），逐格标注来源；
+   窗口为截至所选日期的最近 10 期（不足 10 期如实写期数，不足 2 期不展示）；
+   不新增公开字段，不改原始排名，不倒填、不编历史。 */
+function rankStateOnDate(d, code) {
+  if (!d) return { state: "missing" };
+  var top = d.top10 || {};
+  var pool = d.watch_pool || {};
+  var picks = top.picks;
+  var items = pool.items;
+  var topOk = Array.isArray(picks) && picks.length === 10;
+  var poolOk = Array.isArray(items) && typeof pool.count === "number" && items.length === pool.count;
+  if (!topOk || !poolOk) return { state: "unavailable" };
+  var i;
+  for (i = 0; i < picks.length; i++) { if (picks[i].code === code) return { state: "top10", rank: picks[i].rank }; }
+  for (i = 0; i < items.length; i++) { if (items[i].code === code) return { state: "pool", rank: items[i].rank }; }
+  return { state: "absent" };
+}
+function rankCellText(s) {
+  if (s.state === "top10") return String(s.rank);
+  if (s.state === "pool") return s.rank + "（候补）";
+  if (s.state === "absent") return "未列入前30";
+  if (s.state === "missing") return "数据缺失";
+  return "排名不可用";
+}
+function rankDeltaText(firstRank, lastRank) {
+  var dv = firstRank - lastRank;
+  return dv === 0 ? "—" : (dv > 0 ? "↑" + dv : "↓" + (-dv));
+}
+function rankChangeText(first, last) {
+  if (first.state === "missing" || first.state === "unavailable" ||
+      last.state === "missing" || last.state === "unavailable") return "—";
+  if (first.state === "top10" && last.state === "top10") return rankDeltaText(first.rank, last.rank);
+  if (first.state === "pool" && last.state === "pool") return rankDeltaText(first.rank, last.rank);
+  if (first.state === "pool" && last.state === "top10") return "由候补入选";
+  if (first.state === "top10" && last.state === "pool") return "跌出前10，进入候补";
+  if (first.state === "absent" && last.state === "top10") return "由未列入前30转为入选";
+  if (first.state === "absent" && last.state === "pool") return "进入候补池";
+  return "—";
+}
+function rankHistoryWindow(day, daysMap, ctx) {
+  var cutoff = (day && day.trade_date) || "";
+  var avail = (ctx && ctx.availableDates && ctx.availableDates.length)
+    ? ctx.availableDates.slice() : Object.keys(daysMap || {});
+  var dates = avail.filter(function (d) { return d <= cutoff; }).sort();
+  return dates.slice(-10);
+}
+function renderRankHistory(day, daysMap, ctx) {
+  var picks = (day.top10 && day.top10.picks) || [];
+  var dates = rankHistoryWindow(day, daysMap, ctx);
+  if (dates.length < 2) {
+    return '<div class="panel our-panel"><div class="our-sub" style="margin-top:0;">' + esc(t("sec_rankhistory_title")) + '</div>' +
+      '<p class="empty">' + esc(t("our_rankhistory_few", { n: dates.length })) + '</p></div>';
+  }
+  if (!picks.length) {
+    return '<div class="panel our-panel"><div class="our-sub" style="margin-top:0;">' + esc(t("sec_rankhistory_title")) + '</div>' +
+      '<p class="empty">' + esc(t("our_rankhistory_no_top10")) + '</p></div>';
+  }
+  var html = '<div class="panel our-panel"><div class="our-sub" style="margin-top:0;">' +
+    esc(t("our_rankhistory_title_fmt", { n: dates.length, a: dates[0], b: dates[dates.length - 1] })) + '</div>' +
+    '<p class="small dim">' + esc(t("our_rankhistory_sub")) + '</p>' +
+    '<div class="panel scroll"><table class="compact-tbl"><tr><th class="l">代码</th><th class="l">名称</th>';
+  dates.forEach(function (d, di) {
+    var midCls = (dates.length >= 3 && di > 0 && di < dates.length - 1) ? ' class="col-sec"' : "";
+    html += "<th" + midCls + ">" + esc(d.slice(5)) + "</th>";
+  });
+  html += '<th class="l">' + esc(t("our_rankhistory_change")) + '</th></tr>';
+  picks.forEach(function (p) {
+    var states = dates.map(function (d) { return rankStateOnDate(daysMap[d], p.code); });
+    html += '<tr><td class="mono">' + esc(p.code) + '</td><td class="l">' + esc(p.name) + '</td>';
+    states.forEach(function (s, si) {
+      var midCls = (dates.length >= 3 && si > 0 && si < dates.length - 1) ? ' class="mono col-sec"' : ' class="mono"';
+      html += "<td" + midCls + ">" + esc(rankCellText(s)) + "</td>";
+    });
+    html += '<td class="mono">' + esc(rankChangeText(states[0], states[states.length - 1])) + '</td></tr>';
+  });
+  html += '</table></div>' +
+    '<p class="our-note">' + esc(t("our_rankhistory_note")) + '</p></div>';
+  return html;
+}
+
+/* G3 窗口加载器：按当前查看日（state.ourDay.trade_date）算窗口
+   （available_trade_dates 中 ≤ 截止日的最近 10 期；summary 缺失时回退到
+   Object.keys(state.ourDayCache)），把窗口内未缓存的 days JSON fetch 进
+   state.ourDayCache；缺失/失败记为该日期“数据缺失”（rankStateOnDate(undefined)
+   → missing），不崩、不编造、不阻塞其余节。 */
+async function loadOurRankHistoryDays(cutoff) {
+  state.ourDayCache = state.ourDayCache || {};
+  var avail = (state.summary && Array.isArray(state.summary.available_trade_dates) && state.summary.available_trade_dates.length)
+    ? state.summary.available_trade_dates.slice() : Object.keys(state.ourDayCache);
+  var dates = avail.filter(function (d) { return d <= cutoff; }).sort().slice(-10);
+  await Promise.all(dates.map(async function (d) {
+    if (state.ourDayCache[d]) return;
+    try {
+      var res = await fetch(`${SITE_BASE}days/${d}.json`, { cache: "no-cache" });
+      if (res.ok) state.ourDayCache[d] = await res.json();
+    } catch (_) { /* 缺失则该日保持未缓存，渲染为“数据缺失”，不阻塞 */ }
+  }));
+  return dates;
+}
+
+async function renderOurRankHistory() {
+  const el = $("our-rankhistory-body");
+  if (!el) return;
+  const day = state.ourDay;
+  if (!day) { el.innerHTML = `<div class="empty">${esc(t("our_loading"))}</div>`; return; }
+  const reqId = ++state.rankHistoryReqId;
+  const cutoff = day.trade_date || "";
+  await loadOurRankHistoryDays(cutoff);
+  if (reqId !== state.rankHistoryReqId) return;
+  if (!state.ourDay || state.ourDay.trade_date !== cutoff) return;
+  const avail = (state.summary && Array.isArray(state.summary.available_trade_dates) && state.summary.available_trade_dates.length)
+    ? state.summary.available_trade_dates.slice() : null;
+  el.innerHTML = renderRankHistory(day, state.ourDayCache || {}, { availableDates: avail });
+}
+
 function renderOurSections() {
   initOurSectionsEvents();
   renderOurNews();
@@ -4965,6 +5120,7 @@ function renderOurSections() {
   renderOurLedger();
   renderOurHealth();
   renderOurIntraday();
+  renderOurRankHistory();
 }
 
 function initOurSectionsEvents() {
