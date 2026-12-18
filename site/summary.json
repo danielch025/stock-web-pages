@@ -1,6 +1,6 @@
 {
- "trade_date": "2026-12-16",
- "generated_at": "2026-12-16 21:52:42 CST",
+ "trade_date": "2026-12-17",
+ "generated_at": "2026-12-18 23:55:02 CST",
  "data_version": "SITE_DATA_V11",
  "baseline": "BASELINE_V1",
  "baseline_frozen_date": "2026-12-02",
@@ -10,17 +10,17 @@
    "version": "MONITOR_V1"
   },
   "/home/hatch/workspace/goals/a/hidden_files/v3/data/daily_hs300.csv": {
-   "sha256": "12c4dd9523144e6b"
+   "sha256": "e9f70075239822ca"
   },
   "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_picks_ledger.jsonl": {
-   "sha256": "a276abc95ebb50fc"
+   "sha256": "caffd9f9e8672cfc"
   },
-  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_picks_2026-12-16.json": {
-   "sha256": "7a52b00fb8cbffe4",
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_picks_2026-12-17.json": {
+   "sha256": "8ec3eacc442d1d56",
    "version": "DAILY_PICKS_V1"
   },
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/account_ledger.jsonl": {
-   "sha256": "72967097de971012",
+   "sha256": "559ea0447da9be6a",
    "version": "REAL_RULES_V3.1"
   },
   "/home/hatch/workspace/goals/a/hidden_files/paper_account/holdings.csv": {
@@ -43,17 +43,17 @@
    "version": "REAL_RULES_V3.1"
   },
   "data_layer/data_status.json": {
-   "sha256": "d92cbf88aa627f96"
+   "sha256": "89bb71d14a1a3dcf"
   },
   "baseline/BASELINE_V1/cost_policy_v1.json": {
    "sha256": "f536cb7ae8736478",
    "version": "cost_policy_v1"
   },
-  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_news_2026-12-16.json": {
-   "sha256": "28bec11d9ba51d0c"
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_news_2026-12-17.json": {
+   "sha256": "a1a9f9e66df3af7f"
   },
-  "/home/hatch/workspace/goals/a/hidden_files/monitor/zt_pool_2026-12-16.csv": {
-   "sha256": "63ae0b4c7e914102"
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/zt_pool_2026-12-17.csv": {
+   "sha256": "89fd8623fab8237a"
   },
   "data/limit_up_concept_map.json": {
    "sha256": "c448f385c0b64ecb"
@@ -61,50 +61,56 @@
   "data/limit_up_reasons.json": {
    "sha256": "b686b1262a6d34f4"
   },
-  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_boards_2026-12-15.json": {
-   "sha256": "e812acc2cc16790a"
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_boards_2026-12-17.json": {
+   "sha256": "54b629488086dd2e"
   }
  },
  "status": "OK",
  "v2": {
-  "date": "2026-12-16",
-  "close": 3995.2,
-  "mom20": 0.0029,
-  "vol20_ann": 0.1864,
+  "date": "2026-12-17",
+  "close": 3992.54,
+  "mom20": 0.0019,
+  "vol20_ann": 0.1865,
   "position_next_day": 1.0,
   "position_next_day_pct": "100%",
   "position_word": "满仓"
  },
  "top10_summary": {
   "count": 10,
-  "eligible": 2152,
+  "eligible": 2146,
   "head_code": "600345",
   "head_name": "长江通信",
-  "head_score": 1.512,
-  "head_ref_price": 34.65,
+  "head_score": 1.503,
+  "head_ref_price": 36.05,
   "change_summary": {
    "new": 0,
-   "returning": 1,
-   "continuing": 9
+   "returning": 2,
+   "continuing": 8
   },
-  "change_note": "新加入 0 只、回归 1 只、延续 9 只（与上一期 Top10 对比）",
+  "change_note": "新加入 0 只、回归 2 只、延续 8 只（与上一期 Top10 对比）",
   "dropped_out": [
    {
-    "name": "北京人力",
-    "code": "600861",
-    "rank": 9,
+    "name": "艾比森",
+    "code": "300389",
+    "rank": 7,
+    "hard_filtered": false
+   },
+   {
+    "name": "安徽合力",
+    "code": "600761",
+    "rank": 10,
     "hard_filtered": false
    }
   ]
  },
  "account_summary": {
   "version": "REAL_RULES_V3.1",
-  "total_value": 10161.28,
-  "daily_pnl": 17.9,
-  "cum_return": 0.0161,
+  "total_value": 10302.18,
+  "daily_pnl": 140.9,
+  "cum_return": 0.0302,
   "cash": 5534.58,
-  "stock_value": 3465.0,
-  "alloc_value": 1161.7
+  "stock_value": 3605.0,
+  "alloc_value": 1162.6
  },
  "cost_policy": {
   "policy_id": "cost_policy_v1",
@@ -127,11 +133,11 @@
   "p1": {
    "data_version": "DATA_V1-收尾",
    "as_of_date": "2026-12-01",
-   "review": "中期复验部分通过（B1 合并环境待 10 日窗口验证）；10 日采集中（12-02～12-15），P2 未启动",
+   "review": "中期复验部分通过（B1 合并环境待 10 日窗口验证）；10 日采集中（12-02～12-28），P2 未启动",
    "ten_day_test": {
     "status": "进行中",
     "done": 3,
-    "window": "2026-12-02..2026-12-24"
+    "window": "2026-12-02..2026-12-28"
    },
    "reconciliation_first_edition": {
     "cells": 99,
@@ -142,7 +148,7 @@
    }
   },
   "daily_collection": {
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "status": "DATA_NOT_READY",
    "sources": {
     "tdx": {
@@ -166,28 +172,28 @@
     "blocked_cells": [],
     "warn_cells": []
    },
-   "coverage_note": "10 日前瞻采集窗口外（2026-12-02～12-15），无当日采集记录"
+   "coverage_note": "10 日前瞻采集窗口外（2026-12-02～12-28），无当日采集记录"
   }
  },
  "settlement": {
   "status": "PARTIAL",
-  "as_of": "2026-12-16",
-  "generated_at": "2026-12-16 21:52:42 CST",
+  "as_of": "2026-12-17",
+  "generated_at": "2026-12-18 23:55:02 CST",
   "strategy": "我方 Top10（质量+价值）",
   "windows": [
    {
     "window": 1,
-    "settled_n": 13,
-    "win_rate_excess": 0.8461538461538461,
-    "win_rate_abs": 0.6153846153846154,
-    "mean_excess": 0.7536
+    "settled_n": 14,
+    "win_rate_excess": 0.8571428571428571,
+    "win_rate_abs": 0.6428571428571429,
+    "mean_excess": 0.7843
    },
    {
     "window": 5,
-    "settled_n": 8,
+    "settled_n": 9,
     "win_rate_excess": 1.0,
-    "win_rate_abs": 0.875,
-    "mean_excess": 2.8809
+    "win_rate_abs": 0.8888888888888888,
+    "mean_excess": 2.9122
    },
    {
     "window": 10,
@@ -307,6 +313,14 @@
     "top10_cum": 8.232,
     "hs300_cum": -1.7067,
     "excess_cum": 10.1112,
+    "n": 10
+   },
+   {
+    "date": "2026-12-17",
+    "window": 1,
+    "top10_cum": 9.4403,
+    "hs300_cum": -1.7722,
+    "excess_cum": 11.4147,
     "n": 10
    },
    {
@@ -532,8 +546,8 @@
    {
     "pick_date": "2026-12-03",
     "window": 10,
-    "settle_date": null,
-    "status": "pending",
+    "settle_date": "2026-12-17",
+    "status": "evidence_missing",
     "top10_ret": null,
     "hs300_ret": null,
     "excess_ret": null
@@ -703,11 +717,11 @@
    {
     "pick_date": "2026-12-10",
     "window": 5,
-    "settle_date": null,
-    "status": "pending",
-    "top10_ret": null,
-    "hs300_ret": null,
-    "excess_ret": null
+    "settle_date": "2026-12-17",
+    "status": "settled",
+    "top10_ret": 2.5551,
+    "hs300_ret": -0.6076,
+    "excess_ret": 3.1626
    },
    {
     "pick_date": "2026-12-10",
@@ -838,11 +852,11 @@
    {
     "pick_date": "2026-12-16",
     "window": 1,
-    "settle_date": null,
-    "status": "pending",
-    "top10_ret": null,
-    "hs300_ret": null,
-    "excess_ret": null
+    "settle_date": "2026-12-17",
+    "status": "settled",
+    "top10_ret": 1.1164,
+    "hs300_ret": -0.0666,
+    "excess_ret": 1.183
    },
    {
     "pick_date": "2026-12-16",
@@ -870,6 +884,42 @@
     "top10_ret": null,
     "hs300_ret": null,
     "excess_ret": null
+   },
+   {
+    "pick_date": "2026-12-17",
+    "window": 1,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-12-17",
+    "window": 5,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-12-17",
+    "window": 10,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
+   },
+   {
+    "pick_date": "2026-12-17",
+    "window": 20,
+    "settle_date": null,
+    "status": "pending",
+    "top10_ret": null,
+    "hs300_ret": null,
+    "excess_ret": null
    }
   ]
  },
@@ -884,6 +934,7 @@
   "2026-12-11",
   "2026-12-14",
   "2026-12-15",
-  "2026-12-16"
+  "2026-12-16",
+  "2026-12-17"
  ]
 }
