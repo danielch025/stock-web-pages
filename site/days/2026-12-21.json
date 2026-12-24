@@ -1,0 +1,2812 @@
+{
+ "trade_date": "2026-12-21",
+ "generated_at": "2026-12-22 17:27:13 CST",
+ "data_version": "SITE_DATA_V11",
+ "baseline": "BASELINE_V1",
+ "baseline_frozen_date": "2026-12-02",
+ "source_snapshot": {
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/monitor_ledger.jsonl": {
+   "sha256": "f32b5df5e04ca61a",
+   "version": "MONITOR_V1"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/v3/data/daily_hs300.csv": {
+   "sha256": "ca2adbfb5cdd1fb5"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_picks_ledger.jsonl": {
+   "sha256": "75938b062cdd0398"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_picks_2026-12-21.json": {
+   "sha256": "a8a0702b96d2dabb",
+   "version": "DAILY_PICKS_V1"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/account_ledger.jsonl": {
+   "sha256": "fa1cab938e12431c",
+   "version": "REAL_RULES_V3.1"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/holdings.csv": {
+   "sha256": "91041c70d5bd4a02"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/etf_holdings.csv": {
+   "sha256": "2f8124b92ceb2b1b"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/trades.jsonl": {
+   "sha256": "85f97bc92f52b64f"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/relay_ledger.jsonl": {
+   "sha256": "5775856d9f8cd024"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/relay_rules.md": {
+   "sha256": "73a56bbbed471361"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/paper_account/account_config.json": {
+   "sha256": "76b657149404e7bb",
+   "version": "REAL_RULES_V3.1"
+  },
+  "data_layer/data_status.json": {
+   "sha256": "e7a00e677a4e90d0"
+  },
+  "baseline/BASELINE_V1/cost_policy_v1.json": {
+   "sha256": "f536cb7ae8736478",
+   "version": "cost_policy_v1"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_news_2026-12-21.json": {
+   "sha256": "2a122e1f8a97d9d7"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/zt_pool_2026-12-21.csv": {
+   "sha256": "719253ab876494e9"
+  },
+  "data/limit_up_concept_map.json": {
+   "sha256": "c448f385c0b64ecb"
+  },
+  "data/limit_up_reasons.json": {
+   "sha256": "b686b1262a6d34f4"
+  },
+  "/home/hatch/workspace/goals/a/hidden_files/monitor/daily_boards_2026-12-21.json": {
+   "sha256": "b4a8ba66bf7d8636"
+  }
+ },
+ "status": "OK",
+ "v2": {
+  "date": "2026-12-21",
+  "close": 3987.46,
+  "mom20": 0.0074,
+  "vol20_ann": 0.1843,
+  "position_next_day": 1.0,
+  "position_next_day_pct": "100%",
+  "position_word": "满仓"
+ },
+ "v2_history": [
+  {
+   "date": "2026-11-27",
+   "close": 4063.06,
+   "mom20": 0.0195,
+   "vol20_ann": 0.2019,
+   "position_next_day": 1.0,
+   "position_next_day_pct": "100%",
+   "position_word": "满仓"
+  },
+  {
+   "date": "2026-11-30",
+   "close": 4114.32,
+   "mom20": 0.0242,
+   "vol20_ann": 0.2047,
+   "position_next_day": 1.0,
+   "position_next_day_pct": "100%",
+   "position_word": "满仓"
+  },
+  {
+   "date": "2026-12-01",
+   "close": 4082.27,
+   "mom20": 0.0183,
+   "vol20_ann": 0.207,
+   "position_next_day": 1.0,
+   "position_next_day_pct": "100%",
+   "position_word": "满仓"
+  },
+  {
+   "date": "2026-12-02",
+   "close": 4076.09,
+   "mom20": -0.0062,
+   "vol20_ann": 0.1899,
+   "position_next_day": 0.0,
+   "position_next_day_pct": "0%",
+   "position_word": "空仓"
+  },
+  {
+   "date": "2026-12-03",
+   "close": 4059.93,
+   "mom20": -0.013,
+   "vol20_ann": 0.19,
+   "position_next_day": 0.0,
+   "position_next_day_pct": "0%",
+   "position_word": "空仓"
+  },
+  {
+   "date": "2026-12-04",
+   "close": 4005.79,
+   "mom20": -0.012,
+   "vol20_ann": 0.189,
+   "position_next_day": 0.0,
+   "position_next_day_pct": "0%",
+   "position_word": "空仓"
+  },
+  {
+   "date": "2026-12-07",
+   "close": 3994.11,
+   "mom20": -0.0153,
+   "vol20_ann": 0.1891,
+   "position_next_day": 0.0,
+   "position_next_day_pct": "0%",
+   "position_word": "空仓"
+  },
+  {
+   "date": "2026-12-08",
+   "close": 4013.84,
+   "mom20": -0.0112,
+   "vol20_ann": 0.1901,
+   "position_next_day": 0.0,
+   "position_next_day_pct": "0%",
+   "position_word": "空仓"
+  },
+  {
+   "date": "2026-12-10",
+   "close": 4016.95,
+   "mom20": -0.0067,
+   "vol20_ann": 0.1892,
+   "position_next_day": 0.0,
+   "position_next_day_pct": "0%",
+   "position_word": "空仓"
+  },
+  {
+   "date": "2026-12-11",
+   "close": 3989.75,
+   "mom20": -0.0066,
+   "vol20_ann": 0.1892,
+   "position_next_day": 0.0,
+   "position_next_day_pct": "0%",
+   "position_word": "空仓"
+  },
+  {
+   "date": "2026-12-14",
+   "close": 3998.26,
+   "mom20": 0.0046,
+   "vol20_ann": 0.1864,
+   "position_next_day": 1.0,
+   "position_next_day_pct": "100%",
+   "position_word": "满仓"
+  },
+  {
+   "date": "2026-12-15",
+   "close": 3991.33,
+   "mom20": 0.0037,
+   "vol20_ann": 0.1865,
+   "position_next_day": 1.0,
+   "position_next_day_pct": "100%",
+   "position_word": "满仓"
+  },
+  {
+   "date": "2026-12-16",
+   "close": 3995.2,
+   "mom20": 0.0029,
+   "vol20_ann": 0.1864,
+   "position_next_day": 1.0,
+   "position_next_day_pct": "100%",
+   "position_word": "满仓"
+  },
+  {
+   "date": "2026-12-17",
+   "close": 3992.54,
+   "mom20": 0.0019,
+   "vol20_ann": 0.1865,
+   "position_next_day": 1.0,
+   "position_next_day_pct": "100%",
+   "position_word": "满仓"
+  },
+  {
+   "date": "2026-12-21",
+   "close": 3987.46,
+   "mom20": 0.0074,
+   "vol20_ann": 0.1843,
+   "position_next_day": 1.0,
+   "position_next_day_pct": "100%",
+   "position_word": "满仓"
+  }
+ ],
+ "top10": {
+  "eligible": 2120,
+  "change_summary": {
+   "new": 0,
+   "returning": 2,
+   "continuing": 8
+  },
+  "change_note": "新加入 0 只、回归 2 只、延续 8 只（与上一期 Top10 对比）",
+  "dropped_out": [
+   {
+    "name": "北京人力",
+    "code": "600861",
+    "rank": 7,
+    "hard_filtered": false
+   },
+   {
+    "name": "香农芯创",
+    "code": "300475",
+    "rank": 9,
+    "hard_filtered": false
+   }
+  ],
+  "disclaimer": "实验/观察，未经回测验证，不是买入建议",
+  "picks": [
+   {
+    "rank": 1,
+    "code": "600345",
+    "name": "长江通信",
+    "industry": "通信",
+    "score": 1.517,
+    "change": {
+     "status": "continuing",
+     "prev_rank": 1,
+     "rank_delta": 0,
+     "label": "延续 —"
+    },
+    "top_factor": "盈利收益率EP",
+    "ref_price": 35.81,
+    "buy_low": 34.74,
+    "buy_high": 36.88,
+    "stop_price": 32.23,
+    "tp1_price": 41.18,
+    "tp2_price": 46.55,
+    "q_score": 0.646,
+    "v_score": 2.562,
+    "top_module": "价值",
+    "ep": 0.1083,
+    "bp": 0.4075,
+    "roic": 24.64,
+    "roe_ttm": 0.2659,
+    "lev": 15.46,
+    "gm_vol": 7.95,
+    "amt20_wan": 29144.4,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-31"
+   },
+   {
+    "rank": 2,
+    "code": "002212",
+    "name": "天融信",
+    "industry": "计算机",
+    "score": 1.44,
+    "change": {
+     "status": "continuing",
+     "prev_rank": 2,
+     "rank_delta": 0,
+     "label": "延续 —"
+    },
+    "top_factor": "市净率倒数BP",
+    "ref_price": 7.55,
+    "buy_low": 7.32,
+    "buy_high": 7.78,
+    "stop_price": 6.79,
+    "tp1_price": 8.68,
+    "tp2_price": 9.81,
+    "q_score": -0.3,
+    "v_score": 3.527,
+    "top_module": "价值",
+    "ep": null,
+    "bp": 1.0198,
+    "roic": -4.93,
+    "roe_ttm": -0.0189,
+    "lev": 17.01,
+    "gm_vol": 4.11,
+    "amt20_wan": 81395.9,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-29"
+   },
+   {
+    "rank": 3,
+    "code": "603508",
+    "name": "思维列控",
+    "industry": "计算机",
+    "score": 1.324,
+    "change": {
+     "status": "returning",
+     "prev_rank": null,
+     "rank_delta": null,
+     "label": "回归（上次第3名）"
+    },
+    "top_factor": "盈利收益率EP",
+    "ref_price": 20.93,
+    "buy_low": 20.3,
+    "buy_high": 21.56,
+    "stop_price": 18.84,
+    "tp1_price": 24.07,
+    "tp2_price": 27.21,
+    "q_score": 1.234,
+    "v_score": 1.431,
+    "top_module": "价值",
+    "ep": 0.0702,
+    "bp": 0.5272,
+    "roic": 9.52,
+    "roe_ttm": 0.1332,
+    "lev": 6.19,
+    "gm_vol": 2.35,
+    "amt20_wan": 5317.4,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-31"
+   },
+   {
+    "rank": 4,
+    "code": "300456",
+    "name": "赛微电子",
+    "industry": "电子",
+    "score": 1.234,
+    "change": {
+     "status": "continuing",
+     "prev_rank": 4,
+     "rank_delta": 0,
+     "label": "延续 —"
+    },
+    "top_factor": "盈利收益率EP",
+    "ref_price": 26.02,
+    "buy_low": 25.24,
+    "buy_high": 26.8,
+    "stop_price": 23.42,
+    "tp1_price": 29.92,
+    "tp2_price": 33.83,
+    "q_score": 0.387,
+    "v_score": 2.25,
+    "top_module": "价值",
+    "ep": 0.0921,
+    "bp": 0.4058,
+    "roic": 20.48,
+    "roe_ttm": 0.2269,
+    "lev": 24.93,
+    "gm_vol": 10.9,
+    "amt20_wan": 95777.3,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-29"
+   },
+   {
+    "rank": 5,
+    "code": "000957",
+    "name": "中通客车",
+    "industry": "汽车",
+    "score": 1.227,
+    "change": {
+     "status": "continuing",
+     "prev_rank": 3,
+     "rank_delta": -2,
+     "label": "延续 ↓2"
+    },
+    "top_factor": "盈利收益率EP",
+    "ref_price": 9.34,
+    "buy_low": 9.06,
+    "buy_high": 9.62,
+    "stop_price": 8.41,
+    "tp1_price": 10.74,
+    "tp2_price": 12.14,
+    "q_score": 1.037,
+    "v_score": 1.455,
+    "top_module": "价值",
+    "ep": 0.0928,
+    "bp": 0.6311,
+    "roic": 10.0,
+    "roe_ttm": 0.1471,
+    "lev": 67.06,
+    "gm_vol": 2.14,
+    "amt20_wan": 8247.4,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-28"
+   },
+   {
+    "rank": 6,
+    "code": "300383",
+    "name": "光环新网",
+    "industry": "通信",
+    "score": 1.215,
+    "change": {
+     "status": "continuing",
+     "prev_rank": 5,
+     "rank_delta": -1,
+     "label": "延续 ↓1"
+    },
+    "top_factor": "市净率倒数BP",
+    "ref_price": 9.38,
+    "buy_low": 9.1,
+    "buy_high": 9.66,
+    "stop_price": 8.44,
+    "tp1_price": 10.79,
+    "tp2_price": 12.19,
+    "q_score": -0.126,
+    "v_score": 2.825,
+    "top_module": "价值",
+    "ep": null,
+    "bp": 0.7035,
+    "roic": 0.95,
+    "roe_ttm": -0.0712,
+    "lev": 38.91,
+    "gm_vol": 1.56,
+    "amt20_wan": 42924.1,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-29"
+   },
+   {
+    "rank": 7,
+    "code": "002130",
+    "name": "沃尔核材",
+    "industry": "电子",
+    "score": 1.179,
+    "change": {
+     "status": "continuing",
+     "prev_rank": 6,
+     "rank_delta": -1,
+     "label": "延续 ↓1"
+    },
+    "top_factor": "盈利收益率EP",
+    "ref_price": 13.87,
+    "buy_low": 13.45,
+    "buy_high": 14.29,
+    "stop_price": 12.48,
+    "tp1_price": 15.95,
+    "tp2_price": 18.03,
+    "q_score": 0.68,
+    "v_score": 1.776,
+    "top_module": "价值",
+    "ep": 0.065,
+    "bp": 0.4908,
+    "roic": 8.71,
+    "roe_ttm": 0.1324,
+    "lev": 38.76,
+    "gm_vol": 1.44,
+    "amt20_wan": 30419.1,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-28"
+   },
+   {
+    "rank": 8,
+    "code": "601019",
+    "name": "山东出版",
+    "industry": "传媒",
+    "score": 1.166,
+    "change": {
+     "status": "returning",
+     "prev_rank": null,
+     "rank_delta": null,
+     "label": "回归（上次第8名）"
+    },
+    "top_factor": "市净率倒数BP",
+    "ref_price": 7.21,
+    "buy_low": 6.99,
+    "buy_high": 7.43,
+    "stop_price": 6.49,
+    "tp1_price": 8.29,
+    "tp2_price": 9.37,
+    "q_score": 0.786,
+    "v_score": 1.621,
+    "top_module": "价值",
+    "ep": 0.0707,
+    "bp": 1.067,
+    "roic": 6.61,
+    "roe_ttm": 0.0663,
+    "lev": 32.56,
+    "gm_vol": 1.74,
+    "amt20_wan": 14479.8,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-31"
+   },
+   {
+    "rank": 9,
+    "code": "002611",
+    "name": "东方精工",
+    "industry": "机械设备",
+    "score": 1.159,
+    "change": {
+     "status": "continuing",
+     "prev_rank": 8,
+     "rank_delta": -1,
+     "label": "延续 ↓1"
+    },
+    "top_factor": "盈利收益率EP",
+    "ref_price": 13.69,
+    "buy_low": 13.28,
+    "buy_high": 14.1,
+    "stop_price": 12.32,
+    "tp1_price": 15.74,
+    "tp2_price": 17.8,
+    "q_score": 0.814,
+    "v_score": 1.573,
+    "top_module": "价值",
+    "ep": 0.2396,
+    "bp": 0.5429,
+    "roic": 46.31,
+    "roe_ttm": 0.4413,
+    "lev": 16.45,
+    "gm_vol": 2.93,
+    "amt20_wan": 57665.0,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-24"
+   },
+   {
+    "rank": 10,
+    "code": "002322",
+    "name": "理工能科",
+    "industry": "计算机",
+    "score": 1.156,
+    "change": {
+     "status": "continuing",
+     "prev_rank": 10,
+     "rank_delta": 0,
+     "label": "延续 —"
+    },
+    "top_factor": "盈利收益率EP",
+    "ref_price": 13.78,
+    "buy_low": 13.37,
+    "buy_high": 14.19,
+    "stop_price": 12.4,
+    "tp1_price": 15.85,
+    "tp2_price": 17.91,
+    "q_score": 0.87,
+    "v_score": 1.499,
+    "top_module": "价值",
+    "ep": 0.0588,
+    "bp": 0.554,
+    "roic": 7.33,
+    "roe_ttm": 0.1061,
+    "lev": 11.34,
+    "gm_vol": 4.25,
+    "amt20_wan": 11591.4,
+    "report_date": "2026-09-30",
+    "notice_date": "2026-10-24"
+   }
+  ]
+ },
+ "watch_pool": {
+  "count": 20,
+  "items": [
+   {
+    "rank": 11,
+    "code": "600861",
+    "name": "北京人力",
+    "score": 1.153,
+    "ref_price": 13.46
+   },
+   {
+    "rank": 12,
+    "code": "300475",
+    "name": "香农芯创",
+    "score": 1.15,
+    "ref_price": 95.79
+   },
+   {
+    "rank": 13,
+    "code": "600761",
+    "name": "安徽合力",
+    "score": 1.144,
+    "ref_price": 16.03
+   },
+   {
+    "rank": 14,
+    "code": "300389",
+    "name": "艾比森",
+    "score": 1.122,
+    "ref_price": 12.3
+   },
+   {
+    "rank": 15,
+    "code": "601311",
+    "name": "骆驼股份",
+    "score": 1.108,
+    "ref_price": 7.22
+   },
+   {
+    "rank": 16,
+    "code": "600862",
+    "name": "中航高科",
+    "score": 1.106,
+    "ref_price": 18.43
+   },
+   {
+    "rank": 17,
+    "code": "603444",
+    "name": "吉比特",
+    "score": 1.091,
+    "ref_price": 327.87
+   },
+   {
+    "rank": 18,
+    "code": "000930",
+    "name": "中粮科技",
+    "score": 1.084,
+    "ref_price": 4.53
+   },
+   {
+    "rank": 19,
+    "code": "601890",
+    "name": "亚星锚链",
+    "score": 1.082,
+    "ref_price": 7.86
+   },
+   {
+    "rank": 20,
+    "code": "002452",
+    "name": "长高电气",
+    "score": 1.081,
+    "ref_price": 11.45
+   },
+   {
+    "rank": 21,
+    "code": "601717",
+    "name": "中创智领",
+    "score": 1.07,
+    "ref_price": 15.65
+   },
+   {
+    "rank": 22,
+    "code": "300551",
+    "name": "古鳌科技",
+    "score": 1.055,
+    "ref_price": 8.7
+   },
+   {
+    "rank": 23,
+    "code": "601038",
+    "name": "一拖股份",
+    "score": 1.053,
+    "ref_price": 13.93
+   },
+   {
+    "rank": 24,
+    "code": "002517",
+    "name": "恺英网络",
+    "score": 1.046,
+    "ref_price": 15.2
+   },
+   {
+    "rank": 25,
+    "code": "600780",
+    "name": "通宝能源",
+    "score": 1.026,
+    "ref_price": 5.87
+   },
+   {
+    "rank": 26,
+    "code": "300483",
+    "name": "首华燃气",
+    "score": 1.024,
+    "ref_price": 18.73
+   },
+   {
+    "rank": 27,
+    "code": "600251",
+    "name": "新疆冠农",
+    "score": 1.021,
+    "ref_price": 9.06
+   },
+   {
+    "rank": 28,
+    "code": "600007",
+    "name": "中国国贸",
+    "score": 1.02,
+    "ref_price": 20.68
+   },
+   {
+    "rank": 29,
+    "code": "300770",
+    "name": "新媒股份",
+    "score": 1.011,
+    "ref_price": 40.1
+   },
+   {
+    "rank": 30,
+    "code": "300566",
+    "name": "激智科技",
+    "score": 0.999,
+    "ref_price": 17.43
+   }
+  ]
+ },
+ "relay_account": {
+  "account": "模拟接力账（510300）",
+  "principal": 4000.0,
+  "capital_note": "模拟本金 4000 元 · 虚拟成交，非真实成交",
+  "total_shares": 0,
+  "total_value": 3756.88,
+  "total_fees": 15.08,
+  "cash_occupied": 0.0,
+  "cash_remaining": 3940.45,
+  "trades": [
+   {
+    "date": "2026-11-30",
+    "code": "510300",
+    "name": "沪深300ETF",
+    "lots": 4,
+    "shares": 400,
+    "exec_price": 4.1582,
+    "value": 1663.28,
+    "commission": 5.0,
+    "transfer_fee": 0.02,
+    "cash_use": 1668.3,
+    "proceeds": null,
+    "cash_remaining": 2331.7,
+    "note": "模拟买入第1批"
+   },
+   {
+    "date": "2026-11-30",
+    "code": "510300",
+    "name": "沪深300ETF",
+    "lots": 5,
+    "shares": 500,
+    "exec_price": 4.1872,
+    "value": 2093.6,
+    "commission": 5.0,
+    "transfer_fee": 0.02,
+    "cash_use": 2098.62,
+    "proceeds": null,
+    "cash_remaining": 233.08,
+    "note": "模拟买入第2批"
+   },
+   {
+    "date": "2026-12-03",
+    "code": "510300",
+    "name": "沪深300ETF",
+    "lots": 9,
+    "shares": 900,
+    "exec_price": 4.1249,
+    "value": 3712.41,
+    "commission": 5.0,
+    "transfer_fee": 0.04,
+    "cash_use": null,
+    "proceeds": 3707.37,
+    "cash_remaining": 3940.45,
+    "note": "模拟卖出"
+   }
+  ],
+  "exit": {
+   "triggered": true,
+   "trigger_date": "2026-12-02",
+   "due_date": "2026-12-03",
+   "status": "已执行",
+   "rule": "V2 翻回 0% 空仓，按接力账规则于下一交易日卖出",
+   "sell_date": "2026-12-03"
+  }
+ },
+ "risk_parity": {
+  "account": "风险平价配置层",
+  "principal": 5000.0,
+  "snapshot_date": "2026-11-30",
+  "price_ref_date": "2026-11-27",
+  "weight_basis": "实际权重 = 持有市值（参考价）/ 配置层本金；现金实际权重为残差",
+  "cash_actual_weight": 0.7679,
+  "rows": [
+   {
+    "code": "510300",
+    "name": "沪深300ETF",
+    "weight": 0.0584,
+    "lots": 1,
+    "shares": 100,
+    "cost_price": 4.1872,
+    "buy_date": "2026-11-30",
+    "status": "HELD",
+    "note": "",
+    "actual_weight": 0.0832,
+    "deviation_pp": 2.48
+   },
+   {
+    "code": "518880",
+    "name": "黄金ETF",
+    "weight": 0.0405,
+    "lots": 1,
+    "shares": 100,
+    "cost_price": 7.4494,
+    "buy_date": "2026-11-30",
+    "status": "HELD",
+    "note": "",
+    "actual_weight": 0.1488,
+    "deviation_pp": 10.83
+   },
+   {
+    "code": "511010",
+    "name": "国债ETF",
+    "weight": 0.9012,
+    "lots": 0,
+    "shares": null,
+    "cost_price": null,
+    "buy_date": null,
+    "status": "NOT_BUYABLE_LOT",
+    "note": "一手 14130.10 元 > 配置层本金 5000 元，买不起；目标权重由现金替代，收益率按 0 计",
+    "actual_weight": 0.0,
+    "deviation_pp": -90.12
+   }
+  ]
+ },
+ "news": {
+  "status": "READY",
+  "trade_date": "2026-12-21",
+  "generated_at": "2026-12-22 17:27:12 CST",
+  "count": 22,
+  "items": [
+   {
+    "title": "蓝佛安出席亚洲基础设施投资银行2027年新年招待会",
+    "source": "财政部",
+    "published_at": "2026-12-21",
+    "url": "https://www.mof.gov.cn/zhengwuxinxi/tupianxinwen1/202612/t20261221_4007043.htm",
+    "category": "行业"
+   },
+   {
+    "title": "年末资产布局有进有退 北交所企业优化资源配置",
+    "source": "新华社",
+    "published_at": "2026-12-21",
+    "url": "https://www.xinhuanet.com/finance/20261221/2f78fb0870cc465d8023ed45f0e98b64/c.html",
+    "category": "政策"
+   },
+   {
+    "title": "先行赔付实施程序安排拟进一步细化 更高效保护投资者合法权益",
+    "source": "新华社",
+    "published_at": "2026-12-21",
+    "url": "https://www.xinhuanet.com/finance/20261221/46dbb397a87b414c9f20d888ba874309/c.html",
+    "category": "行业"
+   },
+   {
+    "title": "稳字当头 向新而行——资本市场投融资综合改革迈向纵深",
+    "source": "新华社",
+    "published_at": "2026-12-21",
+    "url": "https://www.xinhuanet.com/finance/20261221/fb297d3b1f694224b98cc061c81e7e15/c.html",
+    "category": "行业"
+   },
+   {
+    "title": "中央农村工作会议定调强农主线 农业上市公司迎发展新机遇",
+    "source": "新华社",
+    "published_at": "2026-12-21",
+    "url": "https://www.xinhuanet.com/finance/20261221/bf890d438f994bf19b50e1fbea660b62/c.html",
+    "category": "行业"
+   },
+   {
+    "title": "年内A股半导体并购超千亿 产业链整合进入价值补强新阶段",
+    "source": "新华社",
+    "published_at": "2026-12-21",
+    "url": "https://www.xinhuanet.com/finance/20261221/6af05ba282b946eb92212136032714cc/c.html",
+    "category": "行业"
+   },
+   {
+    "title": "世纪华通谢斐：在人工智能的热浪里，始终关心人的成长",
+    "source": "新华社",
+    "published_at": "2026-12-21",
+    "url": "https://www.xinhuanet.com/finance/20261221/db2c626761f54901a76746698f2e2ae3/c.html",
+    "category": "行业"
+   },
+   {
+    "title": "智能驾驶2026：从“智驾平权”驶向“敢用好用”",
+    "source": "新华社",
+    "published_at": "2026-12-21",
+    "url": "https://www.xinhuanet.com/finance/20261221/6833c02d43744865833b4b05b20a99c5/c.html",
+    "category": "行业"
+   },
+   {
+    "title": "加速国际化业务拓展 微盟集团启用香港AI业务中心",
+    "source": "中国证券报",
+    "published_at": "2026-12-21",
+    "url": "https://www.cs.com.cn/ssgs/01/2026/12/21/detail_2026122110060746.html",
+    "category": "行业"
+   },
+   {
+    "title": "东鹏控股拟推未来三年分红回报规划 每年现金分红比例不低于净利润50%",
+    "source": "中国证券报",
+    "published_at": "2026-12-21",
+    "url": "https://www.cs.com.cn/ssgs/01/2026/12/21/detail_2026122110060745.html",
+    "category": "行业"
+   },
+   {
+    "title": "2027年科创债或持续扩容 科创债ETF嘉实（159600）多重优势适配求稳增进需求",
+    "source": "中国证券报",
+    "published_at": "2026-12-21",
+    "url": "https://www.cs.com.cn/tzjj/01/2026/12/21/detail_2026122110060733.html",
+    "category": "行业"
+   },
+   {
+    "title": "中国建筑：1—11月新签合同额达40095亿元",
+    "source": "中国证券报",
+    "published_at": "2026-12-21",
+    "url": "https://www.cs.com.cn/ssgs/01/2026/12/21/detail_2026122110060742.html",
+    "category": "行业"
+   },
+   {
+    "title": "国家标准《安全与韧性 业务连续性管理体系 业务影响分析指南》发布",
+    "source": "中国证券报",
+    "published_at": "2026-12-21",
+    "url": "https://www.cs.com.cn/ssgs/cj2020/2026/12/21/detail_2026122110060740.html",
+    "category": "行业"
+   },
+   {
+    "title": "力盛体育牵手WTT上海冠军赛2027 持续拓展赛事IP运营",
+    "source": "中国证券报",
+    "published_at": "2026-12-21",
+    "url": "https://www.cs.com.cn/ssgs/01/2026/12/21/detail_2026122110060739.html",
+    "category": "行业"
+   },
+   {
+    "title": "市场监管总局修订发布两项电子商务信用国家标准",
+    "source": "中国证券报",
+    "published_at": "2026-12-21",
+    "url": "https://www.cs.com.cn/ssgs/cj2020/2026/12/21/detail_2026122110060738.html",
+    "category": "行业"
+   },
+   {
+    "title": "聚焦A500中100家高增长潜力企业 A500成长ETF广发（158131）12月21日起售",
+    "source": "中国证券报",
+    "published_at": "2026-12-21",
+    "url": "https://www.cs.com.cn/tzjj/etf/2026/12/21/detail_2026122110060736.html",
+    "category": "行业"
+   },
+   {
+    "title": "把政策力度持续转化为民生温度",
+    "source": "人民网财经",
+    "published_at": "2026-12-21",
+    "url": "https://finance.people.com.cn/n1/2026/1221/c1004-40854603.html",
+    "category": "行业"
+   },
+   {
+    "title": "事关就业增收、提高基本养老金、地方化债进程，韩文秀最新发声",
+    "source": "央视财经",
+    "published_at": "2026-12-21",
+    "url": "https://finance.cctv.com/2026/12/21/ARTIp2GSIu07VYfIUMDbOcyb261221.shtml",
+    "category": "行业"
+   },
+   {
+    "title": "年终奖到账前，银行先忙起来了",
+    "source": "央视财经",
+    "published_at": "2026-12-21",
+    "url": "https://finance.cctv.com/2026/12/21/ARTIzJNpdlnFdXnecqJRrLUT261221.shtml",
+    "category": "行业"
+   },
+   {
+    "title": "超200万名代理人将打“排位赛”，能力刻度或改写保险销售逻辑",
+    "source": "央视财经",
+    "published_at": "2026-12-21",
+    "url": "https://finance.cctv.com/2026/12/21/ARTIZ25XEKuep8D5vBDsJYR5261221.shtml",
+    "category": "行业"
+   },
+   {
+    "title": "订单转了四手，谁在分走网约车司机的钱？｜调查",
+    "source": "央视财经",
+    "published_at": "2026-12-21",
+    "url": "https://finance.cctv.com/2026/12/21/ARTIcxG2HpPkTurpilq3j06G261221.shtml",
+    "category": "行业"
+   },
+   {
+    "title": "三部门联合调查组通报尊界V800汽车制…",
+    "source": "人民网财经",
+    "published_at": "2026-12-19",
+    "url": "https://finance.people.com.cn/n1/2026/1219/c1004-40854275.html",
+    "category": "行业"
+   }
+  ]
+ },
+ "limit_up": {
+  "status": "READY",
+  "trade_date": "2026-12-21",
+  "generated_at": "2026-12-22 17:27:12 CST",
+  "count": 86,
+  "boards": [
+   {
+    "industry": "软件开发",
+    "count": 12
+   },
+   {
+    "industry": "IT服务Ⅱ",
+    "count": 8
+   },
+   {
+    "industry": "专用设备",
+    "count": 5
+   },
+   {
+    "industry": "汽车零部",
+    "count": 5
+   },
+   {
+    "industry": "计算机设",
+    "count": 5
+   },
+   {
+    "industry": "照明设备",
+    "count": 3
+   },
+   {
+    "industry": "生物制品",
+    "count": 3
+   },
+   {
+    "industry": "装修装饰",
+    "count": 3
+   },
+   {
+    "industry": "通信设备",
+    "count": 3
+   },
+   {
+    "industry": "农化制品",
+    "count": 2
+   },
+   {
+    "industry": "化学制品",
+    "count": 2
+   },
+   {
+    "industry": "广告营销",
+    "count": 2
+   },
+   {
+    "industry": "旅游及景",
+    "count": 2
+   },
+   {
+    "industry": "消费电子",
+    "count": 2
+   },
+   {
+    "industry": "电视广播",
+    "count": 2
+   },
+   {
+    "industry": "通用设备",
+    "count": 2
+   },
+   {
+    "industry": "铁路公路",
+    "count": 2
+   },
+   {
+    "industry": "一般零售",
+    "count": 1
+   },
+   {
+    "industry": "中药Ⅱ",
+    "count": 1
+   },
+   {
+    "industry": "休闲食品",
+    "count": 1
+   },
+   {
+    "industry": "光伏设备",
+    "count": 1
+   },
+   {
+    "industry": "军工电子",
+    "count": 1
+   },
+   {
+    "industry": "出版",
+    "count": 1
+   },
+   {
+    "industry": "化学制药",
+    "count": 1
+   },
+   {
+    "industry": "医疗器械",
+    "count": 1
+   },
+   {
+    "industry": "医疗服务",
+    "count": 1
+   },
+   {
+    "industry": "医药商业",
+    "count": 1
+   },
+   {
+    "industry": "基础建设",
+    "count": 1
+   },
+   {
+    "industry": "塑料",
+    "count": 1
+   },
+   {
+    "industry": "家居用品",
+    "count": 1
+   },
+   {
+    "industry": "家电零部",
+    "count": 1
+   },
+   {
+    "industry": "影视院线",
+    "count": 1
+   },
+   {
+    "industry": "房地产开",
+    "count": 1
+   },
+   {
+    "industry": "房地产服",
+    "count": 1
+   },
+   {
+    "industry": "橡胶",
+    "count": 1
+   },
+   {
+    "industry": "燃气Ⅱ",
+    "count": 1
+   },
+   {
+    "industry": "物流",
+    "count": 1
+   },
+   {
+    "industry": "自动化设",
+    "count": 1
+   },
+   {
+    "industry": "航空装备",
+    "count": 1
+   },
+   {
+    "industry": "通信服务",
+    "count": 1
+   }
+  ],
+  "ladder": [
+   {
+    "boards": 4,
+    "count": 1
+   },
+   {
+    "boards": 3,
+    "count": 5
+   },
+   {
+    "boards": 2,
+    "count": 3
+   },
+   {
+    "boards": 1,
+    "count": 77
+   }
+  ],
+  "stocks": [
+   {
+    "code": "002045",
+    "name": "国光电器",
+    "limit_boards": 4,
+    "industry": "消费电子",
+    "first_limit_time": "09:30:09",
+    "last_limit_time": "14:53:09",
+    "break_count": 18,
+    "change_pct": 10.029717445373535,
+    "price": 14.81,
+    "sealed_funds": 40553971.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "000573",
+    "name": "粤宏远Ａ",
+    "limit_boards": 3,
+    "industry": "房地产开",
+    "first_limit_time": "09:25:00",
+    "last_limit_time": "09:25:00",
+    "break_count": 0,
+    "change_pct": 10.059171676635742,
+    "price": 5.58,
+    "sealed_funds": 128401234.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002583",
+    "name": "海能达",
+    "limit_boards": 3,
+    "industry": "通信设备",
+    "first_limit_time": "09:25:00",
+    "last_limit_time": "09:25:00",
+    "break_count": 0,
+    "change_pct": 10.04878044128418,
+    "price": 11.28,
+    "sealed_funds": 594997214.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002368",
+    "name": "太极股份",
+    "limit_boards": 3,
+    "industry": "IT服务Ⅱ",
+    "first_limit_time": "09:30:18",
+    "last_limit_time": "09:30:18",
+    "break_count": 0,
+    "change_pct": 9.98603343963623,
+    "price": 15.75,
+    "sealed_funds": 186949696.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002724",
+    "name": "海洋王",
+    "limit_boards": 3,
+    "industry": "照明设备",
+    "first_limit_time": "09:58:24",
+    "last_limit_time": "10:50:15",
+    "break_count": 1,
+    "change_pct": 10.008627891540527,
+    "price": 12.75,
+    "sealed_funds": 62659875.0,
+    "concepts": [
+     "智慧城市",
+     "物联网",
+     "无人机"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603578",
+    "name": "三星新材",
+    "limit_boards": 3,
+    "industry": "家电零部",
+    "first_limit_time": "13:00:00",
+    "last_limit_time": "13:04:54",
+    "break_count": 3,
+    "change_pct": 10.055866241455078,
+    "price": 9.85,
+    "sealed_funds": 10868627.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "000796",
+    "name": "凯撒旅业",
+    "limit_boards": 2,
+    "industry": "旅游及景",
+    "first_limit_time": "09:25:00",
+    "last_limit_time": "09:25:00",
+    "break_count": 0,
+    "change_pct": 10.059171676635742,
+    "price": 3.72,
+    "sealed_funds": 108273360.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "000888",
+    "name": "峨眉山Ａ",
+    "limit_boards": 2,
+    "industry": "旅游及景",
+    "first_limit_time": "09:31:39",
+    "last_limit_time": "09:41:12",
+    "break_count": 2,
+    "change_pct": 10.026738166809082,
+    "price": 16.46,
+    "sealed_funds": 163303676.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603360",
+    "name": "百傲化学",
+    "limit_boards": 2,
+    "industry": "农化制品",
+    "first_limit_time": "10:16:50",
+    "last_limit_time": "10:16:50",
+    "break_count": 0,
+    "change_pct": 9.966499328613281,
+    "price": 13.13,
+    "sealed_funds": 48872643.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002482",
+    "name": "广田集团",
+    "limit_boards": 1,
+    "industry": "装修装饰",
+    "first_limit_time": "09:30:00",
+    "last_limit_time": "09:30:00",
+    "break_count": 0,
+    "change_pct": 10.227272987365723,
+    "price": 0.97,
+    "sealed_funds": 45632478.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "600611",
+    "name": "大众交通",
+    "limit_boards": 1,
+    "industry": "铁路公路",
+    "first_limit_time": "09:30:02",
+    "last_limit_time": "09:30:02",
+    "break_count": 0,
+    "change_pct": 10.0,
+    "price": 4.18,
+    "sealed_funds": 105035913.0,
+    "concepts": [
+     "云计算",
+     "阿里概念",
+     "IDC概念（数据中心）"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "600234",
+    "name": "科新发展",
+    "limit_boards": 1,
+    "industry": "装修装饰",
+    "first_limit_time": "09:30:17",
+    "last_limit_time": "09:31:08",
+    "break_count": 1,
+    "change_pct": 10.0,
+    "price": 16.17,
+    "sealed_funds": 21785194.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "605118",
+    "name": "力鼎光电",
+    "limit_boards": 1,
+    "industry": "计算机设",
+    "first_limit_time": "09:30:18",
+    "last_limit_time": "09:30:18",
+    "break_count": 0,
+    "change_pct": 9.995869636535645,
+    "price": 26.63,
+    "sealed_funds": 60663140.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "003029",
+    "name": "吉大正元",
+    "limit_boards": 1,
+    "industry": "软件开发",
+    "first_limit_time": "09:30:54",
+    "last_limit_time": "09:30:54",
+    "break_count": 0,
+    "change_pct": 9.990706443786621,
+    "price": 23.67,
+    "sealed_funds": 180661582.0,
+    "concepts": [
+     "华为概念",
+     "智慧城市",
+     "网络安全"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "688489",
+    "name": "三未信安",
+    "limit_boards": 1,
+    "industry": "计算机设",
+    "first_limit_time": "09:31:31",
+    "last_limit_time": "09:33:13",
+    "break_count": 2,
+    "change_pct": 20.0,
+    "price": 55.8,
+    "sealed_funds": 86496975.0,
+    "concepts": [
+     "华为概念",
+     "网络安全",
+     "云计算"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "601360",
+    "name": "三六零",
+    "limit_boards": 1,
+    "industry": "软件开发",
+    "first_limit_time": "09:31:50",
+    "last_limit_time": "09:31:50",
+    "break_count": 0,
+    "change_pct": 10.050251007080078,
+    "price": 8.76,
+    "sealed_funds": 367017711.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "600650",
+    "name": "锦江在线",
+    "limit_boards": 1,
+    "industry": "铁路公路",
+    "first_limit_time": "09:32:04",
+    "last_limit_time": "10:27:46",
+    "break_count": 3,
+    "change_pct": 9.989142417907715,
+    "price": 10.13,
+    "sealed_funds": 11684256.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603051",
+    "name": "鹿山新材",
+    "limit_boards": 1,
+    "industry": "化学制品",
+    "first_limit_time": "09:32:12",
+    "last_limit_time": "09:32:12",
+    "break_count": 0,
+    "change_pct": 10.00932502746582,
+    "price": 35.39,
+    "sealed_funds": 69609688.0,
+    "concepts": [
+     "光伏玻璃",
+     "商业航天（航天航空）",
+     "新型城镇化"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "688023",
+    "name": "安恒信息",
+    "limit_boards": 1,
+    "industry": "软件开发",
+    "first_limit_time": "09:32:53",
+    "last_limit_time": "09:32:53",
+    "break_count": 0,
+    "change_pct": 20.008625030517578,
+    "price": 55.66,
+    "sealed_funds": 73114642.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "300307",
+    "name": "慈星股份",
+    "limit_boards": 1,
+    "industry": "专用设备",
+    "first_limit_time": "09:34:48",
+    "last_limit_time": "09:39:30",
+    "break_count": 1,
+    "change_pct": 19.95163345336914,
+    "price": 9.92,
+    "sealed_funds": 70986696.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002878",
+    "name": "元隆雅图",
+    "limit_boards": 1,
+    "industry": "广告营销",
+    "first_limit_time": "09:34:54",
+    "last_limit_time": "09:40:36",
+    "break_count": 1,
+    "change_pct": 10.044842720031738,
+    "price": 12.27,
+    "sealed_funds": 28778058.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603232",
+    "name": "格尔软件",
+    "limit_boards": 1,
+    "industry": "软件开发",
+    "first_limit_time": "09:34:58",
+    "last_limit_time": "09:34:58",
+    "break_count": 0,
+    "change_pct": 9.990439414978027,
+    "price": 23.01,
+    "sealed_funds": 117052261.0,
+    "concepts": [
+     "华为概念",
+     "智慧城市",
+     "网络安全"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "001326",
+    "name": "联域股份",
+    "limit_boards": 1,
+    "industry": "照明设备",
+    "first_limit_time": "09:36:09",
+    "last_limit_time": "09:36:09",
+    "break_count": 0,
+    "change_pct": 10.001751899719238,
+    "price": 62.8,
+    "sealed_funds": 29578800.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "600571",
+    "name": "信雅达",
+    "limit_boards": 1,
+    "industry": "软件开发",
+    "first_limit_time": "09:36:33",
+    "last_limit_time": "09:36:33",
+    "break_count": 0,
+    "change_pct": 9.97038459777832,
+    "price": 11.14,
+    "sealed_funds": 87515951.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002099",
+    "name": "海翔药业",
+    "limit_boards": 1,
+    "industry": "化学制药",
+    "first_limit_time": "09:37:15",
+    "last_limit_time": "09:46:15",
+    "break_count": 2,
+    "change_pct": 10.085470199584961,
+    "price": 6.44,
+    "sealed_funds": 66825819.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "300674",
+    "name": "宇信科技",
+    "limit_boards": 1,
+    "industry": "IT服务Ⅱ",
+    "first_limit_time": "09:37:18",
+    "last_limit_time": "09:37:18",
+    "break_count": 0,
+    "change_pct": 19.975414276123047,
+    "price": 19.52,
+    "sealed_funds": 174781494.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002912",
+    "name": "中新赛克",
+    "limit_boards": 1,
+    "industry": "计算机设",
+    "first_limit_time": "09:39:03",
+    "last_limit_time": "09:39:03",
+    "break_count": 0,
+    "change_pct": 10.022988319396973,
+    "price": 23.93,
+    "sealed_funds": 94102332.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603955",
+    "name": "灵动股份",
+    "limit_boards": 1,
+    "industry": "基础建设",
+    "first_limit_time": "09:39:09",
+    "last_limit_time": "09:39:09",
+    "break_count": 0,
+    "change_pct": 10.013531684875488,
+    "price": 32.52,
+    "sealed_funds": 112889928.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603171",
+    "name": "税友股份",
+    "limit_boards": 1,
+    "industry": "IT服务Ⅱ",
+    "first_limit_time": "09:39:34",
+    "last_limit_time": "09:39:52",
+    "break_count": 1,
+    "change_pct": 9.997355461120605,
+    "price": 41.59,
+    "sealed_funds": 90953171.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002238",
+    "name": "天威视讯",
+    "limit_boards": 1,
+    "industry": "电视广播",
+    "first_limit_time": "09:40:54",
+    "last_limit_time": "09:40:54",
+    "break_count": 0,
+    "change_pct": 10.0,
+    "price": 6.05,
+    "sealed_funds": 19603815.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603080",
+    "name": "新疆火炬",
+    "limit_boards": 1,
+    "industry": "燃气Ⅱ",
+    "first_limit_time": "09:40:57",
+    "last_limit_time": "13:38:21",
+    "break_count": 3,
+    "change_pct": 10.0,
+    "price": 33.11,
+    "sealed_funds": 25244885.0,
+    "concepts": [
+     "新疆振兴",
+     "氢能源",
+     "网约车概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "600536",
+    "name": "中国软件",
+    "limit_boards": 1,
+    "industry": "IT服务Ⅱ",
+    "first_limit_time": "09:44:45",
+    "last_limit_time": "09:45:42",
+    "break_count": 1,
+    "change_pct": 10.0,
+    "price": 31.57,
+    "sealed_funds": 130261387.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "600797",
+    "name": "浙大网新",
+    "limit_boards": 1,
+    "industry": "IT服务Ⅱ",
+    "first_limit_time": "09:44:57",
+    "last_limit_time": "10:25:42",
+    "break_count": 1,
+    "change_pct": 10.011641502380371,
+    "price": 9.45,
+    "sealed_funds": 94841863.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "688225",
+    "name": "亚信集团",
+    "limit_boards": 1,
+    "industry": "软件开发",
+    "first_limit_time": "09:45:48",
+    "last_limit_time": "10:00:54",
+    "break_count": 2,
+    "change_pct": 20.02688217163086,
+    "price": 17.86,
+    "sealed_funds": 26232982.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "605398",
+    "name": "新炬网络",
+    "limit_boards": 1,
+    "industry": "IT服务Ⅱ",
+    "first_limit_time": "09:45:56",
+    "last_limit_time": "09:51:56",
+    "break_count": 4,
+    "change_pct": 9.980897903442383,
+    "price": 23.03,
+    "sealed_funds": 31111227.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603108",
+    "name": "润达医疗",
+    "limit_boards": 1,
+    "industry": "医药商业",
+    "first_limit_time": "09:47:05",
+    "last_limit_time": "09:58:38",
+    "break_count": 1,
+    "change_pct": 9.972677230834961,
+    "price": 8.05,
+    "sealed_funds": 60720940.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002439",
+    "name": "启明星辰",
+    "limit_boards": 1,
+    "industry": "软件开发",
+    "first_limit_time": "09:51:21",
+    "last_limit_time": "09:51:21",
+    "break_count": 0,
+    "change_pct": 10.006670951843262,
+    "price": 16.49,
+    "sealed_funds": 173799339.0,
+    "concepts": [
+     "华为概念",
+     "智慧城市",
+     "网络安全"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "001325",
+    "name": "元创股份",
+    "limit_boards": 1,
+    "industry": "橡胶",
+    "first_limit_time": "09:52:36",
+    "last_limit_time": "10:07:09",
+    "break_count": 11,
+    "change_pct": 10.0,
+    "price": 35.86,
+    "sealed_funds": 18198950.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002076",
+    "name": "星光股份",
+    "limit_boards": 1,
+    "industry": "照明设备",
+    "first_limit_time": "09:53:03",
+    "last_limit_time": "10:16:57",
+    "break_count": 1,
+    "change_pct": 9.803921699523926,
+    "price": 2.24,
+    "sealed_funds": 39393312.0,
+    "concepts": [
+     "智慧城市",
+     "网络安全",
+     "云计算"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "301047",
+    "name": "义翘神州",
+    "limit_boards": 1,
+    "industry": "生物制品",
+    "first_limit_time": "09:56:15",
+    "last_limit_time": "09:56:15",
+    "break_count": 0,
+    "change_pct": 19.997682571411133,
+    "price": 103.57,
+    "sealed_funds": 114370383.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002491",
+    "name": "通鼎互联",
+    "limit_boards": 1,
+    "industry": "通信设备",
+    "first_limit_time": "09:59:03",
+    "last_limit_time": "10:25:00",
+    "break_count": 1,
+    "change_pct": 10.023492813110352,
+    "price": 14.05,
+    "sealed_funds": 150166540.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603119",
+    "name": "浙江荣泰",
+    "limit_boards": 1,
+    "industry": "汽车零部",
+    "first_limit_time": "09:59:13",
+    "last_limit_time": "10:02:58",
+    "break_count": 1,
+    "change_pct": 10.001531600952148,
+    "price": 71.82,
+    "sealed_funds": 93071035.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "300473",
+    "name": "德尔股份",
+    "limit_boards": 1,
+    "industry": "汽车零部",
+    "first_limit_time": "10:00:54",
+    "last_limit_time": "10:03:57",
+    "break_count": 1,
+    "change_pct": 19.99599266052246,
+    "price": 59.89,
+    "sealed_funds": 54222609.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "601595",
+    "name": "上海电影",
+    "limit_boards": 1,
+    "industry": "影视院线",
+    "first_limit_time": "10:03:26",
+    "last_limit_time": "10:03:26",
+    "break_count": 0,
+    "change_pct": 9.99636459350586,
+    "price": 30.26,
+    "sealed_funds": 67428358.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "600165",
+    "name": "宁科生物",
+    "limit_boards": 1,
+    "industry": "化学制品",
+    "first_limit_time": "10:03:49",
+    "last_limit_time": "10:03:49",
+    "break_count": 0,
+    "change_pct": 10.169490814208984,
+    "price": 2.6,
+    "sealed_funds": 25665463.0,
+    "concepts": [
+     "送转填权",
+     "节能环保",
+     "合成生物"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "605289",
+    "name": "罗曼股份",
+    "limit_boards": 1,
+    "industry": "装修装饰",
+    "first_limit_time": "10:04:59",
+    "last_limit_time": "13:48:20",
+    "break_count": 1,
+    "change_pct": 10.004864692687988,
+    "price": 67.84,
+    "sealed_funds": 28017920.0,
+    "concepts": [
+     "智慧城市",
+     "人工智能",
+     "IDC概念（数据中心）"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "605186",
+    "name": "健麾信息",
+    "limit_boards": 1,
+    "industry": "自动化设",
+    "first_limit_time": "10:05:40",
+    "last_limit_time": "13:36:40",
+    "break_count": 3,
+    "change_pct": 10.0204496383667,
+    "price": 21.52,
+    "sealed_funds": 6976784.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "003004",
+    "name": "声迅股份",
+    "limit_boards": 1,
+    "industry": "计算机设",
+    "first_limit_time": "10:08:33",
+    "last_limit_time": "10:46:21",
+    "break_count": 2,
+    "change_pct": 10.002481460571289,
+    "price": 44.32,
+    "sealed_funds": 40433136.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603895",
+    "name": "天永智能",
+    "limit_boards": 1,
+    "industry": "专用设备",
+    "first_limit_time": "10:09:48",
+    "last_limit_time": "11:04:48",
+    "break_count": 1,
+    "change_pct": 10.0,
+    "price": 27.06,
+    "sealed_funds": 12041700.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603293",
+    "name": "埃泰克",
+    "limit_boards": 1,
+    "industry": "汽车零部",
+    "first_limit_time": "10:11:28",
+    "last_limit_time": "10:11:28",
+    "break_count": 0,
+    "change_pct": 10.01425552368164,
+    "price": 30.87,
+    "sealed_funds": 46641544.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002903",
+    "name": "宇环数控",
+    "limit_boards": 1,
+    "industry": "通用设备",
+    "first_limit_time": "10:11:57",
+    "last_limit_time": "10:27:21",
+    "break_count": 1,
+    "change_pct": 9.984479904174805,
+    "price": 21.26,
+    "sealed_funds": 80026892.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "000555",
+    "name": "神州信息",
+    "limit_boards": 1,
+    "industry": "IT服务Ⅱ",
+    "first_limit_time": "10:13:03",
+    "last_limit_time": "10:13:03",
+    "break_count": 0,
+    "change_pct": 9.984871864318848,
+    "price": 14.54,
+    "sealed_funds": 64114028.0,
+    "concepts": [
+     "华为概念",
+     "智慧城市",
+     "网络安全"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002212",
+    "name": "天融信",
+    "limit_boards": 1,
+    "industry": "软件开发",
+    "first_limit_time": "10:16:54",
+    "last_limit_time": "10:16:54",
+    "break_count": 0,
+    "change_pct": 10.058309555053711,
+    "price": 7.55,
+    "sealed_funds": 108831936.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603221",
+    "name": "爱丽家居",
+    "limit_boards": 1,
+    "industry": "家居用品",
+    "first_limit_time": "10:18:26",
+    "last_limit_time": "10:18:26",
+    "break_count": 0,
+    "change_pct": 10.0,
+    "price": 15.51,
+    "sealed_funds": 29217738.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603712",
+    "name": "七一二",
+    "limit_boards": 1,
+    "industry": "军工电子",
+    "first_limit_time": "10:18:31",
+    "last_limit_time": "10:19:22",
+    "break_count": 1,
+    "change_pct": 9.982486724853516,
+    "price": 12.56,
+    "sealed_funds": 51948160.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002506",
+    "name": "协鑫集成",
+    "limit_boards": 1,
+    "industry": "光伏设备",
+    "first_limit_time": "10:29:21",
+    "last_limit_time": "10:30:12",
+    "break_count": 1,
+    "change_pct": 10.204081535339355,
+    "price": 1.62,
+    "sealed_funds": 40993975.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "605577",
+    "name": "龙版传媒",
+    "limit_boards": 1,
+    "industry": "出版",
+    "first_limit_time": "10:31:58",
+    "last_limit_time": "10:51:58",
+    "break_count": 1,
+    "change_pct": 9.993674278259277,
+    "price": 17.39,
+    "sealed_funds": 43181109.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "688131",
+    "name": "皓元医药",
+    "limit_boards": 1,
+    "industry": "医疗服务",
+    "first_limit_time": "10:36:03",
+    "last_limit_time": "11:24:15",
+    "break_count": 2,
+    "change_pct": 20.0,
+    "price": 108.6,
+    "sealed_funds": 67813532.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "605488",
+    "name": "福莱新材",
+    "limit_boards": 1,
+    "industry": "塑料",
+    "first_limit_time": "10:36:17",
+    "last_limit_time": "14:12:38",
+    "break_count": 3,
+    "change_pct": 10.00800609588623,
+    "price": 54.96,
+    "sealed_funds": 26791241.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603777",
+    "name": "来伊份",
+    "limit_boards": 1,
+    "industry": "休闲食品",
+    "first_limit_time": "10:43:08",
+    "last_limit_time": "10:43:08",
+    "break_count": 0,
+    "change_pct": 10.008339881896973,
+    "price": 13.19,
+    "sealed_funds": 12842140.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "688137",
+    "name": "近岸蛋白",
+    "limit_boards": 1,
+    "industry": "生物制品",
+    "first_limit_time": "10:51:09",
+    "last_limit_time": "10:51:09",
+    "break_count": 0,
+    "change_pct": 20.0,
+    "price": 126.24,
+    "sealed_funds": 98110698.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "300229",
+    "name": "拓尔思",
+    "limit_boards": 1,
+    "industry": "软件开发",
+    "first_limit_time": "10:52:54",
+    "last_limit_time": "10:52:54",
+    "break_count": 0,
+    "change_pct": 20.0,
+    "price": 14.64,
+    "sealed_funds": 106416037.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603039",
+    "name": "泛微网络",
+    "limit_boards": 1,
+    "industry": "软件开发",
+    "first_limit_time": "10:55:07",
+    "last_limit_time": "14:10:16",
+    "break_count": 2,
+    "change_pct": 10.009532928466797,
+    "price": 34.62,
+    "sealed_funds": 19532015.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002021",
+    "name": "中捷资源",
+    "limit_boards": 1,
+    "industry": "专用设备",
+    "first_limit_time": "10:55:21",
+    "last_limit_time": "11:11:09",
+    "break_count": 1,
+    "change_pct": 10.194174766540527,
+    "price": 2.27,
+    "sealed_funds": 27099825.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002317",
+    "name": "众生药业",
+    "limit_boards": 1,
+    "industry": "中药Ⅱ",
+    "first_limit_time": "10:56:18",
+    "last_limit_time": "11:08:12",
+    "break_count": 1,
+    "change_pct": 9.98023796081543,
+    "price": 22.26,
+    "sealed_funds": 116170176.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002987",
+    "name": "京北方",
+    "limit_boards": 1,
+    "industry": "软件开发",
+    "first_limit_time": "10:57:09",
+    "last_limit_time": "10:57:09",
+    "break_count": 0,
+    "change_pct": 10.01838207244873,
+    "price": 11.97,
+    "sealed_funds": 99480671.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603926",
+    "name": "铁流股份",
+    "limit_boards": 1,
+    "industry": "汽车零部",
+    "first_limit_time": "11:03:34",
+    "last_limit_time": "11:04:31",
+    "break_count": 1,
+    "change_pct": 9.987869262695312,
+    "price": 27.2,
+    "sealed_funds": 13510512.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002131",
+    "name": "利欧股份",
+    "limit_boards": 1,
+    "industry": "广告营销",
+    "first_limit_time": "11:16:42",
+    "last_limit_time": "11:16:42",
+    "break_count": 0,
+    "change_pct": 10.126582145690918,
+    "price": 4.35,
+    "sealed_funds": 121254945.0,
+    "concepts": [
+     "华为概念",
+     "人工智能",
+     "区块链"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002432",
+    "name": "九安医疗",
+    "limit_boards": 1,
+    "industry": "医疗器械",
+    "first_limit_time": "11:18:30",
+    "last_limit_time": "14:15:30",
+    "break_count": 3,
+    "change_pct": 10.0,
+    "price": 69.85,
+    "sealed_funds": 101071762.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002139",
+    "name": "拓邦股份",
+    "limit_boards": 1,
+    "industry": "消费电子",
+    "first_limit_time": "11:18:42",
+    "last_limit_time": "13:05:48",
+    "break_count": 1,
+    "change_pct": 9.972298622131348,
+    "price": 11.91,
+    "sealed_funds": 16316807.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603956",
+    "name": "威派格",
+    "limit_boards": 1,
+    "industry": "专用设备",
+    "first_limit_time": "11:19:04",
+    "last_limit_time": "11:19:04",
+    "break_count": 0,
+    "change_pct": 10.05747127532959,
+    "price": 7.66,
+    "sealed_funds": 18055378.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "600391",
+    "name": "航发科技",
+    "limit_boards": 1,
+    "industry": "航空装备",
+    "first_limit_time": "11:19:25",
+    "last_limit_time": "13:22:40",
+    "break_count": 1,
+    "change_pct": 9.997007369995117,
+    "price": 36.75,
+    "sealed_funds": 36544200.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "301080",
+    "name": "百普赛斯",
+    "limit_boards": 1,
+    "industry": "生物制品",
+    "first_limit_time": "11:20:48",
+    "last_limit_time": "11:20:48",
+    "break_count": 0,
+    "change_pct": 19.99456787109375,
+    "price": 88.34,
+    "sealed_funds": 55291917.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "600996",
+    "name": "贵广网络",
+    "limit_boards": 1,
+    "industry": "电视广播",
+    "first_limit_time": "11:21:44",
+    "last_limit_time": "11:21:44",
+    "break_count": 0,
+    "change_pct": 9.9609375,
+    "price": 5.63,
+    "sealed_funds": 32127032.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "000736",
+    "name": "中交发展",
+    "limit_boards": 1,
+    "industry": "房地产服",
+    "first_limit_time": "13:00:06",
+    "last_limit_time": "13:00:06",
+    "break_count": 0,
+    "change_pct": 9.944750785827637,
+    "price": 3.98,
+    "sealed_funds": 22245016.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002530",
+    "name": "金财互联",
+    "limit_boards": 1,
+    "industry": "通用设备",
+    "first_limit_time": "13:02:15",
+    "last_limit_time": "13:51:21",
+    "break_count": 3,
+    "change_pct": 9.969325065612793,
+    "price": 7.17,
+    "sealed_funds": 15210968.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "000066",
+    "name": "中国长城",
+    "limit_boards": 1,
+    "industry": "计算机设",
+    "first_limit_time": "13:03:27",
+    "last_limit_time": "14:16:12",
+    "break_count": 2,
+    "change_pct": 9.984025001525879,
+    "price": 13.77,
+    "sealed_funds": 164681654.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "000525",
+    "name": "红太阳",
+    "limit_boards": 1,
+    "industry": "农化制品",
+    "first_limit_time": "13:05:48",
+    "last_limit_time": "14:09:36",
+    "break_count": 2,
+    "change_pct": 9.980039596557617,
+    "price": 5.51,
+    "sealed_funds": 17057307.0,
+    "concepts": [
+     "乡村振兴",
+     "合成生物",
+     "NMN概念"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "001220",
+    "name": "世盟股份",
+    "limit_boards": 1,
+    "industry": "物流",
+    "first_limit_time": "13:08:39",
+    "last_limit_time": "13:08:39",
+    "break_count": 0,
+    "change_pct": 9.996337890625,
+    "price": 30.04,
+    "sealed_funds": 15688269.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "001311",
+    "name": "多利科技",
+    "limit_boards": 1,
+    "industry": "汽车零部",
+    "first_limit_time": "13:55:30",
+    "last_limit_time": "13:55:30",
+    "break_count": 0,
+    "change_pct": 10.013175010681152,
+    "price": 16.7,
+    "sealed_funds": 16040800.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "002104",
+    "name": "恒宝股份",
+    "limit_boards": 1,
+    "industry": "通信设备",
+    "first_limit_time": "14:17:39",
+    "last_limit_time": "14:17:39",
+    "break_count": 0,
+    "change_pct": 10.03009033203125,
+    "price": 10.97,
+    "sealed_funds": 78274438.0,
+    "concepts": [
+     "华为概念",
+     "网络安全",
+     "人工智能"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "000058",
+    "name": "深 赛 格",
+    "limit_boards": 1,
+    "industry": "一般零售",
+    "first_limit_time": "14:25:12",
+    "last_limit_time": "14:25:12",
+    "break_count": 0,
+    "change_pct": 9.946714401245117,
+    "price": 6.19,
+    "sealed_funds": 24816007.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "600446",
+    "name": "金证股份",
+    "limit_boards": 1,
+    "industry": "IT服务Ⅱ",
+    "first_limit_time": "14:37:23",
+    "last_limit_time": "14:37:23",
+    "break_count": 0,
+    "change_pct": 9.967845916748047,
+    "price": 10.26,
+    "sealed_funds": 38082842.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "300465",
+    "name": "高伟达",
+    "limit_boards": 1,
+    "industry": "软件开发",
+    "first_limit_time": "14:44:24",
+    "last_limit_time": "14:44:24",
+    "break_count": 0,
+    "change_pct": 20.040693283081055,
+    "price": 11.8,
+    "sealed_funds": 74362656.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "300921",
+    "name": "南凌科技",
+    "limit_boards": 1,
+    "industry": "通信服务",
+    "first_limit_time": "14:46:54",
+    "last_limit_time": "14:46:54",
+    "break_count": 0,
+    "change_pct": 20.029895782470703,
+    "price": 16.06,
+    "sealed_funds": 39879597.0,
+    "concepts": [
+     "华为概念",
+     "智慧城市",
+     "网络安全"
+    ],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   },
+   {
+    "code": "603135",
+    "name": "中重科技",
+    "limit_boards": 1,
+    "industry": "专用设备",
+    "first_limit_time": "14:48:35",
+    "last_limit_time": "14:48:35",
+    "break_count": 0,
+    "change_pct": 9.954751014709473,
+    "price": 9.72,
+    "sealed_funds": 11549304.0,
+    "concepts": [],
+    "reason": "未核实",
+    "reason_verified": false,
+    "reason_source": "未核实"
+   }
+  ],
+  "main_line": {
+   "name": "华为概念",
+   "count": 8,
+   "leader_code": "003029",
+   "leader_name": "吉大正元",
+   "leader_boards": 1
+  },
+  "top_concepts": [
+   {
+    "name": "华为概念",
+    "count": 8
+   },
+   {
+    "name": "智慧城市",
+    "count": 8
+   },
+   {
+    "name": "网络安全",
+    "count": 8
+   },
+   {
+    "name": "云计算",
+    "count": 7
+   },
+   {
+    "name": "人工智能",
+    "count": 7
+   }
+  ]
+ },
+ "sectors": {
+  "status": "READY",
+  "trade_date": "2026-12-21",
+  "board_date": "2026-12-21",
+  "generated_at": "2026-12-22 17:27:12 CST",
+  "industry_count": 90,
+  "lag_trading_days": 0,
+  "calendar_available": true,
+  "top5": [
+   {
+    "name": "软件开发",
+    "change_pct": 6.93
+   },
+   {
+    "name": "影视院线",
+    "change_pct": 5.43
+   },
+   {
+    "name": "医疗服务",
+    "change_pct": 4.83
+   },
+   {
+    "name": "IT服务",
+    "change_pct": 4.66
+   },
+   {
+    "name": "文化传媒",
+    "change_pct": 4.23
+   }
+  ],
+  "bottom5": [
+   {
+    "name": "白酒",
+    "change_pct": 0.02
+   },
+   {
+    "name": "机场航运",
+    "change_pct": -0.01
+   },
+   {
+    "name": "煤炭开采加工",
+    "change_pct": -0.5
+   },
+   {
+    "name": "银行",
+    "change_pct": -0.69
+   },
+   {
+    "name": "贵金属",
+    "change_pct": -1.88
+   }
+  ],
+  "source": "同花顺（akshare 板块清单 + d.10jqka.com.cn 板块 K 线）"
+ },
+ "account": {
+  "version": "REAL_RULES_V3.1",
+  "total_value": 10271.38,
+  "daily_pnl": 55.7,
+  "cum_return": 0.0271,
+  "cash": 5534.58,
+  "stock_value": 3581.0,
+  "alloc_value": 1155.8,
+  "holdings": {
+   "stock": [
+    {
+     "code": "600345",
+     "name": "长江通信",
+     "shares": 100,
+     "cost_price": 33.6736,
+     "buy_date": "2026-12-15",
+     "status": "HELD",
+     "buy_low": 32.98,
+     "buy_high": 35.02,
+     "stop_price": 30.6,
+     "tp1_price": 39.1,
+     "tp2_price": 44.2
+    }
+   ],
+   "etf": [
+    {
+     "code": "510300",
+     "name": "沪深300ETF",
+     "status": "HELD",
+     "ref_price_20261127": 4.162,
+     "note": "",
+     "shares": 100,
+     "cost_price": 4.1872,
+     "buy_date": "2026-11-30"
+    },
+    {
+     "code": "518880",
+     "name": "黄金ETF",
+     "status": "HELD",
+     "ref_price_20261127": 7.441,
+     "note": "",
+     "shares": 100,
+     "cost_price": 7.4494,
+     "buy_date": "2026-11-30"
+    },
+    {
+     "code": "511010",
+     "name": "国债ETF",
+     "status": "NOT_BUYABLE_LOT",
+     "ref_price_20261127": 141.301,
+     "note": "一手 14130.10 元 > 配置层本金 5000 元，买不起；目标权重由现金替代，收益率按 0 计"
+    }
+   ]
+  },
+  "trades_today": []
+ },
+ "cost_policy": {
+  "policy_id": "cost_policy_v1",
+  "round_trip_bps": 25,
+  "buy_bps": 10,
+  "sell_bps": 15,
+  "minimum_commission_cny_per_side": 5.0
+ },
+ "data_health": {
+  "baseline": {
+   "name": "BASELINE_V1",
+   "status": "已冻结",
+   "regression": "通过",
+   "frozen_date": "2026-12-02"
+  },
+  "rules": {
+   "v2_top10_cost": "已冻结，未改动",
+   "cost_policy": "cost_policy_v1，往返25bp"
+  },
+  "p1": {
+   "data_version": "DATA_V1-收尾",
+   "as_of_date": "2026-12-01",
+   "review": "中期复验部分通过（B1 合并环境待 10 日窗口验证）；10 日采集中（12-02～12-28），P2 未启动",
+   "ten_day_test": {
+    "status": "进行中",
+    "done": 3,
+    "window": "2026-12-02..2026-12-30"
+   },
+   "reconciliation_first_edition": {
+    "cells": 99,
+    "normal": 96,
+    "missing": 3,
+    "blocked": 0,
+    "note": "缺数均为 BaoStock 沪深300指数空表"
+   }
+  },
+  "daily_collection": {
+   "date": "2026-12-21",
+   "status": "DATA_NOT_READY",
+   "sources": {
+    "tdx": {
+     "env": null,
+     "rows": 0,
+     "status": "MISSING"
+    },
+    "baostock": {
+     "rows": 0,
+     "status": "MISSING"
+    },
+    "akshare_sina": {
+     "rows": 0,
+     "status": "MISSING"
+    }
+   },
+   "reconcile": {
+    "worst_level_counts": {
+     "缺数": 33
+    },
+    "blocked_cells": [],
+    "warn_cells": []
+   },
+   "coverage_note": "10 日前瞻采集窗口外（2026-12-02～12-28），无当日采集记录"
+  }
+ }
+}
