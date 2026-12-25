@@ -1,6 +1,6 @@
 {
  "trade_date": "2026-12-23",
- "generated_at": "2026-12-24 17:27:20 CST",
+ "generated_at": "2026-12-25 08:27:00 CST",
  "data_version": "SITE_DATA_V11",
  "baseline": "BASELINE_V1",
  "baseline_frozen_date": "2026-12-02",
@@ -43,7 +43,7 @@
    "version": "REAL_RULES_V3.1"
   },
   "data_layer/data_status.json": {
-   "sha256": "c3a3934b80e90d19"
+   "sha256": "96f67aecde1f9d37"
   },
   "baseline/BASELINE_V1/cost_policy_v1.json": {
    "sha256": "f536cb7ae8736478",
@@ -816,7 +816,7 @@
  "news": {
   "status": "READY",
   "trade_date": "2026-12-23",
-  "generated_at": "2026-12-24 17:27:19 CST",
+  "generated_at": "2026-12-25 08:26:59 CST",
   "count": 43,
   "items": [
    {
@@ -1125,7 +1125,7 @@
  "limit_up": {
   "status": "READY",
   "trade_date": "2026-12-23",
-  "generated_at": "2026-12-24 17:27:19 CST",
+  "generated_at": "2026-12-25 08:26:59 CST",
   "count": 32,
   "boards": [
    {
@@ -1811,7 +1811,7 @@
   "status": "READY",
   "trade_date": "2026-12-23",
   "board_date": "2026-12-23",
-  "generated_at": "2026-12-24 17:27:19 CST",
+  "generated_at": "2026-12-25 08:26:59 CST",
   "industry_count": 90,
   "lag_trading_days": 0,
   "calendar_available": true,
@@ -1955,7 +1955,7 @@
    "as_of_date": "2026-12-01",
    "review": "中期复验部分通过（B1 合并环境待 10 日窗口验证）；10 日采集中（12-02～12-28），P2 未启动",
    "ten_day_test": {
-    "status": "进行中",
+    "status": "终止未通过（旧窗口 2026-12-02..12-30，2026-12-24 路线变更）",
     "done": 3,
     "window": "2026-12-02..2026-12-30"
    },

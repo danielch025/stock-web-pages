@@ -695,6 +695,63 @@ details.our-more summary:hover { color: var(--ink); }
 #settle-windows .settle-detail td { background: transparent; }
 .legend-btn:disabled { opacity: 0.55; cursor: default; }
 #trend-insufficient { color: var(--muted); }
+
+/* ============ 快车道 2026-12-25：搜索加品种 / 关键指标参考卡 / 密度 ============ */
+html,body{overflow-x:clip}
+.topbar-inner{width:100%}
+.nav-center{min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:none}
+.nav-center::-webkit-scrollbar{display:none}
+main{padding-top:18px}
+section{margin-top:22px}
+.masthead{padding-bottom:14px}
+.health-strip{margin-top:10px;padding:7px 12px}
+#kpi-strip{display:none}
+.fastlane{margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:12px}
+.fastlane-row{display:flex;gap:8px;align-items:center}
+.fastlane-search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:10px;padding:0 12px}
+.fastlane-search:focus-within{border-color:var(--accent-hi);box-shadow:0 0 0 3px var(--accent-soft)}
+.fastlane-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:11px 0}
+.fastlane-search input::placeholder{color:var(--muted)}
+.fastlane-kbd{font-family:var(--font-mono);font-size:11px;color:var(--muted);border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--surface)}
+.fastlane-date{white-space:nowrap;font-family:var(--font-mono);font-size:12px;color:var(--accent-hi);background:var(--accent-soft);border:1px solid rgba(59,130,246,.28);padding:8px 10px;border-radius:9px;font-weight:700}
+.fastlane-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.fastlane-chip{border:1px solid var(--border);background:var(--chip);color:var(--ink-2);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+.fastlane-chip:hover{border-color:var(--accent-hi);color:var(--ink)}
+.fastlane-results{display:none;margin-top:10px;border-top:1px solid var(--border);padding-top:8px}
+.fastlane-results.show{display:block}
+.fastlane-result{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;padding:8px 8px;border-radius:8px;cursor:pointer}
+.fastlane-result:hover,.fastlane-result.active{background:var(--accent-soft)}
+.fastlane-result .fr-kind{flex:0 0 64px;font-size:11px;color:var(--accent-hi);font-weight:700}
+.fastlane-result .fr-main{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fastlane-result .fr-sub{color:var(--muted);font-size:12px;white-space:nowrap}
+.fastlane-empty{color:var(--muted);font-size:12.5px;padding:8px}
+.ref-cards{margin-top:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ref-card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:12px 14px;color:var(--ink);min-width:0}
+.ref-card:hover{text-decoration:none;border-color:var(--border-strong);background:var(--surface-hover)}
+.ref-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.03em;display:flex;justify-content:space-between;gap:6px}
+.ref-date{font-family:var(--font-mono);font-weight:500;color:var(--subtle);white-space:nowrap;font-size:10.5px}
+.ref-val{font-size:21px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ref-foot{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:3px}
+.flash-target{animation:fastlaneFlash 1.6s ease}
+@keyframes fastlaneFlash{0%{box-shadow:0 0 0 3px var(--accent-hi)}100%{box-shadow:none}}
+.news-summary{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.news-summary .chip{font-family:var(--font-sans)}
+.settle-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.settle-card{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;min-width:0}
+.settle-card .sc-win{font-family:var(--font-mono);font-size:11px;color:var(--accent-hi);font-weight:700}
+.settle-card .sc-val{font-size:19px;font-weight:750;margin-top:3px;font-variant-numeric:tabular-nums}
+.settle-card .sc-foot{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.our-news-item{padding:8px 0}
+@media(max-width:1100px){.ref-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1360px){.nav-center a{padding:4px 6px;font-size:11.5px}}
+@media(max-width:1240px){.mobile-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.mobile-nav::-webkit-scrollbar{display:none}.mobile-nav a{flex:0 0 auto}}
+@media(max-width:640px){
+ main{padding-top:14px}.fastlane{padding:10px}.fastlane-date{display:none}.fastlane-kbd{display:none}
+ .ref-cards{gap:8px}.ref-card{padding:10px 11px}.ref-val{font-size:17px}.ref-foot{font-size:11px}
+ .settle-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .fastlane-result .fr-kind{flex-basis:52px}.fastlane-result .fr-sub{display:none}
+ section{margin-top:18px}
+}
 </style>
 </head>
 <body>
@@ -785,6 +842,20 @@ details.our-more summary:hover { color: var(--ink); }
   <div class="stale-banner" id="stale-banner"></div>
   <div class="health-strip" id="health-strip"></div>
 
+
+  <div class="fastlane" id="fastlane">
+    <div class="fastlane-row">
+      <label class="fastlane-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="fastlane-input" placeholder="搜股票代码 / 名称 / 行业 / 概念 / 资讯，或跳到某个板块…" aria-label="全局搜索" autocomplete="off">
+        <span class="fastlane-kbd">/</span>
+      </label>
+      <span class="fastlane-date" id="fastlane-date">数据加载中</span>
+    </div>
+    <div class="fastlane-chips" id="fastlane-chips"></div>
+    <div class="fastlane-results" id="fastlane-results" role="listbox" aria-label="搜索结果"></div>
+  </div>
+  <div class="ref-cards" id="ref-cards" aria-label="关键指标参考卡"></div>
   <div class="kpi-strip" id="kpi-strip">
     <div class="kpi-cell"><div class="kpi-label" data-i18n="loading">加载中</div><div class="kpi-val">–</div><div class="kpi-foot" data-i18n="loading_sub">读取公开战绩与盘面统计…</div></div>
   </div>
@@ -812,7 +883,7 @@ details.our-more summary:hover { color: var(--ink); }
     <div class="sec-head">
       <div>
         <h2><span class="sec-num">02</span><span data-i18n="sec2_title">策略 T+N 超额排行榜</span></h2>
-        <p class="sec-hint" data-i18n-html="sec2_hint">看挑出来的股票比大盘多赚还是少赚，正数就是跑赢、负数就是跑输；现在只有 1 天后的成绩算出来了，已结算期数（{n1} 期），5 天、10 天、20 天后的还没到日子。</p>
+        <p class="sec-hint" data-i18n-html="sec2_hint">看挑出来的股票比大盘多赚还是少赚，正数就是跑赢、负数就是跑输；T+1 已结算期数（{n1} 期），四个窗口的成绩与待结算状态都在下表。</p>
       </div>
       <div class="controls" style="margin-bottom:0;">
         <div class="seg" id="win-score"></div>
@@ -1087,7 +1158,7 @@ const I18N = {
     sec1_title: "今日高共识精选与盘面快照",
     sec1_hint: "今天挑出来的 10 只股票、现在满仓还是空仓都在这一节；“共识”是好几套办法同时看中同一只股票才算，现在只有一套办法在跑，所以这里是空的。",
     sec2_title: "策略 T+N 超额排行榜",
-    sec2_hint: "看挑出来的股票比大盘多赚还是少赚，正数就是跑赢、负数就是跑输；现在只有 1 天后的成绩算出来了，已结算期数（{n1} 期），5 天、10 天、20 天后的还没到日子。",
+    sec2_hint: "看挑出来的股票比大盘多赚还是少赚，正数就是跑赢、负数就是跑输；T+1 已结算期数（{n1} 期），四个窗口的成绩与待结算状态都在下表。",
     sort_aria: "排序维度",
     sort_excess: "按超额收益",
     sort_beat: "按跑赢基准率",
@@ -1427,7 +1498,7 @@ const I18N = {
     sec1_title: "Today's Consensus Signals & Market Pulse",
     sec1_hint: "Today's 10 picks and whether we're fully invested or empty; “consensus” means several methods picking the same stock at once — only one method runs now, so this is empty.",
     sec2_title: "Strategy T+N Excess Return Leaderboard",
-    sec2_hint: "Did our picks beat the market or lag it — a plus means ahead, a minus means behind; only the 1-day results are in so far ({n1} settled periods), the 5/10/20-day results aren't due yet.",
+    sec2_hint: "Did our picks beat the market or lag it — a plus means ahead, a minus means behind; T+1 has {n1} settled periods; all four windows and their pending status are in the table below.",
     sort_aria: "Sort metric",
     sort_excess: "Sort by Excess Return",
     sort_beat: "Sort by Beat Rate",
@@ -1767,7 +1838,7 @@ const I18N = {
     sec1_title: "本日のコンセンサス銘柄・市場サマリー",
     sec1_hint: "今日の 10 銘柄と、現在フルポジションか空っぽか。「コンセンサス」は複数の方法が同じ銘柄を選んだ場合のみで、現在は 1 つの方法しか稼働していないため空欄です。",
     sec2_title: "戦略別 T+N 超過リターンランキング",
-    sec2_hint: "選んだ銘柄が市場を上回ったか下回ったか。プラスは上回り、マイナスは下回り。決済済みは 1 日後の結果のみ（{n1} 期）、5 日・10 日・20 日後はまだ期日が来ていません。",
+    sec2_hint: "選んだ銘柄が市場を上回ったか下回ったか。プラスは上回り、マイナスは下回り。T+1 は {n1} 期決済済み。四つの窓の成績と未決済の状態は下表にあります。",
     sort_aria: "並び順",
     sort_excess: "超過リターン順",
     sort_beat: "ベンチマーク勝率順",
@@ -4426,7 +4497,13 @@ function renderSettlementWindows() {
     return `<tr class="settle-win-row" data-win="${w}" tabindex="0" aria-expanded="false"><td class="mono">T+${w}</td><td class="mono">${sd ? esc(sd) : '<span class="dim">—</span>'}</td><td class="mono">${nCell}</td><td class="mono">${cell(fmtWinRate(meta.win_rate_excess))}</td><td class="mono">${cell(fmtWinRate(meta.win_rate_abs))}</td><td class="mono">${cell(fmtMeanExcess(meta.mean_excess))}</td></tr>`
       + `<tr class="settle-detail" data-win="${w}" style="display:none;"><td colspan="6"></td></tr>`;
   }).join("");
-  el.innerHTML = `<div class="panel scroll"><table class="compact-tbl"><thead><tr><th>窗口</th><th>结算日</th><th>已结算期数</th><th>超额胜率</th><th>绝对胜率</th><th>平均超额</th></tr></thead><tbody>${rowsHtml}</tbody></table><div class="small dim" style="margin-top:6px;">点击某一行展开该窗口逐期明细，再点收起。</div></div>`;
+  const settleCards = [1,5,10,20].map((w)=>{
+    const meta=settleWinMeta(w);const n=finiteNum(meta.settled_n);const sd=settleDateFor(w);
+    const val=n&&n>0?fmtMeanExcess(meta.mean_excess):"待结算";
+    const foot=n&&n>0?`已结算 ${n} 期 · 超额胜率 ${fmtWinRate(meta.win_rate_excess)||"–"} · 最近结算日 ${sd||"—"}`:`还没到结算日${sd?" · 预计 "+sd:""}`;
+    return `<div class="settle-card"><div class="sc-win">T+${w} 平均超额</div><div class="sc-val">${esc(val)}</div><div class="sc-foot">${esc(foot)}</div></div>`;
+  }).join("");
+  el.innerHTML = `<div class="small dim" style="margin:0 0 8px;">结算数据截至 ${esc(st.as_of||(state.summary&&state.summary.trade_date)||"–")} · 正数=跑赢沪深300，负数=跑输 · 样本仍小，只供观察。点下方表格行可展开逐期明细。</div><div class="settle-summary">${settleCards}</div><div class="panel scroll"><table class="compact-tbl"><thead><tr><th>窗口</th><th>结算日</th><th>已结算期数</th><th>超额胜率</th><th>绝对胜率</th><th>平均超额</th></tr></thead><tbody>${rowsHtml}</tbody></table><div class="small dim" style="margin-top:6px;">点击某一行展开该窗口逐期明细，再点收起。</div></div>`;
   if (!el._settleBound) {
     el._settleBound = true;
     const toggle = (row) => {
@@ -4622,8 +4699,11 @@ function renderOurNews() {
   const list = !shown.length
     ? `<div class="empty">${esc(t("our_news_empty"))}</div>`
     : shown.map((n) => `<div class="our-news-item"><div class="our-news-title">${esc(n.title)}</div><div class="our-news-meta"><span>${esc(n.source)}</span><span>${esc(n.published_at)} 北京时间</span><span class="badge">${esc(n.category)}</span><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(t("our_view_source"))}</a></div></div>`).join("");
+  const latestAt = items.reduce((m,n)=>String(n.published_at||"")>m?String(n.published_at||""):m,"");
+  const catChips = OUR_NEWS_CATS.slice(1).map(c=>`<span class="chip">${esc(c)} ${items.filter(x=>x.category===c).length} 条</span>`).join("");
   el.innerHTML = `<div class="panel our-panel">
-    <div class="small dim">${esc(day.trade_date)} · ${esc(nw.count == null ? items.length : nw.count)} 条${countText} · 来源：当日权威资讯（daily_news.py 7 个已验证源）；资讯为信息展示，不是交易信号，不影响 Top10 得分与 V2 仓位。</div>
+    <div class="news-summary"><span class="chip accent">数据日 ${esc(nw.trade_date||day.trade_date)}</span><span class="chip">共 ${esc(nw.count == null ? items.length : nw.count)} 条${countText}</span>${latestAt?`<span class="chip">最新 ${esc(latestAt)} 北京时间</span>`:""}${catChips}</div>
+    <div class="small dim">来源：当日权威资讯（daily_news.py 7 个已验证源）；资讯为信息展示，不是交易信号，不影响 Top10 得分与 V2 仓位。</div>
     <div class="pill-tabs" style="margin:10px 0 8px;">${pills}<button type="button" class="pill-tab" data-our-news-stockonly="1" aria-pressed="${only}">${esc(t("our_stock_only"))}</button></div>
     <div class="small dim" style="margin-bottom:6px;">只看选股相关 v1 按标题关键词筛选，可能存在漏报或误报；仅供研究观察，不构成交易信号。</div>
     ${list}
@@ -4661,7 +4741,7 @@ function renderOurLimitUp() {
     return `<div class="ladder-row"><span>${esc(l.boards)}板</span><div class="bar-track"><div class="bar-fill up-bg" style="width:${w.toFixed(1)}%"></div></div><span style="text-align:right;font-weight:600">${esc(l.count)}只</span></div>`;
   }).join("")}</div>`;
   const stockHead = `<tr><th class="l">代码</th><th class="l">名称</th><th>连板</th><th class="l">板块</th><th class="col-sec">首次封板</th><th>涨跌幅</th><th>最新价</th><th class="col-sec">封板资金（元）</th></tr>`;
-  const stockRow = (s) => `<tr><td class="mono">${esc(s.code)}</td><td class="l">${esc(s.name)}</td><td class="mono">${esc(s.limit_boards)}板</td><td class="l">${esc(s.industry)}</td><td class="mono col-sec">${esc(s.first_limit_time)}</td><td>${ourPctNum(s.change_pct)}</td><td class="mono">${num(s.price, 2)}</td><td class="mono col-sec">${ourMoney(s.sealed_funds)}</td></tr>`;
+  const stockRow = (s) => `<tr><td class="mono">${esc(s.code)}</td><td class="l">${esc(s.name)}</td><td class="mono">${esc(s.limit_boards)}板</td><td class="l">${esc(s.industry)}</td><td class="mono col-sec">${esc(String(s.first_limit_time||"").replace(/^(\d{2})(\d{2})(\d{2})$/,"$1:$2:$3"))}</td><td>${ourPctNum(s.change_pct)}</td><td class="mono">${num(s.price, 2)}</td><td class="mono col-sec">${finiteNum(s.sealed_funds)===null?"–":finiteNum(s.sealed_funds)>=1e8?(finiteNum(s.sealed_funds)/1e8).toFixed(2)+"亿":(finiteNum(s.sealed_funds)/1e4).toFixed(0)+"万"}</td></tr>`;
   const stockDetail = (s) => {
     // B 组（SITE_DATA_V11 起公开）：无 concepts/reason 键时不渲染明细行。
     if (!("concepts" in s) && !("reason" in s)) return "";
@@ -4950,16 +5030,18 @@ function renderOurIntraday() {
   const day = state.ourDay;
   if (!day) { el.innerHTML = `<div class="empty">${esc(t("our_loading"))}</div>`; return; }
   const intra = state.intraday || null;
-  /* 只展示与当前查看日同一交易日的快照；日期对不上（回看历史日、快照未生成）
-     一律 NOT_READY，不拿旧快照冒充当日。 */
-  if (!intra || intra.status !== "READY" || intra.kind !== "intraday" || intra.trade_date !== day.trade_date) {
+  /* 同日快照直接展示；最新视图下若快照比页面数据日更新（发布滞后一天），
+     也展示但明确标注快照日与数据日不同，不冒充同日。回看历史日仍 NOT_READY。 */
+  const isLatestView = day.trade_date === (state.summary && state.summary.trade_date);
+  const snapshotNewer = !!(intra && intra.trade_date && day.trade_date && intra.trade_date > day.trade_date);
+  if (!intra || intra.status !== "READY" || intra.kind !== "intraday" || (intra.trade_date !== day.trade_date && !(isLatestView && snapshotNewer))) {
     el.innerHTML = `<div class="panel our-panel"><div class="empty">${esc(t("our_intraday_not_ready", { d: day.trade_date }))}</div></div>`;
     return;
   }
   const stocks = intra.limit_up_stocks || [];
   const top10 = intra.top10_live || [];
   const stockHead = `<tr><th class="l">代码</th><th class="l">名称</th><th>连板</th><th class="l">板块</th><th class="col-sec">首次封板</th><th>涨跌幅</th><th>快照价格</th><th class="col-sec">封板资金（元）</th></tr>`;
-  const stockRow = (s) => `<tr class="intra-lu-row"><td class="mono">${esc(s.code)}</td><td class="l">${esc(s.name)}</td><td class="mono">${esc(s.limit_boards)}板</td><td class="l">${esc(s.industry)}</td><td class="mono col-sec">${esc(s.first_limit_time)}</td><td>${ourPctNum(s.change_pct)}</td><td class="mono">${num(s.price, 2)}</td><td class="mono col-sec">${ourMoney(s.sealed_funds)}</td></tr>`;
+  const stockRow = (s) => `<tr class="intra-lu-row"><td class="mono">${esc(s.code)}</td><td class="l">${esc(s.name)}</td><td class="mono">${esc(s.limit_boards)}板</td><td class="l">${esc(s.industry)}</td><td class="mono col-sec">${esc(String(s.first_limit_time||"").replace(/^(\d{2})(\d{2})(\d{2})$/,"$1:$2:$3"))}</td><td>${ourPctNum(s.change_pct)}</td><td class="mono">${num(s.price, 2)}</td><td class="mono col-sec">${finiteNum(s.sealed_funds)===null?"–":finiteNum(s.sealed_funds)>=1e8?(finiteNum(s.sealed_funds)/1e8).toFixed(2)+"亿":(finiteNum(s.sealed_funds)/1e4).toFixed(0)+"万"}</td></tr>`;
   const stocksTbl = (list) => `<div class="panel scroll"><table class="compact-tbl">${stockHead}${list.map(stockRow).join("")}</table></div>`;
   const restStocks = stocks.length > 12
     ? `<details class="our-more"><summary>${esc(t("our_rest_stocks", { n: stocks.length - 12 }))}</summary>${stocksTbl(stocks.slice(12))}</details>` : "";
@@ -4984,8 +5066,9 @@ function renderOurIntraday() {
      全部价格均为该时刻实际成交价。 */
   const genTime = String(intra.generated_at || "").replace(/\s*CST\s*$/, "");
   el.innerHTML = `<div class="panel our-panel">
-    <div class="small dim">共 ${esc(intra.count)} 只涨停 · 快照生成时间：${esc(genTime)}（北京时间）。</div>
-    <div class="our-note">${esc(t("our_intraday_disclaimer"))}</div>
+    <div class="news-summary"><span class="chip accent">快照日 ${esc(intra.trade_date)}</span><span class="chip">页面数据日 ${esc(day.trade_date)}</span><span class="chip">共 ${esc(intra.count)} 只涨停</span><span class="chip">快照生成时间：${esc(genTime)}（北京时间）</span></div>
+    ${snapshotNewer ? `<div class="small dim">快照比页面数据日新一天：下面是 ${esc(intra.trade_date)} 15:05 的行情，Top10 名单日期见下方标注；日终冻结数据仍为 ${esc(day.trade_date)}。</div>` : ""}
+    <div class="our-note">${esc(intra.note || t("our_intraday_disclaimer"))}</div>
     <div class="our-sub">${esc(t("our_intraday_lu_title"))}</div>${stocksTbl(stocks.slice(0, 12))}${restStocks}
     ${top10Html}
     <div class="our-note">来源：${esc(intra.source || "")}。</div></div>`;
@@ -5110,7 +5193,93 @@ async function renderOurRankHistory() {
   el.innerHTML = renderRankHistory(day, state.ourDayCache || {}, { availableDates: avail });
 }
 
+
+/* ============ 快车道 2026-12-25：全局搜索 + 关键指标参考卡 ============
+   只读 state.summary / state.ourDay 已有字段，不新增数据、不改口径。
+   搜索范围：Top10、候补池、涨停股、行业领涨领跌、资讯标题、页面板块。 */
+function flEsc(v){return esc(v==null?"":String(v));}
+function flPctRatio(v){const n=finiteNum(v);if(n===null)return "–";const p=n*100;return `${p>0?"+":""}${p.toFixed(2)}%`;}
+function flPctPoint(v){const n=finiteNum(v);return n===null?"–":`${n>0?"+":""}${n.toFixed(2)}%`;}
+function flJump(sectionId,query){
+  const el=document.getElementById(sectionId);
+  if(query){const inp=$("pick-search");if(inp){inp.value=query;inp.dispatchEvent(new Event("input",{bubbles:true}));}}
+  if(el){el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.remove("flash-target");void el.offsetWidth;el.classList.add("flash-target");}
+  const r=$("fastlane-results");if(r)r.classList.remove("show");
+}
+function flIndex(){
+  const day=state.ourDay||{};const sum=state.summary||{};const out=[];
+  const add=(kind,main,sub,section,query)=>out.push({kind,main,sub:sub||"",section,query:query||"",hay:`${kind} ${main} ${sub||""}`.toLowerCase()});
+  ((day.top10&&day.top10.picks)||[]).forEach(p=>add("Top10",`${p.name} ${p.code}`,`第${p.rank}名 · ${p.industry||""} · 参考价 ${p.ref_price??"–"}`,"explorer",p.code));
+  ((day.watch_pool&&day.watch_pool.items)||[]).forEach(p=>add("候补池",`${p.name} ${p.code}`,`第${p.rank}名 · 参考价 ${p.ref_price??"–"}`,"rankhistory-section",""));
+  ((day.limit_up&&day.limit_up.stocks)||[]).forEach(p=>add("涨停",`${p.name} ${p.code}`,`${p.limit_boards||1}板 · ${p.industry||""} · ${(p.concepts||[]).slice(0,3).join(" / ")}`,"limitup-section",""));
+  const sec=day.sectors||{};
+  (sec.top5||[]).forEach(x=>add("行业领涨",x.name,flPctPoint(x.change_pct),"sectors-section",""));
+  (sec.bottom5||[]).forEach(x=>add("行业领跌",x.name,flPctPoint(x.change_pct),"sectors-section",""));
+  ((day.news&&day.news.items)||[]).slice(0,60).forEach(n=>add("资讯",n.title,`${n.category||""} · ${n.published_at||""}`,"news-section",""));
+  [["沪深300 / V2 总闸","v2-section"],["结算验证 T+1 T+5 T+10 T+20","leaderboard"],["累计超额走势","trend-section"],["排名历史","rankhistory-section"],["模拟账户","account-section"],["自有账本","ledger-section"],["数据健康","health-section"],["15:05 行情快照","intraday-section"],["当日资讯","news-section"],["今日涨停","limitup-section"],["行业涨跌","sectors-section"]].forEach(x=>add("板块",x[0],"点击跳转",x[1],""));
+  return out;
+}
+function renderFastlane(){
+  const day=state.ourDay||{};const sum=state.summary||{};
+  const dateEl=$("fastlane-date");
+  if(dateEl)dateEl.textContent=sum.trade_date?`数据日 ${sum.trade_date}`:"数据加载中";
+  const chips=$("fastlane-chips");
+  if(chips&&!chips._bound){
+    chips._bound=true;
+    const head=(sum.top10_summary&&sum.top10_summary.head_name)||"";
+    const items=[["V2 仓位","v2-section",""],["Top10 名单","explorer",""],["涨停主线","limitup-section",""],["行业涨跌","sectors-section",""],["结算成绩","leaderboard",""],["模拟账户","account-section",""],["资讯","news-section",""]];
+    if(head)items.splice(1,0,[`头名 ${head}`,"explorer",(sum.top10_summary||{}).head_code||""]);
+    chips.innerHTML=items.map((x,i)=>`<button type="button" class="fastlane-chip" data-fl-chip="${i}">${flEsc(x[0])}</button>`).join("");
+    chips.addEventListener("click",e=>{const b=e.target.closest("[data-fl-chip]");if(!b)return;const x=items[Number(b.dataset.flChip)];flJump(x[1],x[2]);});
+  }
+  const inp=$("fastlane-input"),res=$("fastlane-results");
+  if(inp&&res&&!inp._bound){
+    inp._bound=true;let active=-1,current=[];
+    const draw=()=>{
+      const q=inp.value.trim().toLowerCase();
+      if(!q){res.classList.remove("show");res.innerHTML="";current=[];return;}
+      const idx=flIndex();
+      current=idx.filter(x=>x.hay.includes(q)).slice(0,10);active=current.length?0:-1;
+      res.innerHTML=current.length?current.map((x,i)=>`<button type="button" class="fastlane-result${i===active?" active":""}" data-fl-i="${i}" role="option"><span class="fr-kind">${flEsc(x.kind)}</span><span class="fr-main">${flEsc(x.main)}</span><span class="fr-sub">${flEsc(x.sub)}</span></button>`).join(""):`<div class="fastlane-empty">没找到「${flEsc(inp.value.trim())}」。试试股票代码、名称、行业或概念名；本页只搜当日名单、涨停、行业与资讯。</div>`;
+      res.classList.add("show");
+    };
+    inp.addEventListener("input",draw);
+    inp.addEventListener("focus",draw);
+    inp.addEventListener("keydown",e=>{
+      if(e.key==="Escape"){inp.value="";draw();inp.blur();}
+      else if(e.key==="Enter"&&current.length){e.preventDefault();const x=current[Math.max(0,active)];flJump(x.section,x.query);}
+      else if((e.key==="ArrowDown"||e.key==="ArrowUp")&&current.length){e.preventDefault();active=(active+(e.key==="ArrowDown"?1:-1)+current.length)%current.length;[...res.children].forEach((c,i)=>c.classList.toggle("active",i===active));}
+    });
+    res.addEventListener("click",e=>{const b=e.target.closest("[data-fl-i]");if(!b)return;const x=current[Number(b.dataset.flI)];if(x)flJump(x.section,x.query);});
+    document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();inp.focus();inp.select();}});
+    document.addEventListener("click",e=>{if(!e.target.closest("#fastlane"))res.classList.remove("show");});
+  }
+  renderRefCards();
+}
+function renderRefCards(){
+  const el=$("ref-cards");if(!el)return;
+  const day=state.ourDay||{};const sum=state.summary||{};const v2=sum.v2||day.v2||{};
+  const top=sum.top10_summary||{};const acct=sum.account_summary||(day.account||{});
+  const lu=day.limit_up||{};const sec=day.sectors||{};const news=day.news||{};
+  const wins=((sum.settlement||{}).windows)||[];
+  const w1=wins.find(w=>Number(w.window)===1)||{};const w5=wins.find(w=>Number(w.window)===5)||{};
+  const d=sum.trade_date||day.trade_date||"–";
+  const card=(label,val,foot,href)=>`<a class="ref-card" href="#${href}"><div class="ref-label"><span>${flEsc(label)}</span><span class="ref-date">${flEsc(d)}</span></div><div class="ref-val">${val}</div><div class="ref-foot">${foot}</div></a>`;
+  const up=v=>{const n=finiteNum(v);return n===null?"":n>0?"up":n<0?"down":"";};
+  el.innerHTML=[
+    card("V2 仓位（次日）",flEsc(v2.position_word||"–")+` <span class="small dim">${flEsc(v2.position_next_day_pct||"")}</span>`,`沪深300 ${v2.close??"–"} · 20日动量 ${flPctRatio(v2.mom20)} · 波动率 ${v2.vol20_ann==null?"–":(v2.vol20_ann*100).toFixed(2)+"%"}`,"v2-section"),
+    card("Top10 头名",flEsc(top.head_name||"–"),`${flEsc(top.head_code||"")} · 参考价 ${top.head_ref_price??"–"} · ${flEsc(top.change_note||"观察名单，不是买入建议")}`,"explorer"),
+    card("结算 T+1 平均超额",`<span class="${up(w1.mean_excess)}">${flPctPoint(w1.mean_excess)}</span>`,`已结算 ${w1.settled_n??"–"} 期 · 超额胜率 ${w1.win_rate_excess==null?"–":Math.round(w1.win_rate_excess*100)+"%"} · 样本仍小`,"leaderboard"),
+    card("结算 T+5 平均超额",`<span class="${up(w5.mean_excess)}">${flPctPoint(w5.mean_excess)}</span>`,`已结算 ${w5.settled_n??"–"} 期 · 超额胜率 ${w5.win_rate_excess==null?"–":Math.round(w5.win_rate_excess*100)+"%"} · 点开看四窗口`,"leaderboard"),
+    card("涨停家数",lu.count==null?"–":`${flEsc(lu.count)} 只`,lu.main_line?`主线 ${flEsc(lu.main_line.name)} ${flEsc(lu.main_line.count)} 只 · 龙头 ${flEsc(lu.main_line.leader_name)}`:"主线暂未核实","limitup-section"),
+    card("行业领涨 / 领跌",(sec.top5&&sec.top5[0])?`${flEsc(sec.top5[0].name)} <span class="up">${flPctPoint(sec.top5[0].change_pct)}</span>`:"–",(sec.bottom5&&sec.bottom5[0])?`领跌 ${flEsc(sec.bottom5[0].name)} ${flPctPoint(sec.bottom5[0].change_pct)} · 板块日 ${flEsc(sec.board_date||d)}`:"行业数据待更新","sectors-section"),
+    card("模拟账户净值",acct.total_value==null?"–":`${ourMoney(acct.total_value)} 元`,`当日 <span class="${up(acct.daily_pnl)}">${acct.daily_pnl==null?"–":(acct.daily_pnl>0?"+":"")+ourMoney(acct.daily_pnl)}</span> · 累计 ${flPctRatio(acct.cum_return)} · 非真钱`,"account-section"),
+    card("当日资讯",news.count==null?"–":`${flEsc(news.count)} 条`,`数据日 ${flEsc(news.trade_date||d)} · 只展示不改名单与仓位`,"news-section"),
+  ].join("");
+}
+
 function renderOurSections() {
+  renderFastlane();
   initOurSectionsEvents();
   renderOurNews();
   renderOurLimitUp();
